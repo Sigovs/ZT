@@ -154,7 +154,7 @@
     if (mBusy || key === from) return;
     if (!motion || instant) {
       settle(key);
-      if (motion) cols.forEach(c => { gsap.set(c, mobile ? { clearProps: '--band' } : { flexGrow: key ? (c.dataset.col === key ? 14 : 0) : 1 }); gsap.set($('.col__body', c), { y: 0 }); gsap.set(lines(c), { yPercent: 0 }); gsap.set($('.col__acts', c), { autoAlpha: 1, y: 0 }); if (!key) gsap.set(c, { clearProps: 'flexGrow' }); });
+      if (motion) cols.forEach(c => { gsap.set(c, mobile ? { clearProps: '--band' } : { flexGrow: key ? (c.dataset.col === key ? 14 : 0) : 1 }); gsap.set($('.col__body', c), { y: 0, x: 0, autoAlpha: 1 }); gsap.set(lines(c), { yPercent: 0 }); gsap.set($('.col__acts', c), { autoAlpha: 1, y: 0 }); if (!key) gsap.set(c, { clearProps: 'flexGrow' }); });
       if (!motion || !mobile) cols.forEach(c => { const img = $('img', c); img.style.objectPosition = c.dataset.col === key ? c.dataset.posOpen : ''; });
       if (hasGSAP) ScrollTrigger.refresh();
       return;
@@ -170,6 +170,8 @@
         .to($('.col__acts', prev), { autoAlpha: 0, y: 10, duration: 0.3, ease: 'power2.in' }, 0)
         .to($('.col__body', prev), { y: 0, duration: 0.9 }, 0.1);
     }
+    // desktop: the mark leaves at once, and comes back last, in the open column's bottom right corner (Alex, 26 Nov 2026)
+    if (!mobile) [prev, next].forEach(c => c && gsap.set($('.col__body', c), { autoAlpha: 0, x: 0 }));
     settle(key);                                                 // classes first, so the open block can be measured
     const t0 = prev ? 0.3 : 0;
 
@@ -194,10 +196,12 @@
       const bodyEl = $('.col__body', next), y0 = +gsap.getProperty(bodyEl, 'y') || 0;
       const lift = Math.max(0, bodyEl.getBoundingClientRect().bottom - y0 - $('.col__open', next).getBoundingClientRect().top + (mobile ? 16 : 28));
       tl.fromTo($('img', next), { scale: 1.1 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, t0 + 0.1)
-        .to($('.col__body', next), { y: -lift, duration: 1.1 }, t0 + 0.1)
+        .to($('.col__body', next), mobile ? { y: -lift, duration: 1.1 } : { y: 0, duration: 0.01 }, t0 + 0.1)
         .fromTo(lines(next), { yPercent: 110 }, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: 0.07 }, t0 + 0.6)
         .fromTo($('.col__acts', next), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out' }, t0 + 0.85);
+      if (!mobile) tl.fromTo(bodyEl, { autoAlpha: 0, x: 72 }, { autoAlpha: 1, x: 0, duration: 1.0, ease: 'expo.out' }, t0 + 1.45);
     }
+    if (prev && !key && !mobile) tl.to($('.col__body', prev), { autoAlpha: 1, duration: 0.6, ease: 'power2.out' }, t0 + 1.0);
   }
 
   cols.forEach(c => $('.col__hit', c).addEventListener('click', () => travel(openKey === c.dataset.col ? null : c.dataset.col)));
@@ -317,7 +321,10 @@
   const rowTls = [];
   if (motion) {
     const word = $('[data-word]', stock), shown = lots.filter(l => !l.hidden), per = mobile ? 1 : 3;
-    gsap.from(splitChars(word), { yPercent: 108, duration: 1.2, stagger: 0.035, ease: 'expo.out', scrollTrigger: { trigger: stock, start: 'top 68%', once: true } });
+    // the word is Alex's own drawing (assets/the-collection.svg): it is written on from the left, once
+    const hand = $('.stock__hand', stock);
+    if (hand) gsap.fromTo(hand, { clipPath: 'inset(-12% 100% -12% -2%)' }, { clipPath: 'inset(-12% -2% -12% -2%)', duration: 1.7, ease: 'power2.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: stock, start: 'top 68%', once: true } });
+    else if (word) gsap.from(splitChars(word), { yPercent: 108, duration: 1.2, stagger: 0.035, ease: 'expo.out', scrollTrigger: { trigger: stock, start: 'top 68%', once: true } });
     for (let i = 0; i < shown.length; i += per) {
       const row = shown.slice(i, i + per), tl = driveIn(row, 0.12).pause(0);
       rowTls.push(tl);
@@ -327,14 +334,35 @@
 
   /* =========================== the house: history, one year at a time =========================== */
   {
-    const past = $('.past'), tabs = $$('.past__nav button', past), events = $$('.past__event', past);
+    const past = $('.past'), nav = $('.past__nav', past), tabs = $$('button', nav), events = $$('.past__event', past);
+    const years = tabs.map(t => +t.textContent), span = years[years.length - 1] - years[0];
+    tabs.forEach((t, k) => { t.style.setProperty('--at', ((years[k] - years[0]) / span).toFixed(4)); t.style.setProperty('--i', (k / (tabs.length - 1)).toFixed(4)); t.setAttribute('aria-label', String(years[k])); });
+    const ARROW = d => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+    const year = document.createElement('p'); year.className = 'past__year'; year.setAttribute('aria-hidden', 'true'); year.innerHTML = '<span></span>';
+    const stepBox = document.createElement('div'); stepBox.className = 'past__step';
+    stepBox.innerHTML = `<button type="button" aria-label="Earlier year">${ARROW('M19 12H5M11 18l-6-6 6-6')}</button><button type="button" aria-label="Later year">${ARROW('M5 12h14M13 6l6 6-6 6')}</button>`;
+    nav.before(year, stepBox);
     past.classList.add('is-enhanced');
-    const show = i => {
+    const digits = year.firstChild, [prevB, nextB] = stepBox.children;
+    let at = tabs.findIndex(t => t.classList.contains('is-active'));
+    const show = (i, quiet) => {
+      const dir = i >= at ? 1 : -1, same = i === at; at = i;
       tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.setAttribute('aria-pressed', String(k === i)); });
       events.forEach((ev, k) => ev.classList.toggle('is-active', k === i));
-      if (motion) gsap.fromTo(events[i], { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out', clearProps: 'all' });
+      prevB.disabled = i === 0; nextB.disabled = i === tabs.length - 1;
+      digits.textContent = years[i];
+      const all = $$('.past__text, .past__prints, .past__prints > *', past); gsap.killTweensOf(all); gsap.set(all, { clearProps: 'all' });   // a year left half way must not stay in sight
+      if (!motion || quiet || same) return;
+      gsap.fromTo(digits, { yPercent: 62 * dir, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: 'expo.out', overwrite: true, clearProps: 'all' });
+      gsap.fromTo($$('.past__text, .past__prints > :not(img):not(.past__plate)', events[i]), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, delay: 0.1, ease: 'power2.out', overwrite: true, clearProps: 'all' });
+      // each photograph opens along its own 34-degree edge, from the side the year came from
+      const shut = dir > 0 ? 'polygon(33.72% 0%, 33.72% 0%, 0% 100%, 0% 100%)' : 'polygon(100% 0%, 100% 0%, 66.28% 100%, 66.28% 100%)';
+      gsap.fromTo($$('.past__prints img, .past__plate', events[i]), { clipPath: shut }, { clipPath: 'polygon(33.72% 0%, 100% 0%, 66.28% 100%, 0% 100%)', duration: 0.9, stagger: 0.09, ease: 'expo.out', overwrite: true, clearProps: 'clipPath' });
     };
+    show(at, true);
     tabs.forEach((t, i) => { t.addEventListener('click', () => show(i)); if (fine) t.addEventListener('mouseenter', () => show(i)); t.addEventListener('focus', () => show(i)); });
+    prevB.addEventListener('click', () => { show(Math.max(0, at - 1)); if (prevB.disabled) nextB.focus(); });
+    nextB.addEventListener('click', () => { show(Math.min(tabs.length - 1, at + 1)); if (nextB.disabled) prevB.focus(); });
   }
 
   /* =========================== beyond the showroom: the filmstrip ===========================
@@ -410,7 +438,19 @@
     gsap.fromTo(slit, { '--cut': '44%' }, { '--cut': '0%', ease: 'power2.out', scrollTrigger: { trigger: '.craft', start: 'top 80%', end: mobile ? 'top 30%' : 'top 12%', scrub: 0.6 } });
 
     // buy, sell, trade: the three verbs are set, letter by letter
-    $$('.verb h3').forEach((h, i) => gsap.from(splitChars(h), { yPercent: 108, duration: 1.1, stagger: 0.04, delay: mobile ? 0 : i * 0.12, ease: 'expo.out', scrollTrigger: { trigger: mobile ? h : '.deal__cols', start: 'top 82%', once: true } }));
+    {
+      const verbs = $$('.verb'), build = (list, trigger) => {
+        const tl = gsap.timeline({ scrollTrigger: { trigger, start: 'top 74%', once: true } });
+        list.forEach((v, i) => {
+          const t = i * 0.16, rows = $$('p, li', v);
+          tl.from(splitChars($('h3', v)), { yPercent: 108, duration: 1.3, stagger: 0.06, ease: 'expo.out' }, 0.15 + t)
+            .fromTo(rows, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out', clearProps: 'all' }, 0.6 + t);
+        });
+        return tl;
+      };
+      if (mobile) verbs.forEach(v => build([v], v));
+      else build(verbs, '.deal__cols').fromTo('.deal__cols', { '--line': 0 }, { '--line': 1, duration: 1.4, ease: 'expo.inOut' }, 0).from(verbs.slice(1), { borderLeftColor: 'rgba(11,12,13,0)', duration: 0.8, ease: 'power2.out', clearProps: 'borderLeftColor' }, 0.5);
+    }
 
     // interlude: the bars arrive from alternating ends, the way the monogram is drawn; then the ivory faces of
     // the outer two are drawn off along the bar and the word turns from ink to light. Scrubbed, never pinned.
@@ -451,7 +491,7 @@
       .from('.enquire__word .ch > span', { yPercent: 108, duration: 1.1, stagger: 0.04, ease: 'expo.out' }, 0.45);
   }
 
-  /* =========================== nav: leaves on the way down, returns on the way up ===========================
+  /* =========================== nav: stays; past the hero it is a compact bar ===========================
      Plain scroll logic, so it also holds with reduced motion. Over a paper ground it inverts. */
   {
     const first = $('#house'), lights = $$('[data-ground="light"]');
@@ -460,9 +500,7 @@
       ticking = false;
       const y = window.scrollY, down = y > lastY + 2, up = y < lastY - 2;
       const past = first.getBoundingClientRect().top < window.innerHeight * 0.55;
-      if (!past) nav.classList.remove('is-away');
-      else if (down && !open) nav.classList.add('is-away');
-      else if (up) nav.classList.remove('is-away');
+      nav.classList.toggle('is-stuck', past);                    // it stays on the way down as well (Alex, 26 Nov 2026)
       const line = 48;
       nav.classList.toggle('is-diff', lights.some(el => { const r = el.getBoundingClientRect(); return r.top < line && r.bottom > line; }));
       lastY = y;
@@ -478,7 +516,7 @@
       const io = new IntersectionObserver(es => {
         if (!es.some(e => e.isIntersecting)) return;
         io.disconnect();
-        import('./map.js?v=53').then(m => m.mountAtlas(atlas, { gsap, ScrollTrigger, motion, fine })).then(a => { if (a && motion) ScrollTrigger.refresh(); }).catch(() => { /* the list stays */ });
+        import('./map.js?v=72').then(m => m.mountAtlas(atlas, { gsap, ScrollTrigger, motion, fine })).then(a => { if (a && motion) ScrollTrigger.refresh(); }).catch(() => { /* the list stays */ });
       }, { rootMargin: '1400px 0px' });
       io.observe(atlas.closest('.group'));
     }

@@ -17,10 +17,10 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
 <link rel="preload" as="script" href="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js">
 <link rel="stylesheet" href="base.css?v=55">
 <link rel="stylesheet" href="home.css?v=55">
-<link rel="stylesheet" href="v2.css?v=55">
-<link rel="stylesheet" href="v3.css?v=55">
-<link rel="stylesheet" href="v4.css?v=55">
-<link rel="stylesheet" href="map.css?v=55">
+<link rel="stylesheet" href="v2.css?v=56">
+<link rel="stylesheet" href="v3.css?v=56">
+<link rel="stylesheet" href="v4.css?v=115">
+<link rel="stylesheet" href="map.css?v=72">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="preload" as="image" href="assets/video/hero-poster.jpg?v=2" fetchpriority="high">
 <noscript><style>
@@ -69,78 +69,84 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
 <div class="mega" id="mega" aria-label="Site menu" data-lenis-prevent>
   <div class="mega__inner">
     <div class="mega__lead">
+      <div class="mega__intro">
+        <p class="mega__eyebrow">Our brands</p>
+        <p class="mega__head">World-Class Automotive Brands</p>
+        <p class="mega__sub">A curated collection of the world’s most prestigious automotive brands.</p>
+        <a class="mega__go" href="#collection" data-filter="all">Explore the collection <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
       <ul class="mega__marques" role="list" data-group="marques" aria-label="The five brands">
         <li>
-          <a class="mega__mark" href="#marques" data-open="czinger"><span class="mega__thumb"><img src="assets/img/col-czinger-21c.jpg" alt="" loading="lazy" style="--pos:50% 60%"></span><span class="mark mark--czinger" aria-hidden="true"></span><span class="sr-only">Czinger</span></a>
+          <a class="mega__mark" href="#marques" data-open="czinger"><span class="mega__thumb"><img src="assets/img/col-czinger-21c.jpg" alt="" loading="lazy" style="--pos:50% 60%"></span><span class="mark mark--czinger" aria-hidden="true"></span><span class="sr-only">Czinger</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           <p>Czinger Charlotte</p>
           <ul role="list"><li><a href="#collection" data-filter="czinger">In the collection</a></li><li><a href="https://www.czingerclt.com/" rel="noopener">Showroom site <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></li></ul>
         </li>
         <li>
-          <a class="mega__mark" href="#marques" data-open="ferrari"><span class="mega__thumb"><img src="assets/img/col-ferrari-purosangue.jpg" alt="" loading="lazy" style="--pos:62% 58%"></span><span class="mark mark--ferrari" aria-hidden="true"></span><span class="sr-only">Ferrari</span></a>
+          <a class="mega__mark" href="#marques" data-open="ferrari"><span class="mega__thumb"><img src="assets/img/col-ferrari-purosangue.jpg" alt="" loading="lazy" style="--pos:62% 58%"></span><span class="mark mark--ferrari" aria-hidden="true"></span><span class="sr-only">Ferrari</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           <p>Showroom to be confirmed</p>
           <ul role="list"><li><a href="#collection" data-filter="ferrari">In the collection</a></li></ul>
         </li>
         <li>
-          <a class="mega__mark" href="#marques" data-open="koenigsegg"><span class="mega__thumb"><img src="assets/img/col-koenigsegg-gemera.jpg" alt="" loading="lazy" style="--pos:56% 62%"></span><span class="mark mark--koenigsegg" aria-hidden="true"></span><span class="sr-only">Koenigsegg</span></a>
+          <a class="mega__mark" href="#marques" data-open="koenigsegg"><span class="mega__thumb"><img src="assets/img/col-koenigsegg-gemera.jpg" alt="" loading="lazy" style="--pos:56% 62%"></span><span class="mark mark--koenigsegg" aria-hidden="true"></span><span class="sr-only">Koenigsegg</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           <p>Koenigsegg Charlotte</p>
           <ul role="list"><li><a href="#collection" data-filter="koenigsegg">In the collection</a></li><li><a href="https://www.koenigseggnc.com/" rel="noopener">Showroom site <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></li></ul>
         </li>
         <li>
-          <a class="mega__mark" href="#marques" data-open="mclaren"><span class="mega__thumb"><img src="assets/img/col-mclaren-artura-spider.jpg" alt="" loading="lazy" style="--pos:50% 55%"></span><span class="mark mark--mclaren" aria-hidden="true"></span><span class="sr-only">McLaren</span></a>
+          <a class="mega__mark" href="#marques" data-open="mclaren"><span class="mega__thumb"><img src="assets/img/col-mclaren-artura-spider.jpg" alt="" loading="lazy" style="--pos:50% 55%"></span><span class="mark mark--mclaren" aria-hidden="true"></span><span class="sr-only">McLaren</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           <p>McLaren Charlotte</p>
           <ul role="list"><li><a href="#collection" data-filter="mclaren">In the collection</a></li><li><a href="https://www.charlottemclaren.com/" rel="noopener">Showroom site <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></li></ul>
         </li>
         <li>
-          <a class="mega__mark" href="#marques" data-open="rolls-royce"><span class="mega__thumb"><img src="assets/img/col-rollsroyce-cullinan.jpg" alt="" loading="lazy" style="--pos:62% 62%"></span><span class="mark mark--rolls-royce" aria-hidden="true"></span><span class="sr-only">Rolls-Royce</span></a>
+          <a class="mega__mark" href="#marques" data-open="rolls-royce"><span class="mega__thumb"><img src="assets/img/col-rollsroyce-spectre-night.jpg" alt="" loading="lazy" style="--pos:45% 62%"></span><span class="mark mark--rr" aria-hidden="true"></span><span class="sr-only">Rolls-Royce</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           <p>Rolls-Royce Motor Cars Charlotte</p>
           <ul role="list"><li><a href="#collection" data-filter="rolls-royce">In the collection</a></li><li><a href="https://www.rollsroycemotorcarscharlotte.com/" rel="noopener">Showroom site <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></li></ul>
         </li>
       </ul>
-
-      <nav class="mega__site" data-group="site" aria-label="Sections">
-        <a href="#house">The house</a>
-        <a href="#collection" data-filter="all">Inventory</a>
-        <a href="#ownership">Ownership</a>
-        <a href="#trade">Buy, sell, trade</a>
-        <a href="#showrooms">Showrooms</a>
-        <a href="#journal">Journal</a>
-        <a class="mega__enquire" href="#enquire">Enquire <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </nav>
     </div>
 
     <section class="mega__group" data-group="group" aria-labelledby="mg-group">
       <header>
-        <h2 id="mg-group">ZT Automotive · the group’s dealerships</h2>
-        <p>Each opens the dealership’s own website.</p>
+        <h2 id="mg-group">All Dealerships</h2>
+        <p>ZT Automotive · the group’s dealerships. Each opens the dealership’s own website.</p>
         <a href="https://www.ztautogroup.com/search-all/" rel="noopener">Search all group inventory <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
       </header>
       <ul class="brands" role="list">
-        <li><h3><span class="mk" style="--logo:url(assets/network/acura.svg);--r:6.86" aria-hidden="true"></span><span class="sr-only">Acura</span></h3>
+        <li><h3>Acura</h3>
           <ul role="list"><li><a href="https://www.mausacura.com/" rel="noopener">Maus Acura of North Tampa <span>Tampa, FL</span></a></li></ul></li>
-        <li><h3><span class="mk" style="--logo:url(assets/network/bmw.svg);--r:2.8" aria-hidden="true"></span><span class="sr-only">BMW</span></h3>
+        <li><h3>BMW</h3>
           <ul role="list"><li><a href="https://www.bmwfwb.com/" rel="noopener">BMW of Fort Walton Beach <span>Fort Walton Beach, FL</span></a></li></ul></li>
-        <li><h3><span class="mk" style="--logo:url(assets/network/chevrolet.svg);--r:11.04" aria-hidden="true"></span><span class="sr-only">Chevrolet</span></h3>
+        <li><h3>Chevrolet</h3>
           <ul role="list"><li><a href="https://www.roncarter-gm.com/" rel="noopener">Ron Carter Chevrolet <span>Alvin, TX</span></a></li><li><a href="https://www.steverayman.com/" rel="noopener">Steve Rayman Chevrolet <span>Smyrna, GA</span></a></li></ul></li>
-        <li><h3 class="is-multi"><span class="mk" style="--logo:url(assets/network/chrysler.svg);--r:13.88" aria-hidden="true"></span><span class="mk" style="--logo:url(assets/network/dodge.svg);--r:13.87" aria-hidden="true"></span><span class="mk" style="--logo:url(assets/network/jeep.svg);--r:2.48" aria-hidden="true"></span><span class="mk" style="--logo:url(assets/network/ram.svg);--r:6.82" aria-hidden="true"></span><span class="sr-only">Chrysler, Dodge, Jeep and Ram</span></h3>
+        <li><h3>Chrysler, Dodge, Jeep and Ram</h3>
           <ul role="list"><li><a href="https://www.roncartercdjr.com/" rel="noopener">Ron Carter CDJR <span>Alvin, TX</span></a></li><li><a href="https://www.singingrivercdjr.com/" rel="noopener">Singing River CDJR <span>Florence, AL</span></a></li></ul></li>
-        <li><h3><span class="mk" style="--logo:url(assets/network/ford.svg);--r:2.54" aria-hidden="true"></span><span class="sr-only">Ford</span></h3>
+        <li><h3>Ford</h3>
           <ul role="list"><li><a href="https://www.roncarterford.com/" rel="noopener">Ron Carter Ford <span>Alvin, TX</span></a></li></ul></li>
-        <li><h3><span class="mk" style="--logo:url(assets/network/gmc.svg);--r:2.64" aria-hidden="true"></span><span class="sr-only">GMC</span></h3>
+        <li><h3>GMC</h3>
           <ul role="list"><li><a href="https://www.roncartergmc.com/" rel="noopener">Ron Carter GMC <span>Alvin, TX</span></a></li></ul></li>
-        <li><h3><span class="mk" style="--logo:url(assets/network/honda.svg);--r:8.26" aria-hidden="true"></span><span class="sr-only">Honda</span></h3>
+        <li><h3>Honda</h3>
           <ul role="list"><li><a href="https://www.singingriverhonda.com/" rel="noopener">Singing River Honda <span>Florence, AL</span></a></li></ul></li>
-        <li><h3><span class="mk" style="--logo:url(assets/network/mazda.svg);--r:5.4" aria-hidden="true"></span><span class="sr-only">Mazda</span></h3>
+        <li><h3>Mazda</h3>
           <ul role="list"><li><a href="https://www.mazdafwb.com/" rel="noopener">Mazda of Fort Walton Beach <span>Fort Walton Beach, FL</span></a></li></ul></li>
-        <li><h3><span class="mk" style="--logo:url(assets/network/mercedes-benz.svg);--r:9.2" aria-hidden="true"></span><span class="sr-only">Mercedes-Benz</span></h3>
+        <li><h3>Mercedes-Benz</h3>
           <ul role="list"><li><a href="https://www.mercedesbenzfwb.com/" rel="noopener">Mercedes-Benz of Fort Walton Beach <span>Fort Walton Beach, FL</span></a></li></ul></li>
-        <li><h3><span class="mk" style="--logo:url(assets/network/nissan.svg);--r:8.59" aria-hidden="true"></span><span class="sr-only">Nissan</span></h3>
+        <li><h3>Nissan</h3>
           <ul role="list"><li><a href="https://www.mausnissanofbrooksville.com/" rel="noopener">Maus Nissan of Brooksville <span>Brooksville, FL</span></a></li><li><a href="https://www.mausnissan.com/" rel="noopener">Maus Nissan of New Port Richey <span>New Port Richey, FL</span></a></li><li><a href="https://www.mausnissantampa.com/" rel="noopener">Maus Nissan of North Tampa <span>Tampa, FL</span></a></li><li><a href="https://www.singingrivernissan.com/" rel="noopener">Singing River Nissan <span>Florence, AL</span></a></li></ul></li>
-        <li><h3><span class="mk" style="--logo:url(assets/network/toyota.svg);--r:5.66" aria-hidden="true"></span><span class="sr-only">Toyota</span></h3>
+        <li><h3>Toyota</h3>
           <ul role="list"><li><a href="https://www.singingrivertoyota.com/" rel="noopener">Singing River Toyota <span>Tuscumbia, AL</span></a></li><li><a href="https://www.toyotafwb.com/" rel="noopener">Toyota of Fort Walton Beach <span>Fort Walton Beach, FL</span></a></li></ul></li>
-        <li><h3><img class="mk-img" src="assets/network/midwest.webp" alt="Midwest Automotive Designs" loading="lazy"></h3>
+        <li><h3>Midwest Automotive Designs</h3>
           <ul role="list"><li><a href="https://www.luxsprintervanforsale.com/" rel="noopener">Midwest Automotive Designs Sprinter Charlotte <span>Charlotte, NC</span></a></li></ul></li>
       </ul>
     </section>
+
+    <nav class="mega__site" data-group="site" aria-label="Sections">
+      <a href="#house"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg> The house</a>
+      <a href="#collection" data-filter="all"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5h14l2 5v5H3zM3 13h18M7 18v2M17 18v2"/></svg> Inventory</a>
+      <a href="#ownership"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg> Ownership</a>
+      <a href="#trade"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg> Buy, sell, trade</a>
+      <a href="#showrooms"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg> Showrooms</a>
+      <a href="#journal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg> News and Events</a>
+      <a class="mega__enquire" href="#enquire">Enquire <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </nav>
   </div>
 </div>
 <div class="mega-veil" aria-hidden="true"></div>
@@ -152,14 +158,14 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
     <div class="hero" data-hero="none">
       <canvas class="hero__ambient" width="480" height="270" aria-hidden="true"></canvas>
       <h1 class="display"><span class="display__word" data-display><span class="line">The rare ones</span> <span class="line">live here.</span></span></h1>
-      <div class="hero__what"><p>Luxury and exotic cars in Charlotte, North Carolina.</p><a href="#collection">See the inventory <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      <div class="hero__what"><p>Luxury and exotic cars in Charlotte, North Carolina.</p><a href="#collection">See the inventory <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="hero__more" href="#collection" data-filter="all" hidden>Inventory</a></div>
 
       <span class="hero__edge" aria-hidden="true"></span>
       <div class="bar" aria-hidden="true">
         <div class="bar__plates">
           <figure class="plate is-active" data-plate="collection" style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAPTGF2YzYwLjMuMTAwAP/bAEMAEgwNEA0LEhAOEBQTEhUbLB0bGBgbNicpICxAOURDPzk+PUdQZldHS2FNPT5ZeVphaW1yc3JFVX2GfG+FZnBybv/bAEMBExQUGxcbNB0dNG5JPklubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubv/AABEIABIAIAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AMKPWJ0GPLRvcipItZut+cKR/d21m+aOy077RIPuuV+lb8zIsdGmrOLfzXs5FXoGByKi/wCEgQZAt2XJ5IasRbmdYGi85/LY5Kk9TUe/HejmK1IaWiioEPfqPoKYaKKEM//Z) 50% 58% / cover"><video class="film" data-film="hero" muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg?v=2" style="--pos:50% 58%"><source src="assets/video/hero.mp4?v=2" type="video/mp4"></video></figure>
           <figure class="plate" data-plate="czinger"><img src="assets/img/czinger-21c-vmax-night.jpg" alt="" loading="lazy" style="--pos:58% 64%"><video class="film plate__film" data-marque-film="czinger" muted loop playsinline preload="none" data-src="assets/video/marque-czinger.mp4" style="--pos:58% 64%"></video></figure>
-          <figure class="plate" data-plate="ferrari"><img src="assets/img/ferrari-12cilindri.jpg" alt="" loading="lazy" style="--pos:50% 62%"></figure>
+          <figure class="plate" data-plate="ferrari"><img src="assets/img/ferrari-849-testarossa-film.jpg" alt="" loading="lazy" style="--pos:62% 62%"><video class="film plate__film" data-marque-film="ferrari" muted loop playsinline preload="none" data-src="assets/video/marque-ferrari.mp4" style="--pos:62% 62%"></video></figure>
           <figure class="plate" data-plate="koenigsegg"><img src="assets/img/koenigsegg-jesko-absolut.jpg" alt="" loading="lazy" style="--pos:40% 60%"></figure>
           <figure class="plate" data-plate="mclaren"><img src="assets/img/mclaren-w1-side.jpg" alt="" loading="lazy" style="--pos:46% 62%"><video class="film plate__film" data-marque-film="mclaren" muted loop playsinline preload="none" data-src="assets/video/marque-mclaren.mp4" style="--pos:46% 62%"></video></figure>
           <figure class="plate" data-plate="rolls-royce"><img src="assets/img/rollsroyce-spectre.jpg" alt="" loading="lazy" style="--pos:66% 70%"><video class="film plate__film" data-marque-film="rolls-royce" muted loop playsinline preload="none" data-src="assets/video/marque-rolls-royce.mp4" style="--pos:66% 70%"></video></figure>
@@ -169,12 +175,13 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
 
       <div class="pick" data-intro="fade">
         <p class="pick__now"><span class="mark" data-now-mark aria-hidden="true"></span><span class="sr-only" aria-live="polite" data-now-name>ZT Automotive Collection</span></p>
-        <ul class="index" role="list" aria-label="Choose the film in the frame">
-          <li><button class="index__item" type="button" data-key="czinger" data-credit="Film: Czinger Vehicles" aria-label="Czinger" aria-pressed="false"><i></i></button></li>
-          <li><button class="index__item" type="button" data-key="ferrari" data-credit="Image: Ferrari S.p.A." aria-label="Ferrari" aria-pressed="false"><i></i></button></li>
-          <li><button class="index__item" type="button" data-key="koenigsegg" data-credit="Image: Koenigsegg · photo Keno Zache" aria-label="Koenigsegg" aria-pressed="false"><i></i></button></li>
-          <li><button class="index__item" type="button" data-key="mclaren" data-credit="Film: McLaren Charlotte" aria-label="McLaren" aria-pressed="false"><i></i></button></li>
-          <li><button class="index__item" type="button" data-key="rolls-royce" data-credit="Film: Rolls-Royce Motor Cars Charlotte" aria-label="Rolls-Royce" aria-pressed="false"><i></i></button></li>
+        <ul class="index" role="list" aria-label="Choose the film">
+          <li><button class="index__item is-active" type="button" data-key="collection" data-film data-credit="Film: Czinger Vehicles" aria-label="ZT Automotive Collection" aria-pressed="true"><span class="mark mark--zt" aria-hidden="true"></span></button></li>
+          <li><button class="index__item" type="button" data-key="czinger" data-film data-credit="Film: Czinger Vehicles" aria-label="Czinger" aria-pressed="false"><i></i><span class="mark mark--czinger" aria-hidden="true"></span></button></li>
+          <li><button class="index__item" type="button" data-key="ferrari" data-film data-credit="Image: Ferrari S.p.A." aria-label="Ferrari" aria-pressed="false"><i></i><span class="mark mark--ferrari" aria-hidden="true"></span></button></li>
+          <li><button class="index__item" type="button" data-key="koenigsegg" data-film data-credit="Image: Koenigsegg · photo Keno Zache" aria-label="Koenigsegg" aria-pressed="false"><i></i><span class="mark mark--koenigsegg" aria-hidden="true"></span></button></li>
+          <li><button class="index__item" type="button" data-key="mclaren" data-film data-credit="Film: McLaren Charlotte" aria-label="McLaren" aria-pressed="false"><i></i><span class="mark mark--mclaren" aria-hidden="true"></span></button></li>
+          <li><button class="index__item" type="button" data-key="rolls-royce" data-film data-credit="Film: Rolls-Royce Motor Cars Charlotte" aria-label="Rolls-Royce" aria-pressed="false"><i></i><span class="mark mark--rr" aria-hidden="true"></span></button></li>
         </ul>
         <p class="pick__step"><button type="button" data-step="-1" aria-label="Previous brand"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span data-step-n aria-hidden="true">0 / 5</span><button type="button" data-step="1" aria-label="Next brand"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></p>
       </div>
@@ -183,7 +190,7 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
         <p data-readout-credit>Film: Czinger Vehicles</p>
         <button class="vbtn" type="button" data-film-toggle="hero" aria-pressed="false"><svg class="ico ico--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="ico ico--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Pause film</span></button>
       </div>
-      <p class="scrollcue" data-intro="fade" aria-hidden="true"><span></span>Scroll</p>
+      <p class="scrollcue" data-intro="fade" aria-hidden="true"><svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 7 7 7-7"/><path d="m5 16 7 7 7-7"/></svg></p>
     </div>
 
     <!-- ===== 2 · the monolith — five marques; a column widens in place until it is the whole scene ===== -->
@@ -199,9 +206,9 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
         </span>
         <span class="col__spine" aria-hidden="true"><span class="col__spine-t">Czinger</span></span>
         <div class="col__open" id="open-czinger">
-          <h3><span>Czinger Charlotte</span></h3>
+          <h3><span>Czinger<br>Charlotte</span></h3>
           <p class="col__place"><span>1316 South Tryon St · Charlotte, NC 28203</span></p>
-          <p class="col__acts"><a class="is-primary" href="#collection" data-filter="czinger">Czinger in the collection</a><a href="https://www.czingerclt.com/" rel="noopener">Showroom site <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="tel:+17042480009">(704) 248-0009</a></p>
+          <p class="col__acts"><a class="is-primary" href="#collection" data-filter="czinger">Current range</a><a href="https://www.czingerclt.com/" rel="noopener">Showroom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="tel:+17042480009"><i>Contact</i>(704) 248-0009</a></p>
         </div>
       </article>
       <article class="col" data-col="ferrari" data-pos="62% 58%" data-pos-open="60% 62%">
@@ -214,9 +221,10 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
         </span>
         <span class="col__spine" aria-hidden="true"><span class="col__spine-t">Ferrari</span></span>
         <div class="col__open" id="open-ferrari">
-          <h3><span>Ferrari</span></h3>
-          <p class="col__place"><span>No ZT showroom is published for Ferrari yet. To be confirmed.</span></p>
-          <p class="col__acts"><a class="is-primary" href="#collection" data-filter="ferrari">Ferrari in the collection</a></p>
+          <h3><span>Ferrari<br>Charlotte</span></h3>
+          <!-- PLACEHOLDER (Alex, 28 Nov 2026: "ferrari simuliruj"): no ZT Ferrari showroom is published. The address, the showroom link and the number below are not real. -->
+          <p class="col__place"><span>Placeholder address · Charlotte, NC · to be confirmed</span></p>
+          <p class="col__acts"><a class="is-primary" href="#collection" data-filter="ferrari">Current range</a><a role="link" aria-disabled="true" title="Placeholder: no showroom site yet">Showroom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a role="link" aria-disabled="true" title="Placeholder: not a real number"><i>Contact</i>(704) 555-0100</a></p>
         </div>
       </article>
       <article class="col" data-col="koenigsegg" data-pos="56% 62%" data-pos-open="50% 66%">
@@ -229,9 +237,9 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
         </span>
         <span class="col__spine" aria-hidden="true"><span class="col__spine-t">Koenigsegg</span></span>
         <div class="col__open" id="open-koenigsegg">
-          <h3><span>Koenigsegg Charlotte</span></h3>
+          <h3><span>Koenigsegg<br>Charlotte</span></h3>
           <p class="col__place"><span>6010 Kenley Ln · Charlotte, NC 28217</span></p>
-          <p class="col__acts"><a class="is-primary" href="#collection" data-filter="koenigsegg">Koenigsegg in the collection</a><a href="https://www.koenigseggnc.com/" rel="noopener">Showroom site <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="tel:+17042488699">704-248-8699</a></p>
+          <p class="col__acts"><a class="is-primary" href="#collection" data-filter="koenigsegg">Current range</a><a href="https://www.koenigseggnc.com/" rel="noopener">Showroom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="tel:+17042488699"><i>Contact</i>(704) 248-8699</a></p>
         </div>
       </article>
       <article class="col" data-col="mclaren" data-pos="50% 55%" data-pos-open="50% 48%">
@@ -244,13 +252,13 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
         </span>
         <span class="col__spine" aria-hidden="true"><span class="col__spine-t">McLaren</span></span>
         <div class="col__open" id="open-mclaren">
-          <h3><span>McLaren Charlotte</span></h3>
+          <h3><span>McLaren<br>Charlotte</span></h3>
           <p class="col__place"><span>6010 Kenley Ln, Suite C · Charlotte, NC 28217</span></p>
-          <p class="col__acts"><a class="is-primary" href="#collection" data-filter="mclaren">McLaren in the collection</a><a href="https://www.charlottemclaren.com/" rel="noopener">Showroom site <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="tel:+17042480009">(704) 248-0009</a></p>
+          <p class="col__acts"><a class="is-primary" href="#collection" data-filter="mclaren">Current range</a><a href="https://www.charlottemclaren.com/" rel="noopener">Showroom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="tel:+17042480009"><i>Contact</i>(704) 248-0009</a></p>
         </div>
       </article>
-      <article class="col" data-col="rolls-royce" data-pos="62% 62%" data-pos-open="50% 64%">
-        <img src="assets/img/col-rollsroyce-cullinan.jpg" alt="Rolls-Royce Cullinan by a lake at dawn" loading="lazy" style="--pos:62% 62%">
+      <article class="col" data-col="rolls-royce" data-pos="40% 60%" data-pos-open="52% 58%">
+        <img src="assets/img/col-rollsroyce-spectre-night.jpg" alt="Rolls-Royce Spectre in pale blue on a city street at night" loading="lazy" style="--pos:40% 60%">
         <span class="col__shade"></span>
         <button class="col__hit" type="button" aria-expanded="false" aria-controls="open-rolls-royce"><span class="sr-only">Rolls-Royce: open</span></button>
         <span class="col__body">
@@ -261,7 +269,7 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
         <div class="col__open" id="open-rolls-royce">
           <h3><span>Rolls-Royce Motor Cars Charlotte</span></h3>
           <p class="col__place"><span>1316 South Tryon St · Charlotte, NC 28203</span></p>
-          <p class="col__acts"><a class="is-primary" href="#collection" data-filter="rolls-royce">Rolls-Royce in the collection</a><a href="https://www.rollsroycemotorcarscharlotte.com/" rel="noopener">Showroom site <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="tel:+17042487766">(704) 248-7766</a></p>
+          <p class="col__acts"><a class="is-primary" href="#collection" data-filter="rolls-royce">Current range</a><a href="https://www.rollsroycemotorcarscharlotte.com/" rel="noopener">Showroom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="tel:+17042487766"><i>Contact</i>(704) 248-7766</a></p>
         </div>
       </article>
     </div>
@@ -280,32 +288,35 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
         <p>ZT Automotive is a family-owned dealership group, founded in 2014 by the Badar Family Office. The ZT Automotive Collection in Charlotte is its luxury and exotic house.</p>
         <a class="more more--ink" href="https://www.ztautogroup.com/about/" rel="noopener">About ZT Automotive <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
         </div>
-        <div class="past" aria-labelledby="past-title">
-          <h3 id="past-title">History</h3>
-          <div class="past__nav" role="group" aria-label="Choose a year">
-            <button type="button" aria-pressed="false" data-year="0">2014</button>
-            <button type="button" aria-pressed="false" data-year="1">2015</button>
-            <button type="button" aria-pressed="false" data-year="2">2018</button>
-            <button type="button" aria-pressed="false" data-year="3">2020</button>
-            <button type="button" aria-pressed="false" data-year="4">2024</button>
-            <button type="button" aria-pressed="false" data-year="5">2025</button>
-            <button type="button" aria-pressed="true" data-year="6" class="is-active">2026</button>
-          </div>
-          <ol class="past__list" role="list" aria-live="polite">
-            <li class="past__event"><b>2014</b> ZT Automotive is founded.</li>
-            <li class="past__event"><b>2015</b> Fort Walton Beach, Florida: Toyota, Mercedes-Benz, BMW and Mazda.</li>
-            <li class="past__event"><b>2018</b> Steve Rayman Chevrolet, Georgia.</li>
-            <li class="past__event"><b>2020</b> Ron Carter in Alvin, Texas: Ford, Chevrolet, CDJR and GMC.</li>
-            <li class="past__event"><b>2024</b> Tuscumbia and Florence, Alabama: Toyota, Honda, CDJR and Nissan.</li>
-            <li class="past__event"><b>2025</b> The Tampa area, Florida: Acura and Nissan.</li>
-            <li class="past__event is-active"><b>2026</b> Charlotte: McLaren and Rolls-Royce Motor Cars join, and the ZT Automotive Collection begins.</li>
-          </ol>
-        </div>
       </div>
       <figure class="house__photo">
         <span class="clipbox"><img src="assets/img/kenley-exterior.jpg" alt="The McLaren Charlotte showroom at dusk: a dark, flat-fronted building with three glazed openings across a wide forecourt" loading="lazy" style="--pos:50% 46%"></span>
-        <figcaption>McLaren Charlotte, 6010 Kenley Lane. Photo: McLaren Charlotte.</figcaption>
+        <figcaption>McLaren Charlotte, 6010 Kenley Lane.</figcaption>
       </figure>
+    </div>
+
+    <div class="past" aria-labelledby="past-title">
+      <h3 id="past-title">History</h3>
+      <div class="past__nav" role="group" aria-label="Choose a year">
+        <button type="button" aria-pressed="false" data-year="0">2014</button>
+        <button type="button" aria-pressed="false" data-year="1">2015</button>
+        <button type="button" aria-pressed="false" data-year="2">2018</button>
+        <button type="button" aria-pressed="false" data-year="3">2020</button>
+        <button type="button" aria-pressed="false" data-year="4">2021</button>
+        <button type="button" aria-pressed="false" data-year="5">2024</button>
+        <button type="button" aria-pressed="false" data-year="6">2025</button>
+        <button type="button" aria-pressed="true" data-year="7" class="is-active">2026</button>
+      </div>
+      <ol class="past__list" role="list">
+        <li class="past__event"><b>2014</b> <span class="past__text">ZT Automotive is founded.</span><span class="past__prints"><span class="past__plate" role="img" aria-label="The ZT monogram"></span></span></li>
+        <li class="past__event"><b>2015</b> <span class="past__text">Fort Walton Beach, Florida: Toyota, Mercedes-Benz, BMW and Mazda.</span><span class="past__prints"><img src="assets/img/history/toyota-ft-walton-beach.webp" alt="A ribbon is cut in front of Toyota of Fort Walton Beach by a large group of staff and guests" loading="lazy" width="750" height="500"></span></li>
+        <li class="past__event"><b>2018</b> <span class="past__text">The Toyota and Mazda dealerships in Fort Walton Beach are renovated. Steve Rayman Chevrolet, Georgia, joins.</span><span class="past__prints"><img src="assets/img/history/ft-walton-1.webp" alt="The renovated Toyota showroom: a reception desk and cars on a tiled floor" loading="lazy" width="750" height="500"><img src="assets/img/history/ft-walton-3.webp" alt="The renovated Mazda reception with the Mazda name on a dark wall" loading="lazy" width="750" height="500"></span></li>
+        <li class="past__event"><b>2020</b> <span class="past__text">Ron Carter in Alvin, Texas: Ford, Chevrolet, CDJR and GMC.</span><span class="past__prints"><img src="assets/img/history/ron-carter.webp" alt="The Ron Carter Chevrolet and GMC dealership seen from above its forecourt" loading="lazy" width="750" height="500"></span></li>
+        <li class="past__event"><b>2021</b> <span class="past__text">Mercedes-Benz and BMW in Fort Walton Beach are renovated.</span><span class="past__prints"><img src="assets/img/history/2021-1.webp" alt="The BMW and Mercedes-Benz buildings in Fort Walton Beach with cars in front" loading="lazy" width="750" height="500"><img src="assets/img/history/2021-2.webp" alt="The same dealership from the air" loading="lazy" width="750" height="500"></span></li>
+        <li class="past__event"><b>2024</b> <span class="past__text">Tuscumbia and Florence, Alabama: Toyota, Honda, CDJR and Nissan.</span><span class="past__prints"><img src="assets/img/history/2024-2.webp" alt="The Toyota dealership in Alabama with new cars in front" loading="lazy" width="750" height="500"><img src="assets/img/history/2024-4.webp" alt="The Honda dealership in Alabama" loading="lazy" width="750" height="500"></span></li>
+        <li class="past__event"><b>2025</b> <span class="past__text">The Tampa area, Florida: Acura and Nissan.</span><span class="past__prints"><img src="assets/img/history/maus-acura-3.jpg" alt="Two men shake hands in front of the Maus Nissan dealership" loading="lazy" width="750" height="500"><img src="assets/img/history/maus-acura-17.jpg" alt="The Maus Acura building" loading="lazy" width="750" height="500"></span></li>
+        <li class="past__event is-active"><b>2026</b> <span class="past__text">Charlotte: McLaren and Rolls-Royce Motor Cars join, and the ZT Automotive Collection begins.</span><span class="past__prints"><img src="assets/img/charlotte-rooftop.jpg" alt="Seven McLarens lined up on a rooftop with the Charlotte skyline behind them" loading="lazy" width="1920" height="882"><img src="assets/social/mclaren-rooftop.jpg" alt="A blue McLaren with its doors raised on a rooftop in Uptown Charlotte" loading="lazy" width="1323" height="882"></span></li>
+      </ol>
     </div>
 
     <p class="sum" aria-label="ZT Automotive: established 2014, 18 dealerships, 20 brands, 5 states">
@@ -327,7 +338,7 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
         <button class="filter__btn" type="button" data-filter="mclaren" aria-pressed="false">McLaren<sup>29</sup></button>
         <button class="filter__btn" type="button" data-filter="rolls-royce" aria-pressed="false">Rolls-Royce<sup>64</sup></button>
       </div>
-      <h2 id="stock-title" data-word>Inventory</h2>
+      <h2 id="stock-title"><img class="stock__hand" src="assets/the-collection.svg" alt="The Collection" width="678" height="126"></h2>
     </header>
 
     <ol class="lots" role="list" data-lots>
@@ -429,7 +440,7 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
       <label><span>Model</span><select name="model" data-model disabled><option value="">Any model</option></select></label>
       <button class="find__go" type="submit"><span data-find-label>Browse all 240</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></button>
     </form>
-    <p class="stock__note">Read from the showrooms’ live listings on 24 November 2026. Price and availability change daily. Photographs: McLaren Charlotte and Rolls-Royce Motor Cars Charlotte.</p>
+    <p class="stock__note">Read from the showrooms’ live listings on 24 November 2026. Price and availability change daily.</p>
     <script type="application/json" data-facets>{"CZINGER":[["21C","21C",1]],"MCLAREN":[["620R","620R",1],["720S SPIDER","720S Spider",1],["750S","750S",4],["750S SPIDER","750S Spider",3],["765LT SPIDER","765LT Spider",1],["ARTURA","Artura",1],["ARTURA SPIDER","Artura Spider",11],["ELVA","Elva",1],["GT","GT",1],["GTS","GTS",3],["SENNA","Senna",2]],"KOENIGSEGG":[["REGERA","Regera",1]],"LAMBORGHINI":[["AVENTADOR","Aventador",3],["HURACAN","Huracán",8],["MURCIELAGO","Murciélago",1],["REVUELTO","Revuelto",3],["URUS","Urus",10]],"PORSCHE":[["911","911",15],["CAYENNE","Cayenne",1],["MACAN","Macan",1]],"FERRARI":[["458 SPIDER","458 Spider",1],["488 GTB","488 GTB",4],["488 PISTA","488 Pista",1],["488 PISTA SPIDER","488 Pista Spider",1],["488 SPIDER","488 Spider",8],["599 GTB FIORANO","599 GTB Fiorano",2],["812 GTS","812 GTS",6],["F12BERLINETTA","F12berlinetta",1],["F8 SPIDER","F8 Spider",5],["F8 TRIBUTO","F8 Tributo",2],["PUROSANGUE","Purosangue",2],["SF90 SPIDER","SF90 Spider",1],["SF90 STRADALE","SF90 Stradale",1]],"ROLLS-ROYCE":[["BLACK BADGE CULLINAN","Black Badge Cullinan",10],["BLACK BADGE DAWN","Black Badge Dawn",1],["BLACK BADGE GHOST","Black Badge Ghost",2],["BLACK BADGE SPECTRE","Black Badge Spectre",1],["CULLINAN","Cullinan",30],["DAWN","Dawn",3],["GHOST","Ghost",6],["PHANTOM","Phantom",8],["PHANTOM DROPHEAD COUPE","Phantom Drophead Coupe",1],["SPECTRE","Spectre",1],["WRAITH","Wraith",1]],"MERCEDES-BENZ":[["G-CLASS","G-Class",9],["GLS","GLS",3],["S-CLASS","S-Class",2],["SLS AMG","SLS AMG",1],["SPRINTER","Sprinter",21]],"ASTON MARTIN":[["DB12","DB12",1],["DBS","DBS",1],["DBX","DBX",2],["VANTAGE","Vantage",1]],"BENTLEY":[["BENTAYGA","Bentayga",1],["CONTINENTAL","Continental",1],["FLYING SPUR","Flying Spur",1]],"AUDI":[["R8","R8",3]],"LAND ROVER":[["DEFENDER","Defender",1],["RANGE ROVER","Range Rover",3],["RANGE ROVER SPORT","Range Rover Sport",1],["RANGE ROVER VELAR","Range Rover Velar",1]],"FREIGHTLINER":[["CUSTOM CHASSIS","Custom Chassis",1]],"CADILLAC":[["ESCALADE-V","Escalade-V",1]],"SHELBY BACKDRAFT":[["COBRA ROADSTER","Cobra Roadster",1]],"BMW":[["M4","M4",1]],"CHEVROLET":[["CORVETTE","Corvette",3]],"FORD":[["MUSTANG","Mustang",1]],"RIVIAN":[["R1T","R1T",1]],"MASERATI":[["GRECALE","Grecale",3],["LEVANTE","Levante",1]],"RAM":[["1500","1500",1]],"DODGE":[["VIPER","Viper",1]]}</script>
   </section>
 
@@ -441,7 +452,6 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
       </span>
       <figcaption>
         <button class="vbtn" type="button" data-film-toggle="craft" aria-pressed="false"><svg class="ico ico--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="ico ico--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Pause film</span></button>
-        <span>A coachline painted by hand at Goodwood. Film: Rolls-Royce Motor Cars · editorial use.</span>
       </figcaption>
     </figure>
 
@@ -449,14 +459,13 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
       <p class="eyebrow">Ownership</p>
       <h2 id="craft-title">Care, after the keys.</h2>
       <ol class="services" role="list">
-        <li><a href="https://www.charlottemclaren.com/service/" rel="noopener"><b>Service centre</b><span>McLaren Charlotte · 704-248-8682</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></li>
+        <li><a href="https://www.charlottemclaren.com/service/" rel="noopener"><b>Service center</b><span>McLaren Charlotte · 704-248-8682</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></li>
         <li><a href="https://www.koenigseggnc.com/service-parts/" rel="noopener"><b>Factory-authorised service and parts</b><span>Koenigsegg Charlotte</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></li>
         <li><a href="https://www.rollsroycemotorcarscharlotte.com/service-appointment/" rel="noopener"><b>Book a service appointment</b><span>Rolls-Royce Motor Cars Charlotte</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></li>
         <li><a href="https://www.charlottemclaren.com/road-side-assistance/" rel="noopener"><b>Roadside assistance</b><span>McLaren Roadside Assistance · 855-462-5273</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></li>
       </ol>
       <figure class="craft__hall" data-reveal>
         <span class="clipbox"><img src="assets/img/kenley-workshop.jpg" alt="Service bays with cars on lifts in a large workshop hall" loading="lazy" style="--pos:50% 60%"></span>
-        <figcaption>The service hall at 6010 Kenley Lane. Frame from McLaren Charlotte’s film.</figcaption>
       </figure>
     </div>
   </section>
@@ -495,10 +504,6 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
         </ul>
       </article>
     </div>
-    <figure class="deal__fig" data-reveal>
-      <span class="clipbox"><img src="assets/img/people-team.jpg" alt="A ZT Automotive team in front of a dealership" loading="lazy" style="--pos:50% 40%"></span>
-      <figcaption>The people you deal with. A ZT Automotive team, Tampa. Photo: ZT Automotive.</figcaption>
-    </figure>
   </section>
 
   <!-- ===== interlude · the monogram's three bars. A brand moment, not a menu ===== -->
@@ -540,7 +545,6 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
             <li><span class="doorway__plain">Midwest Automotive Designs</span><a href="https://www.luxsprintervanforsale.com/" rel="noopener">Sprinter Charlotte <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><span></span></li>
           </ul>
           <p class="doorway__foot"><a href="https://www.charlottemclaren.com/directions/" rel="noopener">Directions</a><span>Charlotte, NC 28217</span><button class="vbtn" type="button" data-film-toggle="showroom" aria-pressed="false"><svg class="ico ico--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="ico ico--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Pause film</span></button></p>
-          <p class="doorway__credit">Film: McLaren Charlotte</p>
         </div>
       </article>
 
@@ -555,15 +559,12 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
             <li><span class="mark mark--czinger" aria-hidden="true"></span><a href="https://www.czingerclt.com/" rel="noopener">Czinger Charlotte <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="tel:+17042480009">(704) 248-0009</a></li>
           </ul>
           <p class="doorway__foot"><a href="https://www.rollsroycemotorcarscharlotte.com/directions/" rel="noopener">Directions</a><span>Charlotte, NC 28203</span></p>
-          <p class="doorway__credit">Photo: ZT Automotive</p>
         </div>
       </article>
     </div>
 
     <figure class="skyline" data-reveal>
-      <span class="clipbox"><img src="assets/img/charlotte-rooftop.jpg" alt="Seven McLarens lined up on a rooftop with the Charlotte skyline behind them" loading="lazy" style="--pos:50% 60%"></span>
-      <figcaption>Uptown Charlotte from a rooftop. Photo: McLaren Charlotte.</figcaption>
-    </figure>
+      <span class="clipbox"><img src="assets/img/charlotte-rooftop.jpg" alt="Seven McLarens lined up on a rooftop with the Charlotte skyline behind them" loading="lazy" style="--pos:50% 60%"></span>    </figure>
 
     <div class="group" id="network" aria-labelledby="group-title">
       <div class="atlas" data-atlas>
@@ -573,10 +574,10 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
             <svg class="atlas__leads" aria-hidden="true"><defs></defs></svg>
             <div class="atlas__tags" aria-hidden="true"></div>
           </div>
-          <div class="atlas__side"><div class="atlas__card"><p class="atlas__title" aria-hidden="true">ZT Automotive across the Southeast</p></div></div>
+          <div class="atlas__side"><div class="atlas__card"><p class="atlas__title" aria-hidden="true">Explore Our Dealership Network</p></div></div>
         </div>
       </div>
-      <h3 id="group-title">ZT Automotive across the Southeast</h3>
+      <h3 id="group-title">Explore Our Dealership Network</h3>
       <div class="group__cols">
         <dl>
           <dt>Alabama</dt>
@@ -614,7 +615,7 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
   <!-- ===== 8 · journal — news, community, social. Typographic ===== -->
   <section class="journal" id="journal" aria-labelledby="journal-title">
     <header class="journal__head">
-      <h2 id="journal-title">Journal</h2>
+      <h2 id="journal-title">News and Events</h2>
       <a class="more" href="https://www.ztautogroup.com/in-the-press/" rel="noopener">All press <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
     </header>
 
@@ -684,7 +685,13 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
         <div><dt>Koenigsegg</dt><dd><a href="tel:+17042488699">704-248-8699</a></dd></div>
         <div><dt>ZT Automotive, group line</dt><dd><a href="tel:+18322716197">832-271-6197</a></dd></div>
       </dl>
-      <p class="enquire__note">Showroom hours and a single enquiry address for the Collection are to be confirmed. <a href="https://www.ztautogroup.com/contact/" rel="noopener">Contact form at ztautogroup.com</a></p>
+      <!-- PLACEHOLDER (Alex, 28 Nov 2026: "simuliruj eto"): the hours and the enquiry address below are simulated for the layout. ZT has confirmed neither. Replace before anything is published. The contact form link is real. -->
+      <dl class="enquire__facts enquire__facts--more" data-placeholder="hours and enquiry address simulated">
+        <div><dt>Monday to Friday</dt><dd>9 am – 7 pm</dd></div>
+        <div><dt>Saturday</dt><dd>9 am – 6 pm</dd></div>
+        <div><dt>Enquiries</dt><dd><a href="mailto:collection@ztautogroup.com">collection@ztautogroup.com</a></dd></div>
+        <div><dt>Contact form</dt><dd><a href="https://www.ztautogroup.com/contact/" rel="noopener">ztautogroup.com</a></dd></div>
+      </dl>
     </section>
   </div>
 </main>
@@ -694,7 +701,7 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
     <a class="foot__brand" href="#top" aria-label="ZT Automotive Collection, back to top"><img src="assets/zt-monogram-white.png" alt="" width="64" height="75" loading="lazy"><span>ZT Automotive<br>Collection</span></a>
     <nav class="foot__nav" aria-label="Footer">
       <div><h2>Brands</h2><a href="#collection" data-filter="czinger">Czinger</a><a href="#collection" data-filter="ferrari">Ferrari</a><a href="#collection" data-filter="koenigsegg">Koenigsegg</a><a href="#collection" data-filter="mclaren">McLaren</a><a href="#collection" data-filter="rolls-royce">Rolls-Royce</a></div>
-      <div><h2>The Collection</h2><a href="#house">The house</a><a href="#collection" data-filter="all">Inventory</a><a href="#ownership">Ownership</a><a href="#trade">Buy, sell, trade</a><a href="#showrooms">Showrooms</a><a href="#journal">Journal</a></div>
+      <div><h2>The Collection</h2><a href="#house">The house</a><a href="#collection" data-filter="all">Inventory</a><a href="#ownership">Ownership</a><a href="#trade">Buy, sell, trade</a><a href="#showrooms">Showrooms</a><a href="#journal">News and Events</a></div>
       <div><h2>ZT Automotive</h2><a href="#network">Group dealerships</a><a href="https://www.ztautogroup.com/" rel="noopener">ztautogroup.com</a><a href="https://www.ztautogroup.com/careers/" rel="noopener">Careers</a><a href="https://www.ztautogroup.com/zt-automotive-foundation/" rel="noopener">Foundation</a><a href="https://investor.ztcorporate.com/" rel="noopener">Investors</a></div>
       <div><h2>Follow</h2><a href="https://www.instagram.com/ztautogroup/" rel="noopener">Instagram</a><a href="https://www.facebook.com/ZTAutomotive/" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/ztautomotive/" rel="noopener">LinkedIn</a><a href="#enquire">Enquire</a></div>
     </nav>
@@ -702,14 +709,14 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
   <div class="foot__base">
     <p>© 2026 ZT Automotive</p>
     <p><a href="https://www.ztautogroup.com/privacy-policy/" rel="noopener">Privacy policy</a></p>
-    <p class="foot__credits">Prototype for internal review. Listings as published on 24 November 2026. Photography and film © Czinger Vehicles, Ferrari S.p.A., Koenigsegg (Keno Zache), McLaren Automotive, McLaren Charlotte, Rolls-Royce Motor Cars and ZT Automotive; marks are the property of their owners.</p>
+    <p class="foot__credits">Powered by All Auto Network</p>
   </div>
 </footer>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
-<script defer src="main.js?v=55"></script>
-<script defer src="home.js?v=55"></script>
+<script defer src="main.js?v=68"></script>
+<script defer src="home.js?v=83"></script>
 </body>
 </html>

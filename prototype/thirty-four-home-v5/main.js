@@ -13,7 +13,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  const M = Math.tan(34 * Math.PI / 180);           // slope of the ZT bars
+  // slope of the hero's diagonal. On desktop it is the angle of the slanted keys (Enquire, See the inventory: skewX(-34deg), that is 56 degrees from the horizontal), so the two read as one line (Alex, 28 Nov 2026). Phones keep the 34-degree band: a steeper one would stand almost upright on a narrow screen.
+  const M = Math.tan((window.matchMedia('(max-width: 900px)').matches ? 34 : 56) * Math.PI / 180);
   const stage = $('#stage');
   const heroEl = $('.hero');
   // phones get their own composition: the bar crosses the screen, the columns become stacked bands
@@ -23,7 +24,7 @@
   const plates = $('.bar__plates'), glassEdge = $('.hero__edge');
   const wordEl = $('[data-display]');
   // ?slogan=2|3|4 shows the other lines that were written; the one in the markup is the one chosen
-  const SLOGANS = { 2: ['Five marques.', 'One house.'], 3: ['Extraordinary,', 'by name.'], 4: ['Driven by', 'excellence.'] };
+  const SLOGANS = { 2: ['Five brands.', 'One house.'], 3: ['Extraordinary,', 'by name.'], 4: ['Driven by', 'excellence.'] };
   const alt = SLOGANS[new URLSearchParams(location.search).get('slogan')];
   if (alt) $$('.line', wordEl).forEach((l, i) => { l.textContent = alt[i]; });
   const cols = $$('.col');
@@ -37,13 +38,26 @@
   heroEl.dataset.hero = (new URLSearchParams(location.search).get('hero') || 'none');
   const name = btn => { nowMark.className = 'mark' + (btn ? ' mark--' + btn.dataset.key : ''); nowName.textContent = btn ? btn.getAttribute('aria-label') : 'ZT Automotive Collection'; stepN.textContent = ORDER.indexOf(btn || null) + ' / 5'; };
   const announce = key => document.dispatchEvent(new CustomEvent('zt:marque', { detail: { key } }));
+  // the large line is about the company on every slide; under it the brand's name alone, with two buttons: Current range and Inventory (Alex, 28 Nov 2026)
+  const pager = heroEl.dataset.hero === 'none';
+  const whatEl = $('.hero__what'), whatP = $('p', whatEl), whatA = $('a', whatEl), moreA = $('.hero__more', whatEl);
+  const WORDS = {
+    // the large line changes with every slide (Alex, 28 Nov 2026) and stays about the company. Lines 2 to 4 are the slogans written earlier (SLOGANS above); the last two are new copy, to be approved.
+    collection: { lines: [...$$('.line', wordEl)].map(l => l.textContent), sub: whatP.textContent, cta: whatA.firstChild.textContent.trim(), filter: 'all' },
+    czinger: { lines: ['Five brands.', 'One house.'], sub: 'Czinger', cta: 'Current range', filter: 'czinger' },
+    ferrari: { lines: ['Extraordinary,', 'by name.'], sub: 'Ferrari', cta: 'Current range', filter: 'ferrari' },
+    koenigsegg: { lines: ['Driven by', 'excellence.'], sub: 'Koenigsegg', cta: 'Current range', filter: 'koenigsegg' },
+    mclaren: { lines: ['Built to be', 'collected.'], sub: 'McLaren', cta: 'Current range', filter: 'mclaren' },
+    'rolls-royce': { lines: ['Kept for', 'the few.'], sub: 'Rolls-Royce', cta: 'Current range', filter: 'rolls-royce' },
+  };
+  const put = key => { const w = WORDS[key]; if (!w) return; const brand = key !== 'collection'; wordEl.innerHTML = w.lines.map(l => `<span class="line">${l}</span>`).join(' '); whatP.textContent = w.sub; whatP.classList.toggle('is-brand', brand); whatA.firstChild.textContent = w.cta + ' '; whatA.dataset.filter = w.filter; if (moreA) moreA.hidden = !brand; };
 
   /* ---------- geometry ---------- */
   const G = { W: 0, H: 0, cx: 0, cy: 0, T: 0, gap: 0 };
   function measure() {
     G.W = heroEl.clientWidth; G.H = heroEl.clientHeight;
     if (mobile) { G.cx = G.W * 0.5; G.cy = G.H * 0.39; G.T = G.H * 0.31; G.gap = 14; return; }
-    G.cx = G.W * 0.60;  G.cy = G.H * 0.56;
+    G.cy = G.H * 0.56;  G.cx = G.W * 0.40 + 0.18 * G.H / M;   // the screen is divided 40 / 60 (Alex, 28 Nov 2026; 30 / 70 was tried first): at mid-height the diagonal stands at 40% of the width, the film has the other 60%
     G.T = G.H * 0.48;   G.gap = Math.max(18, G.H * 0.026);
   }
   // the control is a broken line laid along the bar: above its upper edge on desktop, below its lower edge on phones
@@ -62,8 +76,10 @@
     const cx = G.cx + dx, cy = G.cy + dy;
     const c = x => cy - M * (x - cx);
     const x0 = -60, x1 = G.W + 60, h = band.t / 2;
+    // on desktop the film has no lower edge: below the diagonal it is clear to the foot of the screen, no glass and no dark corner (Alex, 28 Nov 2026)
+    const low = x => (mobile ? c(x) + h : Math.max(c(x) + h, G.H + 60));
     bar.style.clipPath =
-      `polygon(${x0}px ${c(x0) - h}px, ${x1}px ${c(x1) - h}px, ${x1}px ${c(x1) + h}px, ${x0}px ${c(x0) + h}px)`;
+      `polygon(${x0}px ${c(x0) - h}px, ${x1}px ${c(x1) - h}px, ${x1}px ${low(x1)}px, ${x0}px ${low(x0)}px)`;
     if (glassEdge) glassEdge.style.clipPath = `polygon(${x0}px ${c(x0) - h - 1.4}px, ${x1}px ${c(x1) - h - 1.4}px, ${x1}px ${c(x1) - h}px, ${x0}px ${c(x0) - h}px)`;
     // the footage moves a little less than the band → depth along the same axis
     plates.style.transform = `translate3d(${dx * 0.55}px, ${dy * 0.55}px, 0)`;
@@ -77,7 +93,7 @@
     const n = cols.length;
     cols.forEach((col, i) => {
       const x0 = col.offsetLeft, x1 = x0 + col.offsetWidth;
-      const lower = x => G.cy + G.T / 2 - M * (x - G.cx) + G.gap;
+      const lower = x => G.H + M * (G.W - x) + 2;                 // the columns wait wholly below the screen and keep the 34-degree slant as they rise
       const delay = (n - 1 - i) * 0.09;                        // right-hand columns lead, like the diagonal
       const local = Math.min(Math.max((colState.p - delay) / (1 - 0.36), 0), 1);
       const e = ease(local);
@@ -85,6 +101,7 @@
       const a = Math.max(0, (lower(x0) + push) * (1 - e));
       const b = Math.max(0, (lower(x1) + push) * (1 - e));
       col.style.clipPath = `polygon(0 ${a}px, 100% ${b}px, 100% 100%, 0 100%)`;
+      col.style.setProperty('--peek', (1 - e).toFixed(4));   // 1 while the column lies under the hero's diagonal, 0 when it stands: its photograph is unseen on the hero
     });
   }
 
@@ -99,7 +116,7 @@
       const key = cur ? cur.dataset.key : 'collection';
       items.forEach(b => { b.classList.toggle('is-active', b === cur); b.setAttribute('aria-pressed', String(b === cur)); });
       $$('.plate').forEach(p => p.classList.toggle('is-active', p.dataset.plate === key));
-      creditEl.textContent = cur ? cur.dataset.credit : HOME; name(cur);
+      creditEl.textContent = cur ? cur.dataset.credit : HOME; name(cur); put(WORDS[key] ? key : 'collection');
       announce(key);
     }));
     $$('[data-step]').forEach(b => b.addEventListener('click', () => { const nx = ORDER[(ORDER.indexOf(cur) + +b.dataset.step + 6) % 6]; (nx || cur).click(); }));
@@ -135,6 +152,18 @@
 
   /* ---------- 2 · marque selector ---------- */
   let current = 'collection', busy = false, queued;
+  // the words leave and arrive with one sideways cut, like the film
+  const said = [wordEl, whatEl];   // the inner word, not the h1: the scroll's own fade lives on the h1
+  let sayTl;
+  function say(key) {
+    if (!WORDS[key]) return;
+    // only this timeline is stopped: killing every tween of the block also killed the scroll's fade, and the words then stayed over the brand columns
+    if (sayTl) sayTl.kill();
+    sayTl = gsap.timeline()
+      .to(said, { clipPath: 'inset(-20% 100% -20% -6%)', duration: 0.42, ease: 'power3.in', stagger: 0.05 })
+      .add(() => put(key))
+      .fromTo(said, { clipPath: 'inset(-20% 100% -20% -6%)' }, { clipPath: 'inset(-20% -6% -20% -6%)', duration: 0.95, ease: 'expo.out', stagger: 0.08, clearProps: 'clipPath' });
+  }
   function setMarque(btn) {
     const key = btn ? btn.dataset.key : 'collection';
     if (key === current) return;
@@ -145,6 +174,7 @@
     const prev = $(`.plate[data-plate="${current}"]`);
     current = key;
     announce(key);
+    say(key);
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -170,15 +200,25 @@
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let homeT;
   const indexEl = $('.index');
-  items.forEach(btn => {
-    if (fine) btn.addEventListener('mouseenter', () => setMarque(btn));
-    btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) setMarque(btn); });   // keyboard only: a tap also focuses
-    // touch: a tap selects; a second tap on the same mark returns to the Collection
-    btn.addEventListener('click', () => setMarque(!fine && current === btn.dataset.key ? null : btn));
-  });
-  // leaving the selector returns the bar to the Collection film
-  indexEl.addEventListener('mouseleave', () => { homeT = setTimeout(() => { if (!indexEl.contains(document.activeElement)) setMarque(null); }, 700); });
-  indexEl.addEventListener('mouseenter', () => clearTimeout(homeT));
+  if (pager) {
+    // the small logos in the corner are the pagination: a press chooses the film; left alone, the films follow one another
+    const reel = items.filter(b => b.hasAttribute('data-film')), HOLD = 9000;
+    let turnT;
+    const idle = () => !document.hidden && window.scrollY < 40 && !document.querySelector('#nav.is-open') && $('[data-film-toggle="hero"]').getAttribute('aria-pressed') !== 'true' && !indexEl.matches(':hover, :focus-within');
+    const turn = () => { clearTimeout(turnT); turnT = setTimeout(() => { if (idle()) setMarque(reel[(reel.findIndex(b => b.dataset.key === current) + 1) % reel.length]); turn(); }, HOLD); };
+    reel.forEach(btn => btn.addEventListener('click', () => { setMarque(btn); turn(); }));
+    intro.eventCallback('onComplete', () => { band.t = G.T; drawBar(); turn(); });
+  } else {
+    items.forEach(btn => {
+      if (fine) btn.addEventListener('mouseenter', () => setMarque(btn));
+      btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) setMarque(btn); });   // keyboard only: a tap also focuses
+      // touch: a tap selects; a second tap on the same mark returns to the Collection
+      btn.addEventListener('click', () => setMarque(!fine && current === btn.dataset.key ? null : btn));
+    });
+    // leaving the selector returns the bar to the Collection film
+    indexEl.addEventListener('mouseleave', () => { homeT = setTimeout(() => { if (!indexEl.contains(document.activeElement)) setMarque(null); }, 700); });
+    indexEl.addEventListener('mouseenter', () => clearTimeout(homeT));
+  }
   indexEl.addEventListener('focusout', e => { if (!indexEl.contains(e.relatedTarget) && heroEl.dataset.hero !== 'type') setMarque(null); });
   $$('[data-step]').forEach(b => b.addEventListener('click', () => { const cur = items.find(x => x.dataset.key === current) || null; setMarque(ORDER[(ORDER.indexOf(cur) + +b.dataset.step + 6) % 6]); }));
 

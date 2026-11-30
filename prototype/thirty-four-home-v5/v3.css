@@ -128,19 +128,6 @@
 .sum .ln:nth-child(2) { margin-left: 16.666%; }
 .sum .ln:nth-child(3) { margin-left: 41.666%; }
 
-/* history: seven years in one line, one event at a time */
-.past h3 { font-family: var(--text); font-weight: 400; font-size: 14px; color: var(--ink-soft); }
-.past__nav { display: flex; flex-wrap: wrap; margin-top: var(--s2); border-top: 1px solid var(--ink); }
-.past__nav button { min-width: 44px; min-height: 44px; margin-right: var(--s3); font-family: var(--display); font-weight: 500; font-size: max(15px, calc(17 * var(--u))); letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--ink-soft); box-shadow: inset 0 0 0 var(--ink); transition: color .3s var(--ease), box-shadow .3s var(--ease); }
-.past__nav button:hover, .past__nav button:focus-visible { color: var(--ink); }
-.past__nav button.is-active { color: var(--ink); box-shadow: inset 0 2px 0 var(--ink); }
-.past__list { list-style: none; margin-top: var(--s2); }
-.past__event { font-size: max(14px, calc(15 * var(--u))); line-height: 1.45; max-width: 36ch; padding: var(--s1) 0; }
-.past__event b { font-weight: 500; margin-right: var(--s2); font-variant-numeric: tabular-nums; }
-.past.is-enhanced .past__list { min-height: calc(max(14px, 15 * var(--u)) * 1.45 * 3 + var(--s2)); }
-.past.is-enhanced .past__event { display: none; }
-.past.is-enhanced .past__event.is-active { display: block; }
-.past.is-enhanced .past__event b { display: none; }
 .rm .house__photo img { transform: none; }
 
 /* =====================================================================
@@ -186,7 +173,6 @@
   .house__photo figcaption { padding: 0 var(--pad); text-align: left; }
   .sum { margin-top: var(--s8); font-size: 11.2vw; }
   .sum .ln:nth-child(2), .sum .ln:nth-child(3) { margin-left: 0; }
-  .past__nav button { margin-right: var(--s1); font-size: 15px; }
 }
 
 /* =====================================================================

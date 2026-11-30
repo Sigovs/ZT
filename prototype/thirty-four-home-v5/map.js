@@ -1,6 +1,7 @@
-/* ZT homepage v5 · "Arrive in Charlotte" (the first map lives untouched in ../thirty-four-home-v4/).
-   The same five states, now seen from the air. Scrolling carries the camera east along the 34th parallel, down through
-   thin cloud, over North Carolina and into Charlotte, where the two showrooms stand. A choice takes the camera instead.
+/* ZT homepage v5 · the map (the first map lives untouched in ../thirty-four-home-v4/).
+   The same five states, seen from the air. One screen, two levels: all five states, or one chosen state with its dealerships.
+   26 Nov 2026 (Alex): the scroll journey to Charlotte and the street-level zoom are switched off. The page scrolls past the map
+   freely; `prog` stays 0 and no selection carries a city, so the journey, the town and the address tags below are dormant.
    Role: MAIN of its block; the list of dealerships on the page is complete without it.
    Budget: 60 fps on a laptop, under 60k triangles, two small textures (relief 120 KB, cloud noise made at start), no lights,
    no post-processing, DPR capped at 2 (1.5 on phones). It is loaded when the block comes near and draws only when on screen.
@@ -125,11 +126,13 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
   });
 
   /* ---------- sea, neighbours ---------- */
-  data.coast.forEach((l, i) => world.add(segments(l, -1.1 * (i + 1), line(IVORY, [.62, .42, .3, .21, .14, .09][i]))));
-  world.add(segments(data.grid, -8, line(IVORY, .055)));
+  const SEA = 0x7fd3dc;   // the sea reads slightly turquoise (Alex, 28 Nov 2026)
+  data.coast.forEach((l, i) => world.add(segments(l, -1.1 * (i + 1), line(SEA, [.5, .27, .17, .11, .07, .04][i]))));
+  world.add(segments(data.grid, -8, line(IVORY, .04)));
   const landG = new THREE.ShapeGeometry(data.land.map(p => shapeOf(p[0], p.slice(1)))); landG.rotateX(Math.PI / 2);
-  world.add(new THREE.Mesh(landG, topMat(0x101315, 1.0)));
-  world.add(segments(data.ctx, .15, line(IVORY, .15)));
+  const landMat = topMat(0x101315, 1.0), ctxMat = line(IVORY, .13);
+  world.add(new THREE.Mesh(landG, landMat));
+  world.add(segments(data.ctx, .15, ctxMat));
 
   /* ---------- the five states ---------- */
   const states = {}, pickables = [], shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .5, depthWrite: false, side: THREE.DoubleSide });
@@ -137,7 +140,7 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
   const IGNITE = { NC: home.p, TX: [-72, 71], AL: [66, -57], GA: [127, -42], FL: [96, 40] };            // the fire starts where the dealerships are
   const FIRE = 'uniform float uFront, uHeat, uBeat;\n';
   function fireMaterial(glow) {
-    const m = fat({ color: RED, linewidth: glow ? 34 : 1.8, dashed: true, depthTest: false, depthWrite: false, fog: false, ...(glow ? { blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } : {}) });
+    const m = fat({ color: RED, linewidth: glow ? 20 : 1.5, dashed: true, depthTest: false, depthWrite: false, fog: false, ...(glow ? { blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } : {}) });
     Object.assign(m.uniforms, { uFront: { value: 0 }, uHeat: { value: 0 }, uBeat: { value: 0 } });
     // the dash of the stock line becomes a burning front; vLineDistance carries the way along the border, 0 at the ignition, 1 where the two fronts meet
     m.fragmentShader = FIRE + m.fragmentShader
@@ -148,7 +151,7 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
         vec3 fire = mix( diffuseColor.rgb, vec3( 1.0, 0.22, 0.03 ), clamp( ember * 1.5, 0.0, 1.0 ) );
         fire = mix( fire, vec3( 1.0, 0.70, 0.38 ), clamp( tip * 1.2, 0.0, 1.0 ) );
         ${glow ? `float cap = max( abs( vUv.y ) - 1.0, 0.0 ), nose = mix( 0.12, 1.0, sqrt( clamp( age / 0.035, 0.0, 1.0 ) ) ), reach = max( 0.0, 1.0 - length( vec2( vUv.x, cap ) ) / nose );
-        alpha *= ( 0.62 * pow( reach, 2.0 ) + 0.5 * pow( reach, 6.0 ) ) * live * ( 0.07 + 0.95 * ember + 0.35 * tip );
+        alpha *= ( 0.62 * pow( reach, 2.0 ) + 0.5 * pow( reach, 6.0 ) ) * live * ( 0.035 + 0.5 * ember + 0.3 * tip );
         gl_FragColor = vec4( fire * alpha, alpha );` : 'alpha *= mix( 0.92, 1.0, ember );\n        gl_FragColor = vec4( fire, alpha );'}`);
     return m;
   }
@@ -170,7 +173,7 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
     const mesh = new THREE.Mesh(geo, [fill, sideMat]); mesh.userData.k = k; g.add(mesh); pickables.push(mesh);
     const sg = new THREE.ShapeGeometry(st.polys.map(p => shapeOf(p))); sg.rotateX(Math.PI / 2);
     const shadow = new THREE.Mesh(sg, shadowMat); shadow.position.y = .06; world.add(shadow);
-    const county = line(IVORY, .13); g.add(segments(data.counties[k], H + .12, county));
+    const county = line(IVORY, .13);   // county lines are not drawn: the state reads as one plate (Alex, 27 Nov 2026)
     const edge = fat({ color: IVORY, linewidth: 1.3, opacity: .78 }), ticks = [], base = line(IVORY, .24);
     const core = fireMaterial(false), glow = fireMaterial(true), fire = new THREE.Group(); fire.visible = false; g.add(fire);
     st.polys.forEach(p => {
@@ -219,8 +222,8 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
     states[c.s].g.add(g);
     const el = document.createElement('span'); el.className = 'atlas__tag atlas__pill' + (isHome ? ' is-home' : ''); el.innerHTML = `<b>${c.n}</b>`; el.dataset.city = c.n; el.dataset.s = c.s; tagsBox.append(el);
     const id = 'lead-' + c.n.replace(/ /g, ''), grad = leads.querySelector('defs').appendChild(document.createElementNS(SVG, 'linearGradient')); grad.id = id; grad.setAttribute('gradientUnits', 'userSpaceOnUse');
-    grad.innerHTML = '<stop offset="0" stop-opacity=".38"/><stop offset="1" stop-opacity="1"/>';
-    const path = [0, 1].map(i => { const p = leads.appendChild(document.createElementNS(SVG, 'path')); if (!i) p.setAttribute('stroke', `url(#${id})`); p.setAttribute('pathLength', '1'); p.setAttribute('class', (i ? 'is-drop' : 'is-run') + (isHome ? ' is-home' : '')); return p; }); if (isHome) grad.classList.add('is-home');
+    grad.innerHTML = '<stop offset="0" stop-opacity="1"/><stop offset=".1" stop-opacity=".9"/><stop offset="1" stop-opacity=".2"/>';
+    const path = [0].map(i => { const p = leads.appendChild(document.createElementNS(SVG, 'path')); if (!i) p.setAttribute('stroke', `url(#${id})`); p.setAttribute('pathLength', '1'); p.setAttribute('class', (i ? 'is-drop' : 'is-run') + (isHome ? ' is-home' : '')); return p; }); if (isHome) grad.classList.add('is-home');
     return { ...c, rings, isHome, top, pin, disc, el, b: el.firstChild, g, path, grad, foot: new THREE.Vector3(c.p[0], H + .35, c.p[1]), anchor: new THREE.Vector3(c.p[0], top, c.p[1]) };
   });
   cities.sort((a, b) => PRIORITY.indexOf(a.n) - PRIORITY.indexOf(b.n));
@@ -268,24 +271,36 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
   }));
   const UP = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>';
   const DOWN = '<svg class="ico atlas__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const NEXT = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';   // a place is marked by an arrow, not a pin (Alex, 28 Nov 2026)
   const PIN = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>';
   const placesOf = k => (k === 'NC' ? ['Charlotte'] : [...new Set(dealers[k].map(d => d.c))]);
   const group = (title, rows, foot = '') => `<div class="atlas__group">${title}<ul role="list">${rows}</ul>${foot}</div>`;
   const row = (u, n, at) => `<li><a href="${u}" rel="noopener" data-at="${at}"><em>${n}</em> ${UP}</a></li>`;
   const touch = !fine, CLICK = touch ? 'Tap' : 'Click';
   const backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.className = 'atlas__back'; backBtn.hidden = true; backBtn.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> All states';
-  const hint = document.createElement('p'); hint.className = 'atlas__hint'; hint.textContent = 'Choose a state to see its dealerships.';
+  const hint = document.createElement('p'); hint.className = 'atlas__hint'; hint.textContent = 'Discover ZT Automotive Collection locations across the United States.';
   const help = document.createElement('p'); help.className = 'atlas__help'; help.setAttribute('aria-hidden', 'true'); view.append(help);
   const tip = document.createElement('span'); tip.className = 'atlas__tip'; tip.setAttribute('aria-hidden', 'true'); view.append(tip);
   const list = document.createElement('div'); list.className = 'atlas__list';
-  list.innerHTML = '<ul class="atlas__states" role="list">' + Object.keys(NAMES).map(k => `<li data-li="${k}"><button type="button" class="atlas__state" data-state="${k}" aria-expanded="false" aria-controls="atlas-${k}"><b>${NAMES[k]}</b>${DOWN}<span>${placesOf(k).join(', ')}</span></button><div class="atlas__detail" id="atlas-${k}" data-detail="${k}" hidden>` + (k === 'NC'
-    ? doors.map(d => group(`<p class="atlas__place">${d.no} ${d.st}</p><p class="atlas__zip">${d.zip}</p>`, d.items.map(i => row(i.u, i.n, d.id)).join(''), `<p class="atlas__acts"><button type="button" class="atlas__city" data-room="${d.id}" aria-pressed="false">${PIN}<span class="sr">${d.no} ${d.st}: </span><span>Show on map</span></button><a href="${d.dir}" rel="noopener">${UP}<span>Directions<span class="sr"> to ${d.no} ${d.st}</span></span></a></p>`)).join('')
-    : placesOf(k).map(p => group(`<p class="atlas__place">${p}</p>`, dealers[k].filter(d => d.c === p).map(d => row(d.u, d.n, p)).join(''))).join('')) + '</div></li>').join('') + '</ul>';
+  list.innerHTML = '<ul class="atlas__states" role="list">' + Object.keys(NAMES).map(k => `<li data-li="${k}"><button type="button" class="atlas__state" data-state="${k}" aria-expanded="false" aria-controls="atlas-${k}"><b>${NAMES[k]}</b><small>${k === 'NC' ? doors.length : placesOf(k).length} location${(k === 'NC' ? doors.length : placesOf(k).length) > 1 ? 's' : ''}</small>${DOWN}<span>${placesOf(k).map(p => `<i>${p}</i>`).join(', ')}</span></button><div class="atlas__detail" id="atlas-${k}" data-detail="${k}" hidden>` + (k === 'NC'
+    ? doors.map(d => group(`<p class="atlas__place">${NEXT}<span>${d.no} ${d.st}</span></p><p class="atlas__zip">${d.zip}</p>`, d.items.map(i => row(i.u, i.n, d.id)).join(''), `<p class="atlas__acts"><a href="${d.dir}" rel="noopener">${UP}<span>Directions<span class="sr"> to ${d.no} ${d.st}</span></span></a></p>`)).join('')
+    : placesOf(k).map(p => group(`<p class="atlas__place">${NEXT}<span>${p}</span></p>`, dealers[k].filter(d => d.c === p).map(d => row(d.u, d.n, p)).join(''))).join('')) + '</div></li>').join('') + '</ul>';
   card.append(hint, backBtn, list);
+  const cityOf = k => (k === 'kenley' || k === 'tryon' ? 'Charlotte' : k);
+  const groups = [...list.querySelectorAll('.atlas__group')].map(g => ({ g, c: cityOf(g.querySelector('[data-at]').dataset.at) }));
+  let picked = null;
   const items = [...list.querySelectorAll('[data-li]')], details = [...list.querySelectorAll('[data-detail]')], stateBtn = k => list.querySelector(`[data-state="${k}"]`);
   doors.forEach(d => {
     const el = document.createElement('span'); el.className = 'atlas__tag atlas__addr'; el.dataset.room = d.id; el.dataset.side = d.id === 'kenley' ? 'left' : 'right';
     el.innerHTML = `<b><strong>${d.no}</strong> ${d.st}<span>${d.items.filter(i => i.mark).map(i => `<i class="mark ${i.mark}"></i>`).join('')}</span></b>`; tagsBox.append(el); rooms[d.id].el = el; rooms[d.id].b = el.firstChild;
+  });
+
+  // the five states are named on the model itself: the map and the list always show the same things (Alex, 26 Nov 2026: "tjazhelo orientirovatsja")
+  const titles = Object.keys(NAMES).map(k => {
+    let best = null, area = 0;
+    data.states[k].polys.forEach(p => { let a = 0, cx = 0, cy = 0; for (let i = 0, n = p.length; i < n; i += 2) { const x0 = p[i], y0 = p[i + 1], x1 = p[(i + 2) % n], y1 = p[(i + 3) % n], f = x0 * y1 - x1 * y0; a += f; cx += (x0 + x1) * f; cy += (y0 + y1) * f; } if (Math.abs(a) > area) { area = Math.abs(a); best = [cx / (3 * a), cy / (3 * a)]; } });
+    const el = document.createElement('span'); el.className = 'atlas__tag atlas__name'; el.dataset.s = el.dataset.state = k; el.innerHTML = `<b>${NAMES[k]}</b>`; tagsBox.append(el);
+    return { k, el, b: el.firstChild, anchor: new THREE.Vector3(best[0], H + .4, best[1]) };
   });
 
   /* ---------- camera: a position is {x, z, d, e, yaw}. The scroll has one, a choice has one, and the second takes over from the first ---------- */
@@ -296,9 +311,10 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
   const fit = (w, h, e, pad) => { const tv = Math.tan(camera.fov / 2 * RAD), th = tv * camera.aspect; return Math.max(w * pad / (2 * th * usable), h * Math.sin(e * RAD) * pad * 1.16 / (2 * tv * (phone.matches ? .5 : 1))); };
   function frame(s) {
     if (s && s.k === 'NC' && s.city) { const a = rooms.kenley.p, b = rooms.tryon.p; return { x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2 - .5, d: phone.matches ? 23 : 15, e: 42, yaw: -17 }; }
-    if (s && s.k !== 'ALL') { const b = states[s.k].box, w = b.max.x - b.min.x, h = b.max.y - b.min.y; return { x: (b.min.x + b.max.x) / 2, z: (b.min.y + b.max.y) / 2 + 2, d: Math.max(fit(w, h, 36, phone.matches ? 1.12 : 1.36), 300), e: phone.matches ? 42 : 36, yaw: -9 }; }
-    return phone.matches ? { x: 36, z: 24, d: fit(470, 300, 54, 1.04), e: 54, yaw: -10 } : { x: 0, z: 34, d: fit(584, 307, 40, 1.1), e: 42, yaw: -11 };
+    if (s && s.k !== 'ALL') { const all = allFrame(), b = states[s.k].box, w = b.max.x - b.min.x, h = b.max.y - b.min.y; return { x: (b.min.x + b.max.x) / 2, z: (b.min.y + b.max.y) / 2 + (phone.matches ? h * .1 : 2), d: Math.max(fit(w, h, 44, phone.matches ? 1.34 : 1.76), all.d * (phone.matches ? .46 : .5)), e: phone.matches ? 50 : 44, yaw: 0 }; }
+    return allFrame();
   }
+  const allFrame = () => (phone.matches ? { x: 36, z: 24, d: fit(470, 300, 54, 1.04), e: 54, yaw: 0 } : { x: 0, z: 30, d: fit(584, 307, 44, 1.17), e: 46, yaw: 0 });
   // zooming keeps the target's way across the screen straight: the ground moves with the distance, not with the clock
   function between(a, b, t) {
     const d = a.d * Math.pow(b.d / a.d, t), w = Math.abs(b.d / a.d - 1) > .15 ? (a.d - d) / (a.d - b.d) : t;
@@ -313,42 +329,44 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
   const target = () => (sel ? frame(sel) : journey(prog));
 
   /* ---------- names: they come when the camera is still, take the first free place, and never lie on each other ---------- */
-  const DIRS = { Charlotte: [[1, -1], [-1, -1]], Alvin: [[1, 1], [-1, 1]], Tampa: [[-1, 1], [1, 1]], Florence: [[-1, -1], [-1, 1]], Smyrna: [[-1, -1], [1, -1]], 'Fort Walton Beach': [[1, 1], [-1, 1]], Brooksville: [[1, -1], [1, 1]], 'New Port Richey': [[-1, 1]], Tuscumbia: [[-1, 1], [-1, -1]] };
+  const DIRS = { Charlotte: [[-1, -1], [1, 1]], Alvin: [[1, 1], [-1, 1]], Tampa: [[1, 1], [1, -1]], Florence: [[-1, -1], [-1, 1]], Smyrna: [[-1, -1], [1, -1]], 'Fort Walton Beach': [[-1, 1], [-1, -1]], Brooksville: [[1, -1], [1, 1]], 'New Port Richey': [[-1, 1], [-1, -1]], Tuscumbia: [[-1, 1], [-1, -1]] };
   const MAIN = new Set(['Charlotte', 'Alvin', 'Tampa', 'Florence', 'Smyrna', 'Fort Walton Beach']);
   const SMALL = new Set(['Charlotte', 'Alvin', 'Tampa', 'Florence']);
   // a straight line with one bend: from the place at 34 degrees, then level into the side of the pill (Alex, 24 Nov 2026)
   const RISE = Math.tan(34 * RAD), RUN = 132, LEVEL = 22;
-  const bend = (x, y, [sx, sy], k) => [x + sx * RUN * k, y + sy * RUN * k * RISE];
+  const bend = (x, y, [sx, sy], k) => [Math.round(x + sx * RUN * k), Math.floor(y + sy * RUN * k * RISE) + .5];   // on the pixel grid: the level leg is one crisp row
   function pillAt(x, y, w, h, s, k) { const [bx, by] = bend(x, y, s, k), ax = bx + s[0] * LEVEL; return [s[0] > 0 ? ax : ax - w, by - h / 2, w, h]; }
-  function lead(x, y, s, k) { const [bx, by] = bend(x, y, s, k), f = n => n.toFixed(1); return [`M${f(x)} ${f(y)}L${f(bx)} ${f(by)}`, `M${f(bx)} ${f(by)}H${f(bx + s[0] * LEVEL)}`]; }
+  // the line starts at the pill, turns once and stops at the ring of its dot; it loses its strength evenly along the whole way (Alex: "gradient 100% to zero")
+  function lead(x, y, s, k) { const [bx, by] = bend(x, y, s, k), ex = bx + s[0] * LEVEL, L = Math.hypot(x - bx, y - by) || 1, q = Math.max(0, 1 - 7 / L), tx = bx + (x - bx) * q, ty = by + (y - by) * q, f = n => n.toFixed(1); return { d: `M${f(ex)} ${f(by)}H${f(bx)}L${f(tx)} ${f(ty)}`, a: [ex, by], b: [bx, by], e: [tx, ty] }; }
   const cross = (a, b) => { const o = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); return o(a[0], a[1], b[0]) * o(a[0], a[1], b[1]) < 0 && o(b[0], b[1], a[0]) * o(b[0], b[1], a[1]) < 0; };
   const v = new THREE.Vector3(), PLACES = ['right', 'left', 'up', 'down'];
   const at = p => { v.copy(p).project(camera); return [(v.x * .5 + .5) * W, (-v.y * .5 + .5) * HH, v.z < 1]; };
-  const boxOf = (x, y, w, h, s) => (s === 'right' ? [x + 22, y - h / 2, x + 22 + w, y + h / 2] : s === 'left' ? [x - 22 - w, y - h / 2, x - 22, y + h / 2] : s === 'up' ? [x - w / 2, y - h - 16, x + w / 2, y - 16] : [x - w / 2, y + 16, x + w / 2, y + 16 + h]);
+  const boxOf = (x, y, w, h, s) => (s === 'mid' ? [x - w / 2, y - h / 2, x + w / 2, y + h / 2] : s === 'right' ? [x + 22, y - h / 2, x + 22 + w, y + h / 2] : s === 'left' ? [x - 22 - w, y - h / 2, x - 22, y + h / 2] : s === 'up' ? [x - w / 2, y - h - 16, x + w / 2, y - 16] : [x - w / 2, y + 16, x + w / 2, y + 16 + h]);
   function names(place) {
     const near = rig.d < 34, mid = rig.d < 110, regional = !sel ? prog < .11 : sel.k === 'ALL', shown = intro.t > .9 && labels > .5, taken = [];
     const x0 = edge, put = (o, el, b, anchor, on, fixed) => {
       const [x, y, front] = at(anchor); let ok = on && shown && front && x > x0 - 40 && x < W && y > 10 && y < HH - 6;
       if (ok && place) {
         const w = b.offsetWidth, h = b.offsetHeight; let found = null;
-        for (const s of fixed || PLACES) { const r = boxOf(x, y, w, h, s); if (r[0] < x0 || r[2] > W - 8 || r[1] < (phone.matches ? 64 : 6) || r[3] > HH - 4) continue; if (taken.some(t => r[0] < t[2] + 4 && r[2] > t[0] - 4 && r[1] < t[3] + 2 && r[3] > t[1] - 2)) continue; found = s; taken.push(r); break; }
+        for (const s of fixed || PLACES) { const r = boxOf(x, y, w, h, s); if (r[0] < x0 || r[2] > W - 8 || r[1] < (phone.matches ? 64 : 96) || r[3] > HH - (phone.matches ? 4 : 70)) continue; if (taken.some(t => r[0] < t[2] + 4 && r[2] > t[0] - 4 && r[1] < t[3] + 2 && r[3] > t[1] - 2)) continue; found = s; taken.push(r); break; }
         o.side = found; if (found) el.dataset.side = found;
       }
       ok = ok && !!o.side; el.classList.toggle('is-on', ok); el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     };
     Object.values(rooms).forEach(r => { r.anchor.y = H + .06 + lift; put(r, r.el, r.b, r.anchor, near, r.id === 'kenley' ? ['left', 'down', 'up'] : ['right', 'up', 'left', 'down']); r.el.classList.toggle('is-hot', hot === r.id); });
+    titles.forEach(q => { q.anchor.y = H + .4 + states[q.k].g.position.y; put(q, q.el, q.b, q.anchor, !near && q.k !== active, ['mid', 'up', 'down', 'right', 'left']); });
     const base = near ? 0 : regional ? (phone.matches ? .34 : .6) : (phone.matches ? .46 : .8), pins = [], runs = [], segs = [], along = (x, y, s, k) => { const [bx, by] = bend(x, y, s, k), o = []; for (let i = 2; i <= 10; i++) o.push([x + (bx - x) * i / 10, y + (by - y) * i / 10]); o.push([bx + s[0] * LEVEL / 2, by]); return o; };
     cities.forEach(c => { c.foot.y = H + .35 + states[c.s].g.position.y; c.xy = at(c.foot); if (c.xy[2]) pins.push(c); });
     cities.forEach(c => {
-      const [x, y, front] = c.xy, want = !mid && (regional ? (phone.matches ? SMALL : MAIN).has(c.n) : c.s === active);
+      const [x, y, front] = c.xy, want = !mid && !regional && c.s === active;
       let ok = want && shown && front && x > x0 - 40 && x < W && y > 10 && y < HH - 6;
       if (ok && place) {
         const w = c.b.offsetWidth, h = c.b.offsetHeight; c.spot = null;
         // first a place whose line crosses no other; only if there is none, one that does
-        search: for (const clean of [true, false]) for (const s of [...DIRS[c.n], [1, 1], [-1, 1], [1, -1], [-1, -1]]) for (const k of regional ? [1, .74, 1.32, 1.7, 2.1] : c.n === 'Fort Walton Beach' ? [.6, .8, 1, 1.4, 2] : [1.5, 2, 1.2, 1, .74, 2.6, .5]) {
-          const r = pillAt(x, y, w, h, s, base * k); if (r[0] < x0 + 6 || r[0] + w > W - 12 || r[1] < (phone.matches ? 66 : 64) || r[1] + h > HH * (phone.matches ? .54 : 1) - (phone.matches ? 8 : 66)) continue;
+        search: for (const pass of [0, 1, 2]) for (const s of [...DIRS[c.n], [1, 1], [-1, 1], [1, -1], [-1, -1]]) for (const k of regional ? [1, .74, 1.32, 1.7, 2.1] : c.n === 'Fort Walton Beach' ? [.6, .8, 1, 1.4, 2] : [.62, .8, 1, 1.25, 1.6, 2.1, 2.6]) {
+          const clean = pass === 0; const r = pillAt(x, y, w, h, s, base * k); if (r[0] < x0 + 6 || r[0] + w > W - (phone.matches ? 12 : 40) || r[1] < (phone.matches ? 66 : 64) || r[1] + h > HH * (phone.matches ? (pass === 2 ? .6 : .54) : 1) - (phone.matches ? 8 : 66)) continue;
           if (taken.some(t => r[0] < t[2] + 8 && r[0] + w > t[0] - 8 && r[1] < t[3] + 6 && r[1] + h > t[1] - 6)) continue;
-          if (pins.some(q => MAIN.has(q.n) && q.xy[0] > r[0] - 6 && q.xy[0] < r[0] + w + 6 && q.xy[1] > r[1] - 6 && q.xy[1] < r[1] + h + 6)) continue;
+          if (pass < 2 && pins.some(q => q !== c && q.xy[0] > r[0] - 6 && q.xy[0] < r[0] + w + 6 && q.xy[1] > r[1] - 6 && q.xy[1] < r[1] + h + 6)) continue;
           const way = along(x, y, s, base * k), seg = [[x, y], bend(x, y, s, base * k)];
           if (clean && way.some(p => taken.some(t => p[0] > t[0] - 4 && p[0] < t[2] + 4 && p[1] > t[1] - 4 && p[1] < t[3] + 4))) continue;
           if (clean && runs.some(p => p[0] > r[0] - 5 && p[0] < r[0] + w + 5 && p[1] > r[1] - 5 && p[1] < r[1] + h + 5)) continue;
@@ -357,10 +375,12 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
         }
       }
       ok = ok && !!c.spot; c.el.classList.toggle('is-on', ok); c.path.forEach(p => p.classList.toggle('is-on', ok));
-      const lit = hot === c.n || !!sel && sel.city === c.n; c.el.classList.toggle('is-hot', lit); c.path.forEach(p => p.classList.toggle('is-hot', lit));
+      const lit = cityOf(hot) === c.n || picked === c.n; c.el.classList.toggle('is-hot', lit); c.grad.classList.toggle('is-hot', lit); c.el.classList.toggle('is-picked', picked === c.n); c.path.forEach(p => p.classList.toggle('is-hot', lit));
       if (ok) {
-        const r = pillAt(x, y, c.b.offsetWidth, c.b.offsetHeight, ...c.spot); c.el.style.transform = `translate3d(${r[0].toFixed(1)}px, ${r[1].toFixed(1)}px, 0)`;
-        lead(x, y, ...c.spot).forEach((d, i) => c.path[i].setAttribute('d', d)); const [bx, by] = bend(x, y, ...c.spot); Object.entries({ x1: x, y1: y, x2: bx, y2: by }).forEach(([n, q]) => c.grad.setAttribute(n, q.toFixed(1)));
+        const r = pillAt(x, y, c.b.offsetWidth, c.b.offsetHeight, ...c.spot); c.el.style.transform = `translate3d(${Math.round(r[0])}px, ${Math.round(r[1])}px, 0)`;
+        const l = lead(x, y, ...c.spot), tot = LEVEL + Math.hypot(l.e[0] - l.b[0], l.e[1] - l.b[1]), vx = l.e[0] - l.a[0], vy = l.e[1] - l.a[1], tb = ((l.b[0] - l.a[0]) * vx + (l.b[1] - l.a[1]) * vy) / (vx * vx + vy * vy);
+        c.path[0].setAttribute('d', l.d); Object.entries({ x1: l.a[0], y1: l.a[1], x2: l.e[0], y2: l.e[1] }).forEach(([n, q]) => c.grad.setAttribute(n, q.toFixed(1)));
+        c.grad.children[1].setAttribute('offset', tb.toFixed(3)); c.grad.children[1].setAttribute('stop-opacity', (1 - .8 * LEVEL / tot).toFixed(3));
       }
     });
   }
@@ -387,7 +407,7 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
     });
     const run = sel ? 0 : step(.08, .58, prog); way.uniforms.uFront.value = run; way.uniforms.uHeat.value = run < 1 ? .55 * (1 - step(.54, .64, prog)) : 0; way.opacity = (sel ? 0 : 1) * (1 - step(.62, .74, prog)) * .95; wayLine.visible = run > .001 && way.opacity > .01;
     const rs = clamp(d / 520, .3, 1);
-    cities.forEach(q => { q.rings.forEach(r => r.scale.setScalar(rs)); q.g.visible = !(q.isHome && c > .5); });
+    cities.forEach(q => { const k = rs * (active && q.s === active ? (cityOf(hot) === q.n || picked === q.n ? 1.7 : 1.3) : 1); q.rings.forEach(r => r.scale.setScalar(k)); q.g.visible = !(q.isHome && c > .5); });
     renderer.render(scene, camera);
     names(still === 1); if (still === 1) still = 2;
   }
@@ -400,8 +420,8 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
     if (!visible) return;
     const now = performance.now();
     if (!still && now - busy > 160) { still = 1; labels = 1; dirty = true; }
-    // the air drifts at half the frame rate, rests after a minute and a half without a visitor's hand, and stands still on phones
-    if (motion && !phone.matches) { calm += dt / 1000; const sp = 1 - step(84, 94, calm); if (sp > 0) { U.uTime.value += dt / 1000 * sp * (6.5 + 26 * air.rush); if (++n % 2 === 0) dirty = true; } }
+    // the air drifts at half the frame rate and stands still on phones. Its speed follows the camera's distance, so it is seen to move from far away too; after a minute and a half without a visitor's hand it slows but does not stop (Alex, 27 Nov 2026)
+    if (motion && !phone.matches) { calm += dt / 1000; const sp = 1 - .5 * step(84, 94, calm), far = rig ? Math.max(1, 2.8 * rig.d / allFrame().d) : 1; U.uTime.value += dt / 1000 * sp * (6.5 * far + 26 * air.rush); if (++n % 2 === 0) dirty = true; }
     if (dirty) { dirty = false; draw(); }
   }
 
@@ -411,16 +431,19 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
     const dur = instant || !motion ? 0 : .7;
     const to = (o, p) => gsap.to(o, { ...p, duration: dur, ease: 'power2.out', overwrite: 'auto', onUpdate: invalidate });
     Object.entries(states).forEach(([k, s]) => {
-      const on = k === active, warm = k === hover && !on, dim = active && !on, c = rgb(on ? 0x333a41 : warm ? 0x2a2f35 : 0x1f2327);
+      const on = k === active, warm = k === hover && !on, dim = active && !on, c = rgb(on ? 0x30363d : warm ? 0x292e34 : dim ? 0x191c20 : 0x1f2327);
       to(s.fill.uniforms.uBase.value, { x: c.x, y: c.y, z: c.z });
       to(s.tone, { edge: on ? .5 : warm ? 1 : dim ? .4 : .78, hatch: on ? .4 : dim ? .1 : .24, county: on ? .3 : warm ? .24 : dim ? .07 : .13 });
-      to(s.g.position, { y: on ? 5 : warm ? 2.6 : 0 });
+      to(s.g.position, { y: on ? 3.6 : warm ? 1.6 : 0 });
     });
+    { const c = rgb(active ? 0x0c0e10 : 0x101315); to(landMat.uniforms.uBase.value, { x: c.x, y: c.y, z: c.z }); to(ctxMat, { opacity: active ? .08 : .13 }); }
     cities.forEach(c => {
-      const on = active && c.s === active, lit = hot === c.n || (sel && sel.city === c.n), dim = active && !on;
+      const on = active && c.s === active, lit = cityOf(hot) === c.n || picked === c.n, dim = active && !on;
       col.set(lit || c.isHome && (!active || on) ? RED : IVORY); to(c.pin.color, { r: col.r, g: col.g, b: col.b }); to(c.disc.color, { r: col.r, g: col.g, b: col.b });
-      to(c.pin, { opacity: dim ? .18 : .85 }); to(c.disc, { opacity: dim ? .25 : .95 });
+      to(c.pin, { opacity: dim ? .18 : on ? .85 : .6 }); to(c.disc, { opacity: dim ? .22 : on ? 1 : .62 });
     });
+    items.forEach(li => li.classList.toggle('is-hover', li.dataset.li === hover));
+    groups.forEach(q => { q.g.classList.toggle('is-hot', !!hot && cityOf(hot) === q.c); q.g.classList.toggle('is-picked', picked === q.c); });
     Object.values(rooms).forEach(r => { col.set(hot === r.id || sel && sel.room === r.id ? RED : IVORY); to(r.pin.color, { r: col.r, g: col.g, b: col.b }); to(r.disc.color, { r: col.r, g: col.g, b: col.b }); });
     invalidate();
   }
@@ -441,55 +464,72 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
     gsap.to(part[slot], { v: 0, ...t(2.6) }); slot = 1 - slot;
     U.uHole.value[slot].set(region[0], region[1], region[2], region[3]); part[slot].v = 0; gsap.to(part[slot], { v: 1, ...t(1.75), delay: motion ? .45 : 0 });
   }
-  let openKey = '';
+  let openKey = null;
+  const ALLAIR = (() => { const b = new THREE.Box2(); Object.values(states).forEach(s => b.union(s.box)); return [(b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, (b.max.x - b.min.x) * .6, (b.max.y - b.min.y) * .8]; })();
   function attend() {
     const next = sel ? (sel.k === 'ALL' ? null : sel.k) : prog > .44 ? 'NC' : null, city = sel ? sel.city : null;
     if (next !== active) { if (active) burn(active, false); active = next; if (active) burn(active, true); hover = null; paint(); }
     const key = (next || '') + (city || '');
     if (key !== openKey) {
       openKey = key;
-      if (!next) open(null);
+      if (!next) open(ALLAIR);
       else { const b = states[next].box; open([(b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, Math.max(62, (b.max.x - b.min.x) * .66), Math.max(52, (b.max.y - b.min.y) * .72)]); }
     }
   }
 
   /* ---------- the panel ---------- */
-  let shownKey = 'ALL', lastKey = false;
+  let shownKey = 'ALL', lastKey = false, folds = 0;
   document.addEventListener('keydown', () => { lastKey = true; }, true); ['pointerdown', 'wheel'].forEach(t => document.addEventListener(t, () => { lastKey = false; }, { capture: true, passive: true }));
   function panel(focusTo) {
     const key = active || 'ALL', near = sel ? !!sel.city : prog > .76;
     if (!focusTo && key !== shownKey && document.activeElement.closest('.atlas__detail') && document.activeElement.matches(':focus-visible') && lastKey) return;   // never pulled away from under the keyboard
     if (key !== shownKey) {
       const was = shownKey; shownKey = key;
-      items.forEach(li => { const on = li.dataset.li === key; li.classList.toggle('is-open', on); li.firstChild.setAttribute('aria-expanded', String(on)); li.lastChild.hidden = !on; });
+      // a state opens and closes by its height, not at once (Alex, 27 Nov 2026: "mjagche")
+      const soft = motion && !phone.matches && shownKey !== was && !!rig;
+      items.forEach(li => {
+        const on = li.dataset.li === key, d = li.lastChild, open = !d.hidden; li.classList.toggle('is-open', on); li.firstChild.setAttribute('aria-expanded', String(on));
+        gsap.killTweensOf(d);
+        if (!soft || on === open) { d.hidden = !on; gsap.set(d, { clearProps: 'height,opacity,overflow,padding' }); return; }
+        d.style.overflow = 'hidden';
+        if (on) { d.hidden = false; gsap.fromTo(d, { height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0 }, { height: 'auto', opacity: 1, paddingTop: 12, paddingBottom: 14, duration: .7, ease: 'power3.inOut', clearProps: 'height,opacity,overflow,padding' }); }
+        else gsap.to(d, { height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0, duration: .7, ease: 'power3.inOut', onComplete: () => { d.hidden = true; gsap.set(d, { clearProps: 'height,opacity,overflow,padding' }); } });
+      });
       root.classList.toggle('is-focused', key !== 'ALL'); backBtn.hidden = key === 'ALL'; hint.hidden = key !== 'ALL';
+      if (soft && (was === 'ALL') !== (key === 'ALL')) {
+        const leave = key !== 'ALL', id = ++folds, none = { height: 0, opacity: 0, marginTop: 0, marginBottom: 0, paddingTop: 0, paddingBottom: 0, minHeight: 0 }, how = { duration: .7, ease: 'power3.inOut' };
+        const parts = [card.querySelector('.atlas__title'), hint, ...items.map(q => q.firstChild.querySelector('span'))].filter(Boolean), all = [...parts, backBtn];
+        gsap.killTweensOf(all); gsap.set(all, { clearProps: 'height,opacity,overflow,margin,padding,minHeight' });
+        root.classList.add('is-folding'); all.forEach(el => { el.style.overflow = 'hidden'; });
+        if (leave) { gsap.to(parts, { ...none, ...how }); gsap.from(backBtn, { ...none, ...how }); } else { gsap.from(parts, { ...none, ...how }); gsap.to(backBtn, { ...none, ...how }); }
+        gsap.delayedCall(.74, () => { if (id !== folds) return; root.classList.remove('is-folding'); gsap.set(all, { clearProps: 'height,opacity,overflow,margin,padding,minHeight' }); });
+      }
       const li = items.find(q => q.dataset.li === key);
-      if (li && motion) gsap.fromTo(li.lastChild.children, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, stagger: .05, delay: .15, ease: 'power2.out', clearProps: 'transform,opacity' });
-      if (li && !phone.matches) list.scrollTop = Math.max(0, li.offsetTop - list.offsetTop - 8); else if (!li) list.scrollTop = 0;
+      if (li && motion) gsap.fromTo(li.lastChild.children, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .55, stagger: .05, delay: soft ? .3 : .15, ease: 'power2.out', clearProps: 'transform,opacity' });
+      const seat = () => { if (shownKey !== key) return; list.scrollTop = li && !phone.matches ? li.offsetTop : 0; };
+      if (soft) { const gone = items.find(q => q.dataset.li === was), cut = li && gone && (gone.compareDocumentPosition(li) & 4) ? gone.lastChild.offsetHeight : 0; gsap.to(list, { scrollTop: li ? Math.max(0, li.offsetTop - cut) : 0, duration: .7, ease: 'power3.inOut', overwrite: true, onComplete: seat }); } else seat();
       if (focusTo && lastKey) stateBtn(key === 'ALL' ? was : key).focus({ preventScroll: true });
       if (phone.matches && focusTo) { const y = (li ? li.getBoundingClientRect().top - window.innerHeight * .56 - backBtn.offsetHeight : root.getBoundingClientRect().top) + window.scrollY; window.ztLenis ? window.ztLenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y); }
     }
-    const say = key === 'ALL' ? [`${CLICK} a state to zoom in`, ...(motion && !phone.matches && prog < .1 ? ['Scroll to travel to Charlotte'] : [])] : near ? [`${CLICK} the map to zoom out`] : key === 'NC' ? [`${CLICK} again to enter Charlotte`, `${CLICK} outside to zoom out`] : [`${CLICK} outside to zoom out`], sig = say.join('|');
+    const say = [], sig = say.join('|');
     if (help.dataset.sig !== sig) { help.dataset.sig = sig; help.innerHTML = say.map(t => `<span>${t}</span>`).join(''); }
-    if (key !== 'NC') return;
-    list.querySelectorAll('.atlas__city').forEach(b => { const on = !!sel && sel.room === b.dataset.room; b.setAttribute('aria-pressed', String(on)); b.lastChild.textContent = on ? 'On the map' : 'Show on map'; });
   }
   function select(next, focusTo) {
     if (JSON.stringify(next) === JSON.stringify(sel)) return;
     from = rig ? { ...rig } : null;
     const far = !next || next.k === 'ALL';
-    hush(); sel = next; selAt = prog; hot = null; mix.t = 0; wake();
-    rush(far ? .45 : phone.matches ? .5 : 1, .55, far ? 1.8 : 1.7);
-    gsap.killTweensOf(mix); gsap.to(mix, { t: 1, duration: motion ? (far ? 2.1 : 2.2) : 0, ease: 'power3.inOut', onUpdate: moved, onComplete: moved });
+    hush(); sel = next; selAt = prog; hot = null; picked = null; mix.t = 0; wake();
+    rush(.3, .4, 1.1);
+    gsap.killTweensOf(mix); gsap.to(mix, { t: 1, duration: motion ? 1.35 : 0, ease: 'power3.inOut', onUpdate: moved, onComplete: moved });
     attend(); paint(); panel(focusTo); moved();
   }
-  const home0 = () => (!motion || phone.matches || prog < .1 ? null : { k: 'ALL' });
-  const back = () => (sel && sel.city ? select({ k: 'NC' }) : select(home0(), true));
-  backBtn.addEventListener('click', () => select(home0(), true));
+  // two levels only: the five states, and one state. Nothing closer, and the page's scroll never moves the camera (Alex, 26 Nov 2026)
+  const home0 = () => null;
+  const back = () => select(null, true);
+  backBtn.addEventListener('click', back);
   list.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.state) { if (b.dataset.state === active) select(home0(), true); else select({ k: b.dataset.state }, true); }
-    else if (b.dataset.room) { if (phone.matches) { const y = root.getBoundingClientRect().top + window.scrollY; window.ztLenis ? window.ztLenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y); } select(sel && sel.room === b.dataset.room ? { k: 'NC', city: 'Charlotte' } : { k: 'NC', city: 'Charlotte', room: b.dataset.room }); }
+    const b = e.target.closest('button'); if (!b || !b.dataset.state) return;
+    if (b.dataset.state === active) back(); else select({ k: b.dataset.state }, true);
   });
   // Escape works wherever the focus is, as long as the map is on screen and nothing lies over the page
   document.addEventListener('keydown', e => {
@@ -512,9 +552,10 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
   });
   tagsBox.addEventListener('click', e => {
     const t = e.target.closest('.atlas__tag'); if (!t) return;
-    if (t.dataset.room) select({ k: 'NC', city: 'Charlotte', room: t.dataset.room });
-    else if (t.dataset.s !== active) select({ k: t.dataset.s }, true);
-    else if (t.dataset.city === 'Charlotte') select({ k: 'NC', city: 'Charlotte' });
+    if (t.dataset.s && t.dataset.s !== active) { select({ k: t.dataset.s }, true); return; }
+    const g = t.dataset.city && [...list.querySelectorAll('.is-open .atlas__place')].find(p => p.textContent.trim() === t.dataset.city);       // a city on the map brings its dealerships up in the list
+    if (t.dataset.city) { picked = picked === t.dataset.city ? null : t.dataset.city; paint(); invalidate(); }
+    if (g && !phone.matches) list.scrollTo({ top: Math.max(0, g.parentNode.offsetTop - 12), behavior: motion ? 'smooth' : 'auto' });
   });
 
   /* ---------- the model answers the hand: one click, and a tag at the pointer that says what it will do ---------- */
@@ -522,10 +563,8 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
   const pick = e => { const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(pickables, false)[0]; return h ? h.object.userData.k : null; };
   // what a click here would do: [words, cursor, action]
   function deed(k) {
-    if (rig.d < 110) return ['Click to zoom out', 'zoom-out', () => (sel && sel.city ? select({ k: 'NC' }) : select(home0(), true))];
-    if (k && k !== active) return [`<b>${NAMES[k]}</b> Click to zoom in`, 'zoom-in', () => select({ k }, true)];
-    if (k === 'NC' && active === 'NC') return ['<b>Charlotte</b> Click to enter', 'zoom-in', () => select({ k: 'NC', city: 'Charlotte' })];
-    if (!k && active) return ['Click to zoom out', 'zoom-out', () => select(home0(), true)];
+    if (k && k !== active) return [`<b>${NAMES[k]}</b> Click to see its dealerships`, 'pointer', () => select({ k }, true)];
+    if (active && (!k || k === active)) return ['Click to see all states', 'zoom-out', back];   // a second click on the chosen state also returns (Alex, 28 Nov 2026)
     return null;
   }
   let down = null, tipOn = false;
@@ -551,17 +590,10 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
   }
   new ResizeObserver(size).observe(canvas);
   gsap.ticker.add(tick);
-  size(); paint(true); panel();
-  if (motion) root.classList.add('is-journey');
+  size(); paint(true); panel(); attend();
   let started = !motion;
   const enter = () => { started = true; gsap.to(intro, { t: 1, duration: 2.6, ease: 'power2.inOut', onUpdate: moved }); gsap.to(cloud, { veil: 1, duration: 3.4, delay: .6, ease: 'power1.inOut', onUpdate: invalidate }); };
   new IntersectionObserver(es => es.forEach(en => { visible = en.isIntersecting; if (visible) { wake(); invalidate(); } if (visible && !started && en.intersectionRatio > .22) enter(); }), { threshold: [0, .25] }).observe(canvas);
-  if (motion) ScrollTrigger.create({ trigger: root, start: 'top top', end: 'bottom bottom', onUpdate: s => {
-    if (phone.matches) return;
-    prog = s.progress; wake();
-    if (sel && Math.abs(prog - selAt) > .1) { select(null); }
-    hush(); attend(); panel(); if (!sel) moved(); else invalidate();
-  } });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); host.classList.remove('has-atlas'); });
   host.classList.add('has-atlas');
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moved);

@@ -39,11 +39,16 @@
 .stock { position: relative; background: var(--paper-2); color: var(--ink); padding: 0 var(--pad) var(--sec); overflow: hidden; }
 .stock > * { max-width: calc(var(--wide) - 2 * var(--pad)); margin-inline: auto; }
 
-.stock .filter { margin-top: 0; padding: var(--s3) 0; gap: var(--s1) var(--s6); border-top: 1px solid var(--ink); border-bottom: 0; }
-.stock .filter__btn { display: inline-flex; align-items: baseline; gap: 7px; color: var(--ink-soft); }
-.stock .filter__btn::after { background: var(--ink); bottom: 8px; }
-.stock .filter__btn sup { font-size: 14px; line-height: 1; vertical-align: baseline; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
-.stock .filter__btn:hover, .stock .filter__btn:focus-visible, .stock .filter__btn.is-active { color: var(--ink); }
+/* the header is a control: six slanted keys, the chosen one filled. No rule above it (Alex, 26 Nov 2026) */
+.stock .filter { margin: 0 0 0 -10px; padding: calc(64 * var(--u)) 0 0; gap: 6px 4px; border: 0; }
+.stock .filter__btn { isolation: isolate; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 26px; font-family: var(--display); font-weight: 500; font-size: max(16px, calc(19 * var(--u))); letter-spacing: -.01em; color: var(--ink); transition: color .3s var(--ease); }
+.stock .filter__btn::after { display: none; }
+.stock .filter__btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); opacity: .09; transform: skewX(-34deg) scaleX(0); transform-origin: left; transition: transform .5s var(--ease), opacity .3s var(--ease); }
+.stock .filter__btn sup { font-family: var(--text); font-weight: 400; position: relative; top: .06em; font-size: 14px; line-height: 1; vertical-align: baseline; font-variant-numeric: tabular-nums; color: var(--ink-soft); transition: color .3s var(--ease); }
+.stock .filter__btn:hover::before, .stock .filter__btn:focus-visible::before { transform: skewX(-34deg) scaleX(1); }
+.stock .filter__btn.is-active { color: var(--ivory); }
+.stock .filter__btn.is-active::before { opacity: 1; transform: skewX(-34deg) scaleX(1); }
+.stock .filter__btn.is-active sup { color: var(--ivory-2); }
 
 .stock h2 {
   margin-top: calc(44 * var(--u)); margin-left: -.046em;
@@ -190,6 +195,17 @@
 
 /* ---------- marques: the mark stands alone; models and showroom names are gone (Alex) ---------- */
 .col__mark { margin-bottom: 0; }
+/* at rest every mark stands in the centre of its column, all five on one line (Alex, 28 Nov 2026) */
+@media (min-width: 901px) { .col__body { align-items: center; justify-content: center; box-sizing: content-box; height: max(52px, calc(72 * var(--u))); } }
+/* the open column says the same three things for every brand, in one line: Current range, Showroom, Phone (Alex, 28 Nov 2026) */
+.col__acts a { white-space: nowrap; }
+.col__acts a[aria-disabled] { cursor: default; }
+/* the title never takes a third line: the block widens with the type on wide screens */
+@media (min-width: 901px) { .col__open h3 { width: max-content; max-width: 9.6em; } }
+@media (min-width: 901px) { .col__acts { flex-wrap: nowrap; width: max-content; } }
+.col__acts a i { font-style: normal; font-weight: 400; color: var(--ivory-2); }
+/* the open column: its mark stands in the bottom right corner (Alex, 26 Nov 2026) */
+@media (min-width: 901px) { .col.is-open .col__body { align-items: flex-end; padding-right: var(--pad); } }
 
 /* ---------- the three bars: no visible pause control (Alex); the keyboard can still reach it ---------- */
 .creed__foot { opacity: 0 !important; pointer-events: none; transition: opacity .3s var(--ease); }
@@ -205,8 +221,12 @@
 .plate.is-active .film { background: none; }
 .hero__what { position: absolute; z-index: 4; left: var(--pad); top: calc(118 * var(--u) + 206 * var(--u) * 1.88 + 44 * var(--u)); width: max(230px, calc(400 * var(--u))); }
 .hero__what p { font-size: max(16px, calc(22 * var(--u))); line-height: 1.4; color: var(--ivory); }
-.hero__what a { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; margin-top: var(--s2); font-weight: 500; font-size: max(15px, calc(18 * var(--u))); color: var(--ivory); }
-.hero__what .ico { width: 18px; height: 18px; color: #ff2d55; transition: transform .5s var(--ease); }
+/* the hero's one action is the page's primary key: the navigation's slanted key, filled (Alex, 28 Nov 2026) */
+.hero__what a { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; margin: 26px 0 0 16px; padding: 0 30px 1px; font-weight: 500; font-size: max(15px, calc(17 * var(--u))); color: var(--ink); transition: color .35s var(--ease); }
+.hero__what a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ivory); border: 1px solid var(--ivory); transform: skewX(-34deg); transition: background .35s var(--ease), border-color .35s var(--ease); }
+.hero__what a:hover, .hero__what a:focus-visible { color: var(--ivory); }
+.hero__what a:hover::before, .hero__what a:focus-visible::before { background: var(--rosso); border-color: var(--rosso); }
+.hero__what .ico { width: 18px; height: 18px; color: currentColor; transition: transform .5s var(--ease); }
 .hero__what a:hover .ico, .hero__what a:focus-visible .ico { transform: translateX(6px); }
 
 /* the menu: Brands opens it. On wide screens the button at the right only closes it */
@@ -221,5 +241,364 @@
 @media (max-width: 900px) {
   .hero__what { left: 40vw; right: var(--pad); top: 59svh; width: auto; }
   .hero__what p { font-size: 16px; line-height: 1.35; }
-  .hero__what a { margin-top: 0; }
+  .hero__what a { margin-top: 14px; padding: 0 22px 1px; min-height: 44px; }
+}
+
+/* ---------- history: its own band. The year stands large, ZT's own archive photographs stand beside it, and the dates lie
+   on a true scale of twelve years (Alex, 26 Nov 2026: the row of small years was "1/10"; "arhivnije foto dlja history slidera") ---------- */
+.house { --hl: max(var(--pad), calc((100vw - var(--wide)) / 2 + var(--pad))); --hgap: calc(72 * var(--u)); }
+.past { margin-top: calc(84 * var(--u)); }
+.past h3 { font-family: var(--text); font-weight: 400; font-size: 14px; color: var(--ink-soft); }
+.past__list { list-style: none; margin-top: var(--s2); }
+.past__event { padding: var(--s3) 0; }
+.past__event b { font-weight: 600; margin-right: var(--s2); font-variant-numeric: tabular-nums; }
+.past__text { font-size: max(16px, calc(20 * var(--u))); line-height: 1.4; }
+.past__prints { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: var(--s3); margin-top: var(--s2); }
+.past__prints img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--paper-2); }
+.past__prints small, .past__none { grid-column: 1 / -1; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+.past.is-enhanced { display: grid; grid-template-columns: calc((100vw - var(--hl) - var(--hgap)) / 3) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto; column-gap: var(--hgap); }
+.past.is-enhanced .past__list, .past.is-enhanced .past__event.is-active { display: contents; }
+.past.is-enhanced .past__event { display: none; }
+.past.is-enhanced .past__event b { display: none; }
+.past.is-enhanced h3 { grid-area: 1 / 1; }
+.house .past .past__year { grid-area: 2 / 1; max-width: none; overflow: hidden; margin: var(--s2) 0 0 -.05em; padding-bottom: .05em; font-family: var(--display); font-weight: 200; font-size: clamp(88px, calc(190 * var(--u)), 228px); line-height: .88; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.past__year span { display: inline-block; }
+.past.is-enhanced .past__text { grid-area: 3 / 1; max-width: 28ch; margin-top: var(--s4); }
+.past__step { grid-area: 4 / 1; align-self: end; display: flex; margin-left: -11px; }
+.past__step button { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); transition: opacity .3s var(--ease), transform .45s var(--ease); }
+.past__step .ico { width: 22px; height: 22px; }
+.past__step button:disabled { opacity: .28; }
+.past__step button:not(:disabled):hover { transform: translateX(var(--dx, 3px)); }
+.past__step button:first-child { --dx: -3px; }
+.past.is-enhanced .past__prints { grid-area: 1 / 2 / 5 / 3; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s4); margin: 0; align-self: start; }
+.past.is-enhanced .past__prints.is-empty { aspect-ratio: 3 / 1; align-content: end; }
+.past.is-enhanced .past__nav { grid-area: 5 / 1 / 6 / 3; position: relative; display: block; height: 44px; margin-top: var(--s5); border: 0; }
+.past.is-enhanced .past__nav::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule-ink); }
+.past.is-enhanced .past__nav button { position: absolute; top: 0; left: calc(var(--at) * 100%); width: 44px; height: 44px; margin-left: -22px; font-size: 0; }
+.past.is-enhanced .past__nav button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 1px; height: 11px; margin: -5.5px 0 0 -.5px; background: var(--ink-soft); transition: height .3s var(--ease), margin .3s var(--ease), width .3s var(--ease), background .3s var(--ease), transform .3s var(--ease); }
+.past.is-enhanced .past__nav button:hover::before, .past.is-enhanced .past__nav button:focus-visible::before { height: 21px; margin-top: -10.5px; background: var(--ink); }
+.past.is-enhanced .past__nav button.is-active::before { width: 14px; height: 8px; margin: -4px 0 0 -7px; background: var(--ink); transform: skewX(-34deg); }
+
+/* ---------- buy, sell, trade: the rule is drawn, the words rise, the rows follow. Tall letters are not cut by their masks ---------- */
+.deal__cols { position: relative; border-top: 0; }
+.deal__cols::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink); transform: scaleX(var(--line, 1)); transform-origin: left; }
+.verb h3 .ch { padding: .04em .09em .22em; margin: -.04em -.09em -.22em; }
+
+@media (max-width: 900px) {
+  .stock .filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: var(--s6) var(--pad) 0; gap: 2px; }
+  .stock .filter::-webkit-scrollbar { display: none; }
+  .stock .filter__btn { flex: none; padding: 0 20px; font-size: 16px; }
+  .deal__cols::before { display: none; }
+  .past { margin-top: var(--s7); }
+  .past.is-enhanced { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .house .past .past__year { font-size: 96px; }
+  .past.is-enhanced .past__text { max-width: none; }
+  .past.is-enhanced .past__prints { grid-area: 4 / 1; margin-top: var(--s5); gap: var(--s2) var(--s2); }
+  .past.is-enhanced .past__prints.is-empty { aspect-ratio: auto; }
+  .past__step { grid-area: 5 / 1; margin-top: var(--s3); }
+  .past.is-enhanced .past__nav { grid-area: 6 / 1; margin-top: 0; }
+}
+
+/* ---------- the map runs into the journal without a step: no empty band under it, and the journal's ground rises out of the map's (Alex, 26 Nov 2026) ---------- */
+.rooms:has(.has-atlas) { padding-bottom: 0; }
+.journal { background: linear-gradient(var(--ink) 0, var(--ink-2) calc(var(--sec) * 1.4)); }
+
+/* ---------- hero: the title stands lower and passes behind the film bar where the two meet (Alex, 26 Nov 2026) ---------- */
+@media (min-width: 901px) {
+  .hero { --dt: calc(206 * var(--u)); }
+  .display { top: var(--dt); z-index: 1; }
+  .hero__what { top: calc(var(--dt) + 206 * var(--u) * 1.88 + 44 * var(--u)); }
+}
+
+/* ---------- navigation stays (Alex, 26 Nov 2026). Past the hero it becomes a compact bar on a ground of its own; over paper the whole bar is inverted ---------- */
+.nav { transition: padding .5s var(--ease), background-color .4s var(--ease), box-shadow .4s var(--ease); }
+.nav.is-stuck:not(.is-open) { padding-block: 10px; background: var(--ink); box-shadow: 0 1px 0 rgba(239, 237, 232, .12); pointer-events: auto; }
+.nav.is-stuck.is-diff:not(.is-open) { mix-blend-mode: normal; filter: invert(1); background: #202020; }
+[id] { scroll-margin-top: 64px; }
+
+/* ---------- history: a dark band. The photographs stand in two 34-degree frames and the years are written on the line (Alex's reference, 28 Nov 2026) ---------- */
+.past.is-enhanced { padding-block: calc(72 * var(--u)) calc(44 * var(--u)); position: relative; isolation: isolate; color: var(--ivory); clip-path: inset(0 -100vmax); }
+/* the ground is not flat (Alex, 28 Nov 2026): a cool light behind the photographs, a second low on the left, and one 34-degree sheet of light across the band */
+.past.is-enhanced::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none; background: linear-gradient(124deg, rgba(239, 237, 232, 0) 30%, rgba(239, 237, 232, .045) 30.1%, rgba(239, 237, 232, 0) 52%), radial-gradient(58% 95% at 70% 38%, #232a33 0, rgba(35, 42, 51, 0) 72%), radial-gradient(42% 80% at 4% 108%, #1c2127 0, rgba(28, 33, 39, 0) 70%), var(--ink); }
+.past.is-enhanced h3 { display: flex; align-items: center; gap: 12px; color: var(--ivory-2); }
+.past.is-enhanced h3::after { content: ""; width: 12px; height: 6px; background: #ff2d55; transform: skewX(-34deg); }
+.past.is-enhanced .past__step button { color: var(--ivory); }
+.past.is-enhanced .past__prints { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3) 0; align-self: center; align-items: center; }
+.past.is-enhanced .past__prints img { grid-row: 1; aspect-ratio: 2 / 1; background: var(--ink-3); clip-path: polygon(33.72% 0, 100% 0, 66.28% 100%, 0 100%); }
+.past.is-enhanced .past__prints img:first-child { grid-column: 1 / 9; z-index: 1; }
+.past.is-enhanced .past__prints img + img { grid-column: 7 / 13; }
+.past.is-enhanced .past__prints img:only-child { grid-column: 3 / 11; }
+.past.is-enhanced .past__prints small { grid-row: 2; color: var(--ivory-2); }
+.past.is-enhanced .past__prints.is-empty { position: relative; aspect-ratio: 3 / 1; align-content: center; justify-items: center; }
+.past.is-enhanced .past__prints.is-empty::before { content: ""; position: absolute; top: 0; bottom: 0; left: 28%; width: 44%; border: 1px solid var(--rule); transform: skewX(-34deg); }
+.past.is-enhanced .past__none { position: relative; color: var(--ivory-2); text-align: center; }
+.past.is-enhanced .past__nav { height: 72px; margin-top: calc(44 * var(--u)); }
+.past.is-enhanced .past__nav::before { top: 22px; background: var(--rule); }
+.past.is-enhanced .past__nav button { width: 56px; height: 72px; margin-left: -28px; }
+.past.is-enhanced .past__nav button::before { top: 22px; background: var(--ivory-2); }
+.past.is-enhanced .past__nav button:hover::before, .past.is-enhanced .past__nav button:focus-visible::before { background: var(--ivory); }
+.past.is-enhanced .past__nav button.is-active::before { background: #ff2d55; }
+.past.is-enhanced .past__nav button::after { content: attr(aria-label); position: absolute; left: 50%; top: 42px; transform: translateX(-50%); font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ivory-2); transition: color .3s var(--ease); }
+.past.is-enhanced .past__nav button:hover::after, .past.is-enhanced .past__nav button:focus-visible::after, .past.is-enhanced .past__nav button.is-active::after { color: var(--ivory); }
+.past.is-enhanced .past__nav button.is-active::after { font-weight: 600; }
+/* the band does not jump between years (Alex, 28 Nov 2026): every year lies in the same cells, unseen until chosen, so the longest text and the caption hold the room */
+.past.is-enhanced .past__event { display: contents; }
+.past.is-enhanced .past__event:not(.is-active) .past__text, .past.is-enhanced .past__event:not(.is-active) .past__prints { visibility: hidden; pointer-events: none; }
+@media (max-width: 900px) {
+  .past.is-enhanced { padding-block: var(--s7) var(--s4); }
+  .past.is-enhanced .past__prints { gap: var(--s2) 0; }
+  .past.is-enhanced .past__prints img:first-child { grid-column: 1 / 10; }
+  .past.is-enhanced .past__prints img + img { grid-column: 6 / 13; }
+  .past.is-enhanced .past__prints img:only-child { grid-column: 2 / 12; }
+  .past.is-enhanced .past__prints.is-empty { aspect-ratio: 8 / 3; }
+  .past.is-enhanced .past__prints.is-empty::before { left: 24%; width: 52%; }
+  .past.is-enhanced .past__nav { margin: var(--s3) 18px 0; }   /* the first and the last year keep clear of the screen edge */
+  .past.is-enhanced .past__nav button { left: calc(var(--i) * 100%); width: 48px; margin-left: -24px; }   /* evenly set: by the calendar 2014 and 2015 would stand on one another */
+}
+
+/* ---------- showrooms: both doors carry their number and street at one height, whichever is open (Alex, 28 Nov 2026). The shorter list keeps the room of the longer ---------- */
+@media (min-width: 901px) { .doorway__body ul { min-height: 184px; } }
+
+/* ---------- mega menu after Alex's reference (28 Nov 2026): an introduction, five cards, All Dealerships beside its columns, the sections in one row at the foot ---------- */
+.mega { clip-path: none; }
+.mega__inner { padding-bottom: calc(24 * var(--u) + 12px); }
+.mega__intro { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; }
+.mega__intro::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 calc(var(--pad) * -1); background: url(assets/img/mclaren-w1-side.jpg) 30% 50% / cover; filter: grayscale(1) contrast(1.1); opacity: .2; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 45%, #000 70%, transparent); }
+.mega__eyebrow { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ivory-2); }
+.mega__eyebrow::after { content: ""; width: 12px; height: 6px; background: #ff2d55; transform: skewX(-34deg); }
+.mega__head { margin-top: var(--s3); font-family: var(--display); font-weight: 500; font-size: clamp(26px, calc(36 * var(--u)), 44px); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.mega__sub { margin-top: var(--s3); max-width: 30ch; font-size: max(15px, calc(16 * var(--u))); line-height: 1.5; color: var(--ivory-2); text-wrap: pretty; }
+.mega__go { align-self: flex-start; margin-top: var(--s4); display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-weight: 500; color: var(--ivory); }
+.mega__go .ico { width: 18px; height: 18px; color: #ff2d55; transition: transform .5s var(--ease); }
+.mega__go:hover .ico, .mega__go:focus-visible .ico { transform: translateX(6px); }
+.mega__mark > .ico { display: none; }
+.mega__site { flex-direction: row; align-items: stretch; margin-top: calc(28 * var(--u)); padding: var(--s2) 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+.mega__site a { flex: 1 1 0; justify-content: center; gap: 12px; min-height: 56px; font-family: var(--text); font-weight: 500; font-size: max(15px, calc(16 * var(--u))); letter-spacing: 0; white-space: nowrap; }
+.mega__site a + a { box-shadow: inset 1px 0 0 var(--rule); }
+.mega__site a .ico { width: 20px; height: 20px; color: var(--ivory-3); transition: color .3s var(--ease); }
+.mega__site a:hover .ico, .mega__site a:focus-visible .ico { color: #ff2d55; }
+.mega__site a:hover, .mega__site a:focus-visible { transform: none; }
+.mega__site .mega__enquire { margin-top: 0; }
+@media (min-width: 901px) {
+  .mega__lead, .mega__group { display: grid; grid-template-columns: max(230px, calc(310 * var(--u))) minmax(0, 1fr); gap: calc(40 * var(--u)); }
+  .mega__marques { gap: calc(16 * var(--u)); }
+  .mega__marques > li { display: flex; flex-direction: column; padding-bottom: var(--s3); background: rgba(239, 237, 232, .03); box-shadow: inset 0 0 0 1px var(--rule); transition: background .4s var(--ease), box-shadow .4s var(--ease); }
+  .mega__marques > li:hover, .mega__marques > li:focus-within { background: rgba(239, 237, 232, .06); box-shadow: inset 0 0 0 1px rgba(239, 237, 232, .32); }
+  .mega__thumb { aspect-ratio: 16 / 10; clip-path: none; }
+  .mega__mark { position: relative; }
+  .mega__mark .mark { margin: var(--s4) var(--s4) 0; }
+  .mega__mark > .ico { display: block; position: absolute; right: var(--s4); bottom: 8px; width: 18px; height: 18px; color: var(--ivory-2); transition: transform .5s var(--ease), color .3s var(--ease); }
+  .mega__mark:hover > .ico, .mega__mark:focus-visible > .ico { transform: translateX(4px); color: #ff2d55; }
+  .mega__marques > li > p { margin: var(--s2) var(--s4) 0; }
+  .mega__marques ul { margin: var(--s1) var(--s4) 0; }
+  .mega__group { margin-top: calc(32 * var(--u)); padding-top: calc(28 * var(--u)); }
+  .mega__group header { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: var(--s2); }
+  .mega__group h2 { font-family: var(--display); font-weight: 500; font-size: clamp(22px, calc(30 * var(--u)), 36px); line-height: 1.1; letter-spacing: -.03em; color: var(--ivory); }
+  .mega__group header p { max-width: 28ch; line-height: 1.45; }
+  .mega__group header a { margin: var(--s1) 0 0; min-height: 44px; }
+  .brands { margin-top: 0; columns: 3; column-gap: calc(28 * var(--u)); column-rule: 1px solid var(--rule); }
+}
+@media (min-width: 1280px) { .brands { columns: 5; } }
+@media (max-width: 900px) {
+  .mega__intro { padding-bottom: var(--s2); }
+  .mega__intro::before { display: none; }
+  .mega__site { flex-direction: unset; margin-top: var(--s6); }
+  .mega__site a { justify-content: flex-start; font-size: 17px; }
+  .mega__site a + a { box-shadow: none; }
+}
+/* mega menu, 901 to 1279: the introduction lies above the cards as one line, so the cards keep their width */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .mega__lead { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .mega__intro { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s5); }
+  .mega__intro::before, .mega__sub { display: none; }
+  .mega__eyebrow { width: 100%; }
+  .mega__head { margin-top: var(--s1); }
+  .mega__go { margin-top: 0; }
+}
+@media (min-width: 901px) {
+  .mega__group { margin-top: calc(24 * var(--u)); padding-top: calc(24 * var(--u)); }
+  .mega__site { margin-top: calc(14 * var(--u)); }
+  .mega__site a .ico { width: 22px; height: 22px; }
+}
+
+/* ---------- mega menu, All Dealerships: brand names in type, no logos (Alex, 28 Nov 2026); the town always on its own line ---------- */
+.brands h3 { display: block; min-height: 0; padding: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: max(15px, calc(16 * var(--u))); line-height: 1.2; letter-spacing: -.01em; color: var(--ivory); }
+.brands > li { padding-bottom: var(--s5); }
+.brands ul a { padding: 7px 0 0; }
+.brands ul a span { display: block; margin-left: 0; }
+@media (max-width: 900px) { .brands h3 { padding: 0; align-self: start; padding-top: 9px; } }
+
+/* ---------- brand columns stand edge to edge: no slits between them (Alex, 28 Nov 2026) ---------- */
+@media (min-width: 901px) { .monolith { gap: 0; } }
+
+/* ---------- mega menu fills the screen (Alex, 28 Nov 2026): its three rows share the height, the sections stand at the foot ---------- */
+@media (min-width: 901px) {
+  .mega { height: 100vh; height: 100svh; }
+  .mega__inner { box-sizing: border-box; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; }
+  .mega__group, .mega__site { margin-top: 0; }
+}
+
+/* ---------- history, a year without a photograph: a neutral plate with the ZT monogram stands in the frame (Alex, 28 Nov 2026: "simuliruj chto-to nejtralnoje"). It is not a photograph and does not pretend to be one ---------- */
+.past.is-enhanced .past__plate { position: relative; grid-row: 1; grid-column: 3 / 11; aspect-ratio: 2 / 1; clip-path: polygon(33.72% 0, 100% 0, 66.28% 100%, 0 100%); background: linear-gradient(124deg, #2a313a 0, #1c2127 46%, #14171b 100%); }
+.past.is-enhanced .past__plate::after { content: ""; position: absolute; inset: 27% 0; background: url(assets/zt-monogram-white.png) center / contain no-repeat; opacity: .82; }
+.past:not(.is-enhanced) .past__plate { display: none; }
+@media (max-width: 900px) { .past.is-enhanced .past__plate { grid-column: 2 / 12; } }
+
+/* ---------- hero: small logos in the lower right corner are the pagination of its films (Alex, 28 Nov 2026) ---------- */
+.mark--zt { --logo: url(assets/zt-monogram-white.png); aspect-ratio: 34 / 40; --w: 26; }
+.hero[data-hero="none"] .pick { display: block; }
+.hero[data-hero="none"] .pick__now, .hero[data-hero="none"] .pick__step { display: none; }
+.hero[data-hero="none"] .index { left: auto; top: auto; right: var(--pad); bottom: calc(34 * var(--u)); gap: calc(30 * var(--u)); transform: none; }
+.hero[data-hero="none"] .index li:not(:has([data-film])) { display: none; }
+.hero[data-hero="none"] .index__item, .hero[data-hero="none"] .index__item.is-active { position: relative; display: grid; place-items: center; width: auto; height: 48px; opacity: .35; transition: opacity .4s var(--ease); }   /* a film that is not playing: 30 to 40% (Alex) */
+.hero[data-hero="none"] .index__item i { display: none; }
+.hero[data-hero="none"] .index__item .mark { width: max(20px, calc(var(--w) * .66 * var(--u))); }
+.hero[data-hero="none"] .index__item:hover, .hero[data-hero="none"] .index__item:focus-visible, .hero[data-hero="none"] .index__item.is-active { opacity: 1; }
+.hero[data-hero="none"] .index__item::after { content: ""; display: block; position: absolute; left: 50%; bottom: 0; width: 12px; height: 5px; margin-left: -6px; background: #ff2d55; transform: skewX(-34deg) scaleX(0); transition: transform .5s var(--ease); }
+.hero[data-hero="none"] .index__item.is-active::after { transform: skewX(-34deg) scaleX(1); }
+@media (max-width: 900px) {
+  .hero[data-hero="none"] .index { right: auto; left: var(--pad); bottom: auto; top: 76svh; gap: 22px; }
+  .hero[data-hero="none"] .index__item .mark { width: calc(var(--w) * .5px); }
+}
+/* ---------- the navigation keeps its place when Brands opens (Alex, 28 Nov 2026: "sdelaj ego static") ---------- */
+.nav.is-stuck.is-open { padding-block: 10px; }
+/* the pagination logos stand close together, each as wide as its own mark */
+.hero[data-hero="none"] .index__item, .hero[data-hero="none"] .index__item.is-active { grid-template-columns: auto; padding: 0 2px; }
+.hero[data-hero="none"] .index__item .mark { width: max(22px, calc(var(--w) * .8 * var(--u))); }
+@media (max-width: 900px) { .hero[data-hero="none"] .index__item .mark { width: calc(var(--w) * .56px); } }
+
+/* ---------- the short Rolls-Royce mark: the RR monogram, from the showroom's own site icon (Alex, 28 Nov 2026). Used where the wordmark is too wide: the menu card and the hero's pagination ---------- */
+.mark--rr { --logo: url(assets/logos/rolls-royce-rr.png); aspect-ratio: 131 / 151; --w: 30; }
+@media (min-width: 901px) {
+  .mega__mark .mark--rr { max-width: none; }
+  /* the brand cards breathe: more room round the mark, the name and the two links */
+  .mega__mark .mark { margin: var(--s5) var(--s4) 0; }
+  .mega__marques > li { padding-bottom: var(--s4); }
+  .mega__marques > li > p { margin-top: var(--s3); min-height: 2.5em; }
+  .mega__marques ul { margin-top: var(--s2); }
+  .mega__mark > .ico { bottom: 10px; }
+  /* ---------- All Dealerships, quieter: no rules, the brand as a small label, one line for a dealership with its town beside it ---------- */
+  .brands { column-rule: 0; column-gap: calc(40 * var(--u)); }
+  .brands ul { border-top: 0; }
+  .brands h3 { padding: 0 0 4px; font-family: var(--text); font-weight: 400; font-size: 14px; letter-spacing: 0; color: var(--ivory-3); }
+  .brands > li { padding-bottom: var(--s4); }
+  .brands ul a { padding: 4px 0; color: var(--ivory); }
+  .brands ul a span { display: inline; margin-left: 6px; color: var(--ivory-3); }
+}
+
+/* ---------- hero pagination: all six marks together in one large pill (Alex, 28 Nov 2026) ---------- */
+.hero[data-hero="none"] .index { gap: calc(26 * var(--u)); padding: 0 calc(28 * var(--u)); border-radius: 999px; background: rgba(13, 15, 17, .5); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px rgba(239, 237, 232, .14); }
+.hero[data-hero="none"] .index__item, .hero[data-hero="none"] .index__item.is-active { height: 56px; }
+/* no red tick under the active logo (Alex, 28 Nov 2026): opacity alone marks it */
+.hero[data-hero="none"] .index__item::after { display: none; }
+.hero[data-hero="none"] .index__item .mark--ferrari { width: max(13px, calc(17 * var(--u))); }
+/* the six marks carry one optical weight (Alex, 28 Nov 2026: "proporcionalno sdelaj ih vse"): emblems about 27 units tall, wordmarks about 21, the thin McLaren line set by its length */
+.hero[data-hero="none"] .index__item .mark--zt { width: max(15px, calc(23 * var(--u))); }
+.hero[data-hero="none"] .index__item .mark--czinger { width: max(34px, calc(54 * var(--u))); }
+.hero[data-hero="none"] .index__item .mark--ferrari { width: max(13px, calc(19 * var(--u))); }
+.hero[data-hero="none"] .index__item .mark--koenigsegg { width: max(52px, calc(84 * var(--u))); }
+.hero[data-hero="none"] .index__item .mark--mclaren { width: max(54px, calc(86 * var(--u))); }
+.hero[data-hero="none"] .index__item .mark--rr { width: max(15px, calc(24 * var(--u))); }
+@media (max-width: 900px) {
+  .hero[data-hero="none"] .index__item .mark.mark--zt { width: 14px; }
+  .hero[data-hero="none"] .index__item .mark.mark--czinger { width: 32px; }
+  .hero[data-hero="none"] .index__item .mark.mark--koenigsegg { width: 49px; }
+  .hero[data-hero="none"] .index__item .mark.mark--mclaren { width: 50px; }
+  .hero[data-hero="none"] .index__item .mark.mark--rr { width: 14px; }
+  .hero[data-hero="none"] .index { gap: 13px; padding: 0 16px; }
+  .hero[data-hero="none"] .index__item, .hero[data-hero="none"] .index__item.is-active { height: 48px; padding: 0; }
+  .hero[data-hero="none"] .index__item .mark { width: calc(var(--w) * .46px); }
+  .hero[data-hero="none"] .index__item .mark--ferrari { width: 12px; }
+  .hero[data-hero="none"] .index__item::after { bottom: 4px; }
+}
+
+/* ---------- hero foot (Alex, 28 Nov 2026): the film's play / pause button in the far left corner in place of the word Scroll; two pulsing arrows in the centre say the page scrolls ---------- */
+@media (min-width: 901px) {
+  .hero[data-hero="none"] .hero__film { left: var(--pad); right: auto; bottom: calc(34 * var(--u)); opacity: 1 !important; }
+  .hero[data-hero="none"] .hero__film .vbtn { justify-content: center; gap: 0; width: 56px; height: 56px; border-radius: 50%; color: var(--ivory); background: rgba(13, 15, 17, .5); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px rgba(239, 237, 232, .14); transition: background .3s var(--ease), box-shadow .3s var(--ease); }
+  .hero[data-hero="none"] .hero__film .vbtn:hover, .hero[data-hero="none"] .hero__film .vbtn:focus-visible { background: rgba(13, 15, 17, .72); box-shadow: inset 0 0 0 1px rgba(239, 237, 232, .4); }
+  .hero[data-hero="none"] .hero__film .vbtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hero[data-hero="none"] .scrollcue { left: 50%; bottom: calc(34 * var(--u)); display: grid; place-items: center; width: 44px; height: 56px; margin: 0 0 0 -22px; color: var(--ivory); }
+}
+.scrollcue svg { width: 22px; height: 28px; overflow: visible; }
+.scrollcue svg path { animation: cue-arrow 1.8s cubic-bezier(.45, 0, .55, 1) infinite; }
+.scrollcue svg path + path { animation-delay: .22s; }
+@keyframes cue-arrow { 0%, 100% { opacity: .25; transform: translateY(-2px); } 45% { opacity: 1; transform: translateY(2px); } }
+.rm .scrollcue svg path { animation: none; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .scrollcue svg path { animation: none; opacity: .8; } }
+/* the active mark keeps its place in the pill: the old list's sideways step does not apply here */
+.hero[data-hero="none"] .index__item > .mark, .hero[data-hero="none"] .index__item:hover > .mark, .hero[data-hero="none"] .index__item:focus-visible > .mark, .hero[data-hero="none"] .index__item.is-active > .mark { transform: none; }
+
+/* ---------- hero slides (Alex, 28 Nov 2026): the large line stays the company's; under it the brand's name alone and two buttons, Current range and Inventory ---------- */
+.hero__what { width: max(440px, calc(620 * var(--u))); }
+.hero__what p { max-width: max(230px, calc(400 * var(--u))); }
+.hero__what p.is-brand { font-weight: 500; font-size: max(24px, calc(34 * var(--u))); line-height: 1.15; letter-spacing: -.02em; }
+.hero__what a { white-space: nowrap; }
+.hero__what a[hidden] { display: none; }
+.hero__what a.hero__more { margin-left: 4px; color: var(--ivory); }
+.hero__what a.hero__more::before { background: rgba(13, 15, 17, .35); border-color: rgba(239, 237, 232, .6); }
+.hero__what a.hero__more:hover, .hero__what a.hero__more:focus-visible { color: var(--ink); }
+.hero__what a.hero__more:hover::before, .hero__what a.hero__more:focus-visible::before { background: var(--ivory); border-color: var(--ivory); }
+@media (max-width: 900px) {
+  .hero__what { width: auto; }
+  .hero__what p.is-brand { font-size: 24px; }
+  .hero__what a { display: flex; width: max-content; }
+  .hero__what a[hidden] { display: none; }
+  .hero__what a.hero__more { margin: 10px 0 0 16px; }
+}
+/* ---------- menu cards: the five brand marks carry one optical weight (Alex, 28 Nov 2026: "sdelaj proporcionalno brand logos tut tozhe") ---------- */
+@media (min-width: 901px) {
+  .mega__mark .mark.mark--czinger { max-width: max(60px, calc(84 * var(--u))); }
+  .mega__mark .mark.mark--ferrari { max-width: max(20px, calc(27 * var(--u))); }
+  .mega__mark .mark.mark--koenigsegg { max-width: max(100px, calc(140 * var(--u))); }
+  .mega__mark .mark.mark--mclaren { max-width: max(104px, calc(146 * var(--u))); }
+  .mega__mark .mark.mark--rr { max-width: max(24px, calc(33 * var(--u))); }
+}
+@media (max-width: 900px) {
+  .mega__mark .mark.mark--czinger { width: 54px; }
+  .mega__mark .mark.mark--koenigsegg { width: 84px; }
+  .mega__mark .mark.mark--mclaren { width: 88px; }
+}
+
+/* ---------- enquiry: hours and one enquiry address stand in a second row under the telephone numbers (simulated values, see the note in the markup) ---------- */
+.enquire__facts--more { margin-top: var(--s6); border-top-color: rgba(11, 12, 13, .16); }
+.enquire__facts--more dd { font-size: max(17px, calc(20 * var(--u))); overflow-wrap: anywhere; }
+@media (max-width: 900px) { .enquire__facts--more { margin-top: var(--s5); } .enquire__facts--more dd { font-size: 16px; } .enquire__facts--more dd a { min-height: 44px; } }
+
+/* the enquiry address keeps one line: a smaller size on narrow desktops, a full row on phones */
+@media (min-width: 901px) and (max-width: 1180px) { .enquire__facts--more dd { font-size: 15px; } }
+@media (max-width: 900px) { .enquire__facts--more > div:nth-child(3) { grid-column: 1 / -1; } }
+.foot__credits { text-align: right; }
+@media (max-width: 900px) { .foot__credits { text-align: left; } }
+/* phones: the pagination pill stands clear of the second button */
+@media (max-width: 900px) { .hero[data-hero="none"] .index { top: 78svh; } }
+
+/* ---------- All Dealerships: nothing runs together (Alex, 28 Nov 2026: "ochen slipajetsja, poprav po vsem 5 columns"). In every column a dealership is two lines, its name and its town under it, with clear room between dealerships and more between brands ---------- */
+@media (min-width: 901px) {
+  .brands > li { padding-bottom: calc(30 * var(--u)); break-inside: avoid; }
+  .brands h3 { padding: 0 0 10px; }
+  .brands ul a { display: block; padding: 7px 0 9px; line-height: 1.3; }
+  .brands ul a span { display: block; margin: 3px 0 0; font-size: 14px; line-height: 1.3; }
+  /* the foot row of sections (The house … Enquire) is put away for now (Alex, 28 Nov 2026); the same links are in the navigation above */
+  .mega__site { display: none; }
+  .mega__inner { justify-content: flex-start; gap: calc(52 * var(--u)); }
+}
+/* ---------- stock: the large word is The Collection, hand-drawn: Alex's own drawing, assets/the-collection.svg (28 Nov 2026, after three typefaces were tried). The cards stand under the word, so the hand reads whole ---------- */
+.stock h2 { margin: calc(100 * var(--u)) 0 calc(46 * var(--u)); font-size: 0; line-height: 0; letter-spacing: 0; white-space: normal; }
+.stock.is-full h2 { clip-path: none; }
+.stock__hand { display: block; width: 78%; max-width: 1400px; height: auto; margin: 0 auto; transform: translateY(-5%); }   /* raised 20%, then lowered 15% (Alex, 28 Nov 2026) */   /* in the centre of the page; its foot goes down behind the cards, the letters still read (Alex, 28 Nov 2026) */
+@media (max-width: 900px) { .stock h2 { margin: var(--s7) 0 4px; } .stock__hand { width: 100%; } }   /* raised by a fifth of its height (Alex, 28 Nov 2026) */   /* the word goes down behind the cards, as the first Inventory did (Alex, 28 Nov 2026) */
+
+/* ---------- inventory card hover: the earlier plate stays as it was; a gradient light comes in from its right corner (Alex, 28 Nov 2026: "hover verni obratno, sdelaj tolko gradient podsvetku s ugla pravogo") ---------- */
+.lot__go { background: radial-gradient(70% 150% at 100% 100%, rgba(255, 255, 255, .2) 0, rgba(255, 255, 255, .07) 34%, rgba(255, 255, 255, 0) 68%), var(--ink); }
+
+/* ---------- the Brands menu stands on an uneven gradient, like the history band: a 34-degree sheen, a cool light upper right, a second low on the left (Alex, 28 Nov 2026: "na drop down dobav tozhe ne rovnyj gradient na background") ---------- */
+.mega { background: linear-gradient(124deg, rgba(239, 237, 232, 0) 34%, rgba(239, 237, 232, .04) 34.1%, rgba(239, 237, 232, 0) 56%), radial-gradient(60% 90% at 78% 22%, #252c36 0, rgba(37, 44, 54, 0) 72%), radial-gradient(46% 78% at 2% 104%, #1e242b 0, rgba(30, 36, 43, 0) 70%), var(--ink-2); }
+
+/* the picture behind "World-Class Automotive Brands" has no cut edge: it dissolves on all four sides (Alex, 28 Nov 2026: "ochen rezkoje obrezanije, ne dolzhno byt takogo") */
+.mega__intro::before { inset: -18% -6% -18% calc(var(--pad) * -1); -webkit-mask-image: radial-gradient(closest-side, #000 22%, rgba(0, 0, 0, .55) 56%, transparent 100%); mask-image: radial-gradient(closest-side, #000 22%, rgba(0, 0, 0, .55) 56%, transparent 100%); }
+
+/* ---------- hero divided 40 / 60 (Alex, 28 Nov 2026; 30 / 70 first): the film now lies under most of the large line, so the line stands in front of it (on 26 Nov it passed behind the bar; with this division that would hide half of it). A soft shade under the letters keeps them readable on a bright frame ---------- */
+@media (min-width: 901px) {
+  .display { z-index: 4; text-shadow: 0 2px 34px rgba(11, 12, 13, .38), 0 0 2px rgba(11, 12, 13, .25); }
 }
