@@ -602,3 +602,6 @@
 @media (min-width: 901px) {
   .display { z-index: 4; text-shadow: 0 2px 34px rgba(11, 12, 13, .38), 0 0 2px rgba(11, 12, 13, .25); }
 }
+
+/* ---------- the hero pill shows the five brands only; the ZT mark is gone from it (Alex, 30 Nov 2026). The Collection film still opens the hero and stays in the rotation ---------- */
+.hero .index li:has([data-key="collection"]) { display: none; }
