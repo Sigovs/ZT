@@ -89,7 +89,7 @@
   }
 
   /* columns: their tops follow the bar's lower edge, then flatten */
-  const colState = { p: 0, intro: 0 };
+  const colState = { p: 1, intro: 0 };   // v6: the columns stand in their own screen after the inventory, never under the hero
   const ease = hasGSAP ? window.gsap.parseEase('power3.inOut') : (x => x);
   function drawCols() {
     if (mobile || monolith.classList.contains('is-open') || monolith.classList.contains('is-busy')) return;
@@ -142,7 +142,7 @@
   measure(); placeReel();
   const FULL = 2 * Math.max(G.cy + M * G.cx, G.H - G.cy + M * (G.W - G.cx)) + 8;        // a band so thick that it covers the screen
   band.t = FULL; drawBar();
-  colState.intro = 1; drawCols();
+  drawCols(); monolith.classList.add('is-live');
 
   /* ---------- 1 · entrance ---------- */
   gsap.set('[data-intro="fade"]', { autoAlpha: 0 });
@@ -150,7 +150,6 @@
   intro
     .add(() => heroEl.classList.add('is-set'), 0.55)
     .to(band, { t: () => G.T, duration: 1.05, ease: 'expo.inOut', onUpdate: drawBar }, 0)
-    .to(colState, { intro: 0, duration: 0.8, ease: 'power3.out', onUpdate: drawCols }, 0.62)
     .to('[data-intro="fade"]', { autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, 0.8);
 
   /* ---------- 2 · marque selector ---------- */
@@ -180,6 +179,7 @@
     say(key);
 
     const tl = gsap.timeline({
+      paused: true,
       onComplete: () => {
         prev.classList.remove('is-active');
         next.classList.add('is-active'); next.classList.remove('is-entering');
@@ -199,6 +199,14 @@
     tl.to(creditEl, { autoAlpha: 0, duration: 0.25 }, 0)
       .add(() => { creditEl.textContent = btn ? btn.dataset.credit : HOME; }, 0.3)
       .to(creditEl, { autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, 0.5);
+    // v6, 1 Dec 2026: no photograph between films (Alex: "kartinki photo pri perekljuchenije ne dolzhni pokazivatsja").
+    // A slide with a film comes in only once that film is playing; the one before holds until then (at most 4 s).
+    const film = $('.plate__film, video.film', next);
+    if (film && !document.documentElement.classList.contains('rm') && !film.classList.contains('is-playing') && (film.paused || film.readyState < 3)) {
+      let go = () => { go = () => {}; film.removeEventListener('playing', go); tl.play(); };
+      film.addEventListener('playing', () => go(), { once: true });
+      setTimeout(() => go(), 4000);
+    } else tl.play();
   }
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let homeT;
@@ -234,25 +242,31 @@
       .to('.hero__what', { autoAlpha: 0, duration: 0.5, ease: 'power1.in' }, 0);
     monolith.classList.add('is-live');
   } else {
-    const scrollTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: stage, start: 'top top', end: () => '+=' + Math.round(G.H * 1.5),
-        pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
-        onUpdate: self => {
-          const live = self.progress > 0.96;
-          if (live !== monolith.classList.contains('is-live')) { monolith.classList.toggle('is-live', live); document.dispatchEvent(new CustomEvent('zt:monolith', { detail: { live } })); }
-        }
-      }
-    });
-    scrollTl
-      .to(band, { s: () => G.W * 1.9, duration: 1, ease: 'power2.in', onUpdate: drawBar }, 0)
-      .to(bar, { autoAlpha: 0, duration: 0.12 }, 0.88)
-      .to('.display', { yPercent: -38, autoAlpha: 0, duration: 0.55, ease: 'power2.in' }, 0)
-      .to('.hero__what', { y: -60, autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, 0)
-      .to('.pick, .scrollcue, .hero__film', { autoAlpha: 0, duration: 0.3, ease: 'power2.in' }, 0)
-      .to(colState, { p: 1, duration: 1, ease: 'none', onUpdate: drawCols }, 0)
-      .to('.col > img', { scale: 1, duration: 1, ease: 'none' }, 0)
-      .fromTo('.col__body', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.25, stagger: -0.04, ease: 'power2.out' }, 0.7);
+    // v6: no pin. The hero scrolls away like a page; its words leave first, the film stays whole
+    monolith.classList.add('is-live');
+    gsap.set('.col > img', { scale: 1 });
+    gsap.timeline({ scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: 1, invalidateOnRefresh: true } })
+      .to('.display', { yPercent: -30, autoAlpha: 0, duration: 0.6, ease: 'power1.in' }, 0)
+      .to('.hero__what', { y: -60, autoAlpha: 0, duration: 0.45, ease: 'power1.in' }, 0)
+      .fromTo('.pick, .scrollcue, .hero__film', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'power1.in', immediateRender: false }, 0)   // explicit start: the intro had them hidden when this was first drawn, so going back up kept them hidden (1 Dec 2026)
+      .to(plates, { yPercent: 12, duration: 1, ease: 'none' }, 0);
+    // the five brands hold the screen for a moment before the page goes on (Alex, 1 Dec 2026: "s tormozom nemnogo, pin stop")
+    const brandstage = $('.brandstage');
+    if (brandstage) ScrollTrigger.create({ trigger: brandstage, start: 'top top', end: () => '+=' + Math.round(innerHeight * 0.6), pin: true, anticipatePin: 1, invalidateOnRefresh: true });
+  }
+
+  /* ---------- the brand pill on the line of the hero's buttons (v6, 1 Dec 2026) ---------- */
+  {
+    const what = $('.hero__what'), pill = $('.hero .index');
+    const line = () => {
+      if (mobile || !what || !pill) return;
+      const a = $('a:not([hidden])', what); if (!a) return;
+      const y = what.offsetTop + a.offsetTop + a.offsetHeight / 2;
+      heroEl.style.setProperty('--pill-top', Math.round(y - pill.offsetHeight / 2) + 'px');
+    };
+    line();
+    if (window.ResizeObserver && what) new ResizeObserver(line).observe(what);
+    window.addEventListener('resize', line);
   }
 
   /* ---------- resize ---------- */

@@ -19,8 +19,8 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
 <link rel="stylesheet" href="home.css?v=56">
 <link rel="stylesheet" href="v2.css?v=57">
 <link rel="stylesheet" href="v3.css?v=57">
-<link rel="stylesheet" href="v4.css?v=122">
-<link rel="stylesheet" href="map.css?v=73">
+<link rel="stylesheet" href="v4.css?v=141">
+<link rel="stylesheet" href="map.css?v=74">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="preload" as="image" href="assets/video/hero-poster.jpg?v=3" fetchpriority="high">
 <noscript><style>
@@ -57,7 +57,7 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
     <a href="#showrooms" data-menu="site">Showrooms</a>
     <a href="#network" data-menu="group">Group</a>
   </nav>
-  <a class="nav__cta" href="#enquire"><span>Enquire</span></a>
+  <a class="nav__cta" href="#enquire" data-open="inquire" aria-haspopup="dialog"><span>Inquire</span></a>
   <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega">
     <span class="nav__toggle-label">Menu</span>
     <svg class="ico ico--open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -145,7 +145,7 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
       <a href="#trade"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg> Buy, sell, trade</a>
       <a href="#showrooms"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg> Showrooms</a>
       <a href="#journal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg> News and Events</a>
-      <a class="mega__enquire" href="#enquire">Enquire <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a class="mega__enquire" href="#enquire" data-open="inquire" aria-haspopup="dialog">Inquire <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     </nav>
   </div>
 </div>
@@ -164,11 +164,11 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
       <div class="bar" aria-hidden="true">
         <div class="bar__plates">
           <figure class="plate is-active" data-plate="collection" style="background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAPTGF2YzYwLjMuMTAwAP/bAEMAEgwNEA0LEhAOEBQTEhUbLB0bGBgbNicpICxAOURDPzk+PUdQZldHS2FNPT5ZeVphaW1yc3JFVX2GfG+FZnBybv/bAEMBExQUGxcbNB0dNG5JPklubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubv/AABEIABIAIAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AMKPWJ0GPLRvcipItZut+cKR/d21m+aOy077RIPuuV+lb8zIsdGmrOLfzXs5FXoGByKi/wCEgQZAt2XJ5IasRbmdYGi85/LY5Kk9TUe/HejmK1IaWiioEPfqPoKYaKKEM//Z) 50% 58% / cover"><video class="film" data-film="hero" muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg?v=3" style="--pos:50% 58%"><source src="assets/video/hero.mp4?v=3" type="video/mp4"></video></figure>
-          <figure class="plate" data-plate="czinger"><img src="assets/img/czinger-21c-vmax-night.jpg" alt="" loading="lazy" style="--pos:58% 64%"><video class="film plate__film" data-marque-film="czinger" muted loop playsinline preload="none" data-src="assets/video/marque-czinger.mp4" style="--pos:58% 64%"></video></figure>
-          <figure class="plate" data-plate="ferrari"><img src="assets/img/ferrari-849-testarossa-film.jpg" alt="" loading="lazy" style="--pos:62% 62%"><video class="film plate__film" data-marque-film="ferrari" muted loop playsinline preload="none" data-src="assets/video/marque-ferrari.mp4" style="--pos:62% 62%"></video></figure>
-          <figure class="plate" data-plate="koenigsegg"><img src="assets/img/koenigsegg-jesko-absolut.jpg" alt="" loading="lazy" style="--pos:40% 60%"></figure>
-          <figure class="plate" data-plate="mclaren"><img src="assets/img/mclaren-w1-side.jpg" alt="" loading="lazy" style="--pos:46% 62%"><video class="film plate__film" data-marque-film="mclaren" muted loop playsinline preload="none" data-src="assets/video/marque-mclaren.mp4" style="--pos:46% 62%"></video></figure>
-          <figure class="plate" data-plate="rolls-royce"><img src="assets/img/rollsroyce-spectre.jpg" alt="" loading="lazy" style="--pos:66% 70%"><video class="film plate__film" data-marque-film="rolls-royce" muted loop playsinline preload="none" data-src="assets/video/marque-rolls-royce.mp4" style="--pos:66% 70%"></video></figure>
+          <figure class="plate" data-plate="czinger"><img src="assets/img/film-czinger.jpg" alt="" loading="lazy" style="--pos:58% 64%"><video class="film plate__film" data-marque-film="czinger" muted loop playsinline preload="none" data-src="assets/video/marque-czinger.mp4" style="--pos:58% 64%"></video></figure>
+          <figure class="plate" data-plate="ferrari"><img src="assets/img/film-ferrari.jpg?v=296" alt="" loading="lazy" style="--pos:62% 62%"><video class="film plate__film" data-marque-film="ferrari" muted loop playsinline preload="none" data-src="assets/video/marque-ferrari.mp4?v=296" style="--pos:62% 62%"></video></figure>
+          <figure class="plate" data-plate="koenigsegg"><img src="assets/img/film-koenigsegg.jpg" alt="" loading="lazy" style="--pos:50% 55%"><video class="film plate__film" data-marque-film="koenigsegg" muted loop playsinline preload="none" data-src="assets/video/marque-koenigsegg.mp4" style="--pos:50% 55%"></video></figure>
+          <figure class="plate" data-plate="mclaren"><img src="assets/img/film-mclaren.jpg?v=artura" alt="" loading="lazy" style="--pos:46% 62%"><video class="film plate__film" data-marque-film="mclaren" muted loop playsinline preload="none" data-src="assets/video/marque-mclaren.mp4?v=artura" style="--pos:46% 62%"></video></figure>
+          <figure class="plate" data-plate="rolls-royce"><img src="assets/img/film-rolls-royce.jpg?v=bb" alt="" loading="lazy" style="--pos:66% 70%"><video class="film plate__film" data-marque-film="rolls-royce" muted loop playsinline preload="none" data-src="assets/video/marque-rolls-royce.mp4?v=bb" style="--pos:66% 70%"></video></figure>
         </div>
         <div class="bar__scrim"></div>
       </div>
@@ -178,10 +178,10 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
         <ul class="index" role="list" aria-label="Choose the film">
           <li><button class="index__item is-active" type="button" data-key="collection" data-film data-credit="Film: Czinger Vehicles" aria-label="ZT Automotive Collection" aria-pressed="true"><span class="mark mark--zt" aria-hidden="true"></span></button></li>
           <li><button class="index__item" type="button" data-key="czinger" data-film data-credit="Film: Czinger Vehicles" aria-label="Czinger" aria-pressed="false"><i></i><span class="mark mark--czinger" aria-hidden="true"></span></button></li>
-          <li><button class="index__item" type="button" data-key="ferrari" data-film data-credit="Image: Ferrari S.p.A." aria-label="Ferrari" aria-pressed="false"><i></i><span class="mark mark--ferrari" aria-hidden="true"></span></button></li>
-          <li><button class="index__item" type="button" data-key="koenigsegg" data-film data-credit="Image: Koenigsegg · photo Keno Zache" aria-label="Koenigsegg" aria-pressed="false"><i></i><span class="mark mark--koenigsegg" aria-hidden="true"></span></button></li>
-          <li><button class="index__item" type="button" data-key="mclaren" data-film data-credit="Film: McLaren Charlotte" aria-label="McLaren" aria-pressed="false"><i></i><span class="mark mark--mclaren" aria-hidden="true"></span></button></li>
-          <li><button class="index__item" type="button" data-key="rolls-royce" data-film data-credit="Film: Rolls-Royce Motor Cars Charlotte" aria-label="Rolls-Royce" aria-pressed="false"><i></i><span class="mark mark--rr" aria-hidden="true"></span></button></li>
+          <li><button class="index__item" type="button" data-key="ferrari" data-film data-credit="Film: Ferrari S.p.A." aria-label="Ferrari" aria-pressed="false"><i></i><span class="mark mark--ferrari" aria-hidden="true"></span></button></li>
+          <li><button class="index__item" type="button" data-key="koenigsegg" data-film data-credit="Film: Koenigsegg" aria-label="Koenigsegg" aria-pressed="false"><i></i><span class="mark mark--koenigsegg" aria-hidden="true"></span></button></li>
+          <li><button class="index__item" type="button" data-key="mclaren" data-film data-credit="Film: McLaren Automotive" aria-label="McLaren" aria-pressed="false"><i></i><span class="mark mark--mclaren" aria-hidden="true"></span></button></li>
+          <li><button class="index__item" type="button" data-key="rolls-royce" data-film data-credit="Film: Rolls-Royce Motor Cars" aria-label="Rolls-Royce" aria-pressed="false"><i></i><span class="mark mark--rr" aria-hidden="true"></span></button></li>
         </ul>
         <p class="pick__step"><button type="button" data-step="-1" aria-label="Previous brand"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span data-step-n aria-hidden="true">0 / 5</span><button type="button" data-step="1" aria-label="Next brand"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></p>
       </div>
@@ -194,6 +194,126 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
     </div>
 
     <!-- ===== 2 · the monolith — five marques; a column widens in place until it is the whole scene ===== -->
+  </section>
+
+  <!-- ===== 4 · inventory — real cars in ZT's stock, in profile, on glass cards. No film ===== -->
+  <section class="stock is-full is-strip" id="collection" data-ground="light" aria-labelledby="stock-title">
+    <header class="stock__head">
+      <div class="filter" role="group" aria-label="Filter by brand">
+        <button class="filter__btn is-active" type="button" data-filter="all" aria-pressed="true">All five brands<sup>130</sup></button>
+        <button class="filter__btn" type="button" data-filter="czinger" aria-pressed="false">Czinger<sup>1</sup></button>
+        <button class="filter__btn" type="button" data-filter="ferrari" aria-pressed="false">Ferrari<sup>35</sup></button>
+        <button class="filter__btn" type="button" data-filter="koenigsegg" aria-pressed="false">Koenigsegg<sup>1</sup></button>
+        <button class="filter__btn" type="button" data-filter="mclaren" aria-pressed="false">McLaren<sup>29</sup></button>
+        <button class="filter__btn" type="button" data-filter="rolls-royce" aria-pressed="false">Rolls-Royce<sup>64</sup></button>
+      </div>
+      <h2 id="stock-title"><img class="stock__hand" src="assets/the-collection.svg" alt="The Collection" width="678" height="126"></h2>
+    </header>
+
+    <ol class="lots" role="list" data-lots>
+        <li class="lot" data-marque="czinger"><a href="https://www.charlottemclaren.com/2026-czinger-21c-c-4609.htm" rel="noopener" aria-label="New 2026 Czinger 21C, 15 miles, Price on request. View at McLaren Charlotte">
+          <span class="lot__car"><img src="assets/stock/czinger-21c.webp" width="1340" height="540" alt="" loading="lazy"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--czinger" aria-hidden="true"></span><b>21C</b></span>
+          <span class="lot__facts"><span>New 2026</span><span>15 mi</span><span class="lot__price">Price on request</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2026 Czinger 21C" data-url="https://www.charlottemclaren.com/2026-czinger-21c-c-4609.htm">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2026 Czinger 21C" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2026 Czinger 21C" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2026 Czinger 21C to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
+        </div></li>
+        <li class="lot" data-marque="koenigsegg"><a href="https://www.charlottemclaren.com/2020-koenigsegg-regera-c-4608.htm" rel="noopener" aria-label="Pre-owned 2020 Koenigsegg Regera, 4,188 miles, $3,399,996. View at McLaren Charlotte">
+          <span class="lot__car"><img src="assets/stock/koenigsegg-regera.webp" width="1340" height="540" alt="" loading="lazy"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--koenigsegg" aria-hidden="true"></span><b>Regera</b></span>
+          <span class="lot__facts"><span>Pre-owned 2020</span><span>4,188 mi</span><span class="lot__price">$3,399,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2020 Koenigsegg Regera" data-url="https://www.charlottemclaren.com/2020-koenigsegg-regera-c-4608.htm">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2020 Koenigsegg Regera" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2020 Koenigsegg Regera" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2020 Koenigsegg Regera to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
+        </div></li>
+        <li class="lot" data-marque="mclaren"><a href="https://www.charlottemclaren.com/2019-mclaren-senna-c-4003.htm" rel="noopener" aria-label="Pre-owned 2019 McLaren Senna, 6,809 miles, Price on request. View at McLaren Charlotte">
+          <span class="lot__car"><img src="assets/stock/mclaren-senna.webp" width="1340" height="540" alt="" loading="lazy"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--mclaren" aria-hidden="true"></span><b>Senna</b></span>
+          <span class="lot__facts"><span>Pre-owned 2019</span><span>6,809 mi</span><span class="lot__price">Price on request</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2019 McLaren Senna" data-url="https://www.charlottemclaren.com/2019-mclaren-senna-c-4003.htm">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2019 McLaren Senna" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2019 McLaren Senna" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2019 McLaren Senna to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
+        </div></li>
+        <li class="lot" data-marque="ferrari"><a href="https://www.charlottemclaren.com/2020-ferrari-488-pista-spider-c-4775.htm" rel="noopener" aria-label="Pre-owned 2020 Ferrari 488 Pista Spider, 4,750 miles, $1,487,996. View at McLaren Charlotte">
+          <span class="lot__car"><img src="assets/stock/ferrari-488-pista-spider.webp" width="1340" height="540" alt="" loading="lazy"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--ferrari" aria-hidden="true"></span><b>488 Pista Spider</b></span>
+          <span class="lot__facts"><span>Pre-owned 2020</span><span>4,750 mi</span><span class="lot__price">$1,487,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2020 Ferrari 488 Pista Spider" data-url="https://www.charlottemclaren.com/2020-ferrari-488-pista-spider-c-4775.htm">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2020 Ferrari 488 Pista Spider" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2020 Ferrari 488 Pista Spider" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2020 Ferrari 488 Pista Spider to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
+        </div></li>
+        <li class="lot" data-marque="rolls-royce"><a href="https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-phantom-c-5252/" rel="noopener" aria-label="New 2027 Rolls-Royce Phantom, 55 miles, $678,750. View at Rolls-Royce Motor Cars Charlotte">
+          <span class="lot__car"><img src="assets/stock/rollsroyce-phantom.webp" width="1340" height="540" alt="" loading="lazy"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--rolls-royce" aria-hidden="true"></span><b>Phantom</b></span>
+          <span class="lot__facts"><span>New 2027</span><span>55 mi</span><span class="lot__price">$678,750</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2027 Rolls-Royce Phantom" data-url="https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-phantom-c-5252/">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2027 Rolls-Royce Phantom" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2027 Rolls-Royce Phantom" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2027 Rolls-Royce Phantom to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
+        </div></li>
+        <li class="lot" data-marque="mclaren"><a href="https://www.charlottemclaren.com/2021-mclaren-elva-c-2193.htm" rel="noopener" aria-label="Pre-owned 2021 McLaren Elva, 292 miles, $1,599,996. View at McLaren Charlotte">
+          <span class="lot__car"><img src="assets/stock/mclaren-elva.webp" width="1340" height="540" alt="" loading="lazy"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--mclaren" aria-hidden="true"></span><b>Elva</b></span>
+          <span class="lot__facts"><span>Pre-owned 2021</span><span>292 mi</span><span class="lot__price">$1,599,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2021 McLaren Elva" data-url="https://www.charlottemclaren.com/2021-mclaren-elva-c-2193.htm">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2021 McLaren Elva" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2021 McLaren Elva" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2021 McLaren Elva to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
+        </div></li>
+        <li class="lot" data-marque="ferrari"><a href="https://www.charlottemclaren.com/2024-ferrari-sf90-spider-c-5283.htm" rel="noopener" aria-label="Pre-owned 2024 Ferrari SF90 Spider, 2,141 miles, $799,996. View at McLaren Charlotte">
+          <span class="lot__car"><img src="assets/stock/ferrari-sf90-spider.webp" width="1340" height="540" alt="" loading="lazy"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--ferrari" aria-hidden="true"></span><b>SF90 Spider</b></span>
+          <span class="lot__facts"><span>Pre-owned 2024</span><span>2,141 mi</span><span class="lot__price">$799,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2024 Ferrari SF90 Spider" data-url="https://www.charlottemclaren.com/2024-ferrari-sf90-spider-c-5283.htm">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2024 Ferrari SF90 Spider" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2024 Ferrari SF90 Spider" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2024 Ferrari SF90 Spider to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
+        </div></li>
+        <li class="lot" data-more hidden data-marque="rolls-royce"><a href="https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-black-badge-cullinan-c-5121/" rel="noopener" aria-label="New 2027 Rolls-Royce Black Badge Cullinan, 24 miles, $576,850. View at Rolls-Royce Motor Cars Charlotte">
+          <span class="lot__car"><img src="assets/stock/rollsroyce-bb-cullinan.webp" width="1340" height="540" alt="" loading="lazy"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--rolls-royce" aria-hidden="true"></span><b>Black Badge Cullinan</b></span>
+          <span class="lot__facts"><span>New 2027</span><span>24 mi</span><span class="lot__price">$576,850</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2027 Rolls-Royce Black Badge Cullinan" data-url="https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-black-badge-cullinan-c-5121/">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2027 Rolls-Royce Black Badge Cullinan" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2027 Rolls-Royce Black Badge Cullinan" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2027 Rolls-Royce Black Badge Cullinan to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
+        </div></li>
+        <li class="lot" data-more hidden data-marque="mclaren"><a href="https://www.charlottemclaren.com/2027-mclaren-750s-spider-c-5312.htm" rel="noopener" aria-label="New 2027 McLaren 750S Spider, 30 miles, $448,750. View at McLaren Charlotte">
+          <span class="lot__car"><img src="assets/stock/mclaren-750s-spider.webp" width="1340" height="540" alt="" loading="lazy"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--mclaren" aria-hidden="true"></span><b>750S Spider</b></span>
+          <span class="lot__facts"><span>New 2027</span><span>30 mi</span><span class="lot__price">$448,750</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2027 McLaren 750S Spider" data-url="https://www.charlottemclaren.com/2027-mclaren-750s-spider-c-5312.htm">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2027 McLaren 750S Spider" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2027 McLaren 750S Spider" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2027 McLaren 750S Spider to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
+        </div></li>
+        <li class="lot" data-marque="ferrari" data-more hidden><a href="https://www.charlottemclaren.com/2023-ferrari-812-gts-c-5049.htm" rel="noopener" aria-label="Pre-owned 2023 Ferrari 812 GTS, 2,049 miles, $799,996. View at McLaren Charlotte">
+          <span class="lot__car"><img src="assets/stock/ferrari-812-gts.webp" width="1340" height="540" alt="" loading="lazy"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--ferrari" aria-hidden="true"></span><b>812 GTS</b></span>
+          <span class="lot__facts"><span>Pre-owned 2023</span><span>2,049 mi</span><span class="lot__price">$799,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2023 Ferrari 812 GTS" data-url="https://www.charlottemclaren.com/2023-ferrari-812-gts-c-5049.htm">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2023 Ferrari 812 GTS" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2023 Ferrari 812 GTS" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2023 Ferrari 812 GTS to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
+        </div></li>
+        <li class="lot" data-marque="rolls-royce" data-more hidden><a href="https://www.rollsroycemotorcarscharlotte.com/used-vehicle-2025-rolls-royce-black-badge-ghost-c-4623/" rel="noopener" aria-label="Pre-owned 2025 Rolls-Royce Black Badge Ghost, 10,654 miles, $419,996. View at Rolls-Royce Motor Cars Charlotte">
+          <span class="lot__car"><img src="assets/stock/rollsroyce-bb-ghost.webp" width="1340" height="540" alt="" loading="lazy"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--rolls-royce" aria-hidden="true"></span><b>Black Badge Ghost</b></span>
+          <span class="lot__facts"><span>Pre-owned 2025</span><span>10,654 mi</span><span class="lot__price">$419,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2025 Rolls-Royce Black Badge Ghost" data-url="https://www.rollsroycemotorcarscharlotte.com/used-vehicle-2025-rolls-royce-black-badge-ghost-c-4623/">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2025 Rolls-Royce Black Badge Ghost" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2025 Rolls-Royce Black Badge Ghost" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2025 Rolls-Royce Black Badge Ghost to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
+        </div></li>
+        <li class="lot lot--all" data-lot-all hidden><a href="https://www.charlottemclaren.com/all-inventory/" rel="noopener"><span data-all-label>All cars</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></li>
+    </ol>
+    <p class="sr-only" aria-live="polite" data-stock-status></p>
+
+    <form class="find" action="https://www.charlottemclaren.com/all-inventory/" method="get" data-find>
+      <p class="find__say">240 in stock in Charlotte.</p>
+      <label><span>Make</span><select name="make" data-make><option value="">Any make</option><optgroup label="The five marques"><option value="CZINGER">Czinger (1)</option><option value="FERRARI">Ferrari (35)</option><option value="KOENIGSEGG">Koenigsegg (1)</option><option value="MCLAREN">McLaren (29)</option><option value="ROLLS-ROYCE">Rolls-Royce (64)</option></optgroup><optgroup label="Also in stock"><option value="ASTON MARTIN">Aston Martin (5)</option><option value="AUDI">Audi (3)</option><option value="BENTLEY">Bentley (3)</option><option value="BMW">BMW (1)</option><option value="CADILLAC">Cadillac (1)</option><option value="CHEVROLET">Chevrolet (3)</option><option value="DODGE">Dodge (1)</option><option value="FORD">Ford (1)</option><option value="FREIGHTLINER">Freightliner (1)</option><option value="LAMBORGHINI">Lamborghini (25)</option><option value="LAND ROVER">Land Rover (6)</option><option value="MASERATI">Maserati (4)</option><option value="MERCEDES-BENZ">Mercedes-Benz (36)</option><option value="PORSCHE">Porsche (17)</option><option value="RAM">Ram (1)</option><option value="RIVIAN">Rivian (1)</option><option value="SHELBY BACKDRAFT">Shelby Backdraft (1)</option></optgroup></select></label>
+      <label><span>Model</span><select name="model" data-model disabled><option value="">Any model</option></select></label>
+      <button class="find__go" type="submit"><span data-find-label>Browse all 240</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></button>
+    </form>
+    <script type="application/json" data-facets>{"CZINGER":[["21C","21C",1]],"MCLAREN":[["620R","620R",1],["720S SPIDER","720S Spider",1],["750S","750S",4],["750S SPIDER","750S Spider",3],["765LT SPIDER","765LT Spider",1],["ARTURA","Artura",1],["ARTURA SPIDER","Artura Spider",11],["ELVA","Elva",1],["GT","GT",1],["GTS","GTS",3],["SENNA","Senna",2]],"KOENIGSEGG":[["REGERA","Regera",1]],"LAMBORGHINI":[["AVENTADOR","Aventador",3],["HURACAN","Huracán",8],["MURCIELAGO","Murciélago",1],["REVUELTO","Revuelto",3],["URUS","Urus",10]],"PORSCHE":[["911","911",15],["CAYENNE","Cayenne",1],["MACAN","Macan",1]],"FERRARI":[["458 SPIDER","458 Spider",1],["488 GTB","488 GTB",4],["488 PISTA","488 Pista",1],["488 PISTA SPIDER","488 Pista Spider",1],["488 SPIDER","488 Spider",8],["599 GTB FIORANO","599 GTB Fiorano",2],["812 GTS","812 GTS",6],["F12BERLINETTA","F12berlinetta",1],["F8 SPIDER","F8 Spider",5],["F8 TRIBUTO","F8 Tributo",2],["PUROSANGUE","Purosangue",2],["SF90 SPIDER","SF90 Spider",1],["SF90 STRADALE","SF90 Stradale",1]],"ROLLS-ROYCE":[["BLACK BADGE CULLINAN","Black Badge Cullinan",10],["BLACK BADGE DAWN","Black Badge Dawn",1],["BLACK BADGE GHOST","Black Badge Ghost",2],["BLACK BADGE SPECTRE","Black Badge Spectre",1],["CULLINAN","Cullinan",30],["DAWN","Dawn",3],["GHOST","Ghost",6],["PHANTOM","Phantom",8],["PHANTOM DROPHEAD COUPE","Phantom Drophead Coupe",1],["SPECTRE","Spectre",1],["WRAITH","Wraith",1]],"MERCEDES-BENZ":[["G-CLASS","G-Class",9],["GLS","GLS",3],["S-CLASS","S-Class",2],["SLS AMG","SLS AMG",1],["SPRINTER","Sprinter",21]],"ASTON MARTIN":[["DB12","DB12",1],["DBS","DBS",1],["DBX","DBX",2],["VANTAGE","Vantage",1]],"BENTLEY":[["BENTAYGA","Bentayga",1],["CONTINENTAL","Continental",1],["FLYING SPUR","Flying Spur",1]],"AUDI":[["R8","R8",3]],"LAND ROVER":[["DEFENDER","Defender",1],["RANGE ROVER","Range Rover",3],["RANGE ROVER SPORT","Range Rover Sport",1],["RANGE ROVER VELAR","Range Rover Velar",1]],"FREIGHTLINER":[["CUSTOM CHASSIS","Custom Chassis",1]],"CADILLAC":[["ESCALADE-V","Escalade-V",1]],"SHELBY BACKDRAFT":[["COBRA ROADSTER","Cobra Roadster",1]],"BMW":[["M4","M4",1]],"CHEVROLET":[["CORVETTE","Corvette",3]],"FORD":[["MUSTANG","Mustang",1]],"RIVIAN":[["R1T","R1T",1]],"MASERATI":[["GRECALE","Grecale",3],["LEVANTE","Levante",1]],"RAM":[["1500","1500",1]],"DODGE":[["VIPER","Viper",1]]}</script>
+  </section>
+
+  <!-- v6, 1 Dec 2026: the five brands follow the inventory in their own screen (they used to rise over the hero) -->
+  <section class="brandstage" aria-label="Five brands">
     <div class="monolith" id="marques" aria-label="Five brands">
       <button class="monolith__close" type="button" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>All brands</span></button>
       <article class="col" data-col="czinger" data-pos="50% 60%" data-pos-open="50% 58%">
@@ -327,122 +447,6 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
 
   </section>
 
-  <!-- ===== 4 · inventory — real cars in ZT's stock, in profile, on glass cards. No film ===== -->
-  <section class="stock is-full" id="collection" data-ground="light" aria-labelledby="stock-title">
-    <header class="stock__head">
-      <div class="filter" role="group" aria-label="Filter by brand">
-        <button class="filter__btn is-active" type="button" data-filter="all" aria-pressed="true">All five brands<sup>130</sup></button>
-        <button class="filter__btn" type="button" data-filter="czinger" aria-pressed="false">Czinger<sup>1</sup></button>
-        <button class="filter__btn" type="button" data-filter="ferrari" aria-pressed="false">Ferrari<sup>35</sup></button>
-        <button class="filter__btn" type="button" data-filter="koenigsegg" aria-pressed="false">Koenigsegg<sup>1</sup></button>
-        <button class="filter__btn" type="button" data-filter="mclaren" aria-pressed="false">McLaren<sup>29</sup></button>
-        <button class="filter__btn" type="button" data-filter="rolls-royce" aria-pressed="false">Rolls-Royce<sup>64</sup></button>
-      </div>
-      <h2 id="stock-title"><img class="stock__hand" src="assets/the-collection.svg" alt="The Collection" width="678" height="126"></h2>
-    </header>
-
-    <ol class="lots" role="list" data-lots>
-        <li class="lot" data-marque="czinger"><a href="https://www.charlottemclaren.com/2026-czinger-21c-c-4609.htm" rel="noopener" aria-label="New 2026 Czinger 21C, 15 miles, Price on request. View at McLaren Charlotte">
-          <span class="lot__car"><img src="assets/stock/czinger-21c.webp" width="1340" height="540" alt="" loading="lazy"></span>
-          <span class="lot__body"><span class="lot__id"><span class="mark mark--czinger" aria-hidden="true"></span><b>21C</b></span>
-          <span class="lot__facts"><span>New 2026</span><span>15 mi</span><span class="lot__price">Price on request</span></span></span>
-          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
-        </a><div class="lot__tools" data-name="2026 Czinger 21C" data-url="https://www.charlottemclaren.com/2026-czinger-21c-c-4609.htm">
-          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2026 Czinger 21C" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2026 Czinger 21C" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2026 Czinger 21C to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
-        </div></li>
-        <li class="lot" data-marque="koenigsegg"><a href="https://www.charlottemclaren.com/2020-koenigsegg-regera-c-4608.htm" rel="noopener" aria-label="Pre-owned 2020 Koenigsegg Regera, 4,188 miles, $3,399,996. View at McLaren Charlotte">
-          <span class="lot__car"><img src="assets/stock/koenigsegg-regera.webp" width="1340" height="540" alt="" loading="lazy"></span>
-          <span class="lot__body"><span class="lot__id"><span class="mark mark--koenigsegg" aria-hidden="true"></span><b>Regera</b></span>
-          <span class="lot__facts"><span>Pre-owned 2020</span><span>4,188 mi</span><span class="lot__price">$3,399,996</span></span></span>
-          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
-        </a><div class="lot__tools" data-name="2020 Koenigsegg Regera" data-url="https://www.charlottemclaren.com/2020-koenigsegg-regera-c-4608.htm">
-          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2020 Koenigsegg Regera" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2020 Koenigsegg Regera" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2020 Koenigsegg Regera to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
-        </div></li>
-        <li class="lot" data-marque="mclaren"><a href="https://www.charlottemclaren.com/2019-mclaren-senna-c-4003.htm" rel="noopener" aria-label="Pre-owned 2019 McLaren Senna, 6,809 miles, Price on request. View at McLaren Charlotte">
-          <span class="lot__car"><img src="assets/stock/mclaren-senna.webp" width="1340" height="540" alt="" loading="lazy"></span>
-          <span class="lot__body"><span class="lot__id"><span class="mark mark--mclaren" aria-hidden="true"></span><b>Senna</b></span>
-          <span class="lot__facts"><span>Pre-owned 2019</span><span>6,809 mi</span><span class="lot__price">Price on request</span></span></span>
-          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
-        </a><div class="lot__tools" data-name="2019 McLaren Senna" data-url="https://www.charlottemclaren.com/2019-mclaren-senna-c-4003.htm">
-          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2019 McLaren Senna" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2019 McLaren Senna" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2019 McLaren Senna to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
-        </div></li>
-        <li class="lot" data-marque="ferrari"><a href="https://www.charlottemclaren.com/2020-ferrari-488-pista-spider-c-4775.htm" rel="noopener" aria-label="Pre-owned 2020 Ferrari 488 Pista Spider, 4,750 miles, $1,487,996. View at McLaren Charlotte">
-          <span class="lot__car"><img src="assets/stock/ferrari-488-pista-spider.webp" width="1340" height="540" alt="" loading="lazy"></span>
-          <span class="lot__body"><span class="lot__id"><span class="mark mark--ferrari" aria-hidden="true"></span><b>488 Pista Spider</b></span>
-          <span class="lot__facts"><span>Pre-owned 2020</span><span>4,750 mi</span><span class="lot__price">$1,487,996</span></span></span>
-          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
-        </a><div class="lot__tools" data-name="2020 Ferrari 488 Pista Spider" data-url="https://www.charlottemclaren.com/2020-ferrari-488-pista-spider-c-4775.htm">
-          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2020 Ferrari 488 Pista Spider" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2020 Ferrari 488 Pista Spider" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2020 Ferrari 488 Pista Spider to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
-        </div></li>
-        <li class="lot" data-marque="rolls-royce"><a href="https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-phantom-c-5252/" rel="noopener" aria-label="New 2027 Rolls-Royce Phantom, 55 miles, $678,750. View at Rolls-Royce Motor Cars Charlotte">
-          <span class="lot__car"><img src="assets/stock/rollsroyce-phantom.webp" width="1340" height="540" alt="" loading="lazy"></span>
-          <span class="lot__body"><span class="lot__id"><span class="mark mark--rolls-royce" aria-hidden="true"></span><b>Phantom</b></span>
-          <span class="lot__facts"><span>New 2027</span><span>55 mi</span><span class="lot__price">$678,750</span></span></span>
-          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
-        </a><div class="lot__tools" data-name="2027 Rolls-Royce Phantom" data-url="https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-phantom-c-5252/">
-          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2027 Rolls-Royce Phantom" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2027 Rolls-Royce Phantom" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2027 Rolls-Royce Phantom to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
-        </div></li>
-        <li class="lot" data-marque="mclaren"><a href="https://www.charlottemclaren.com/2021-mclaren-elva-c-2193.htm" rel="noopener" aria-label="Pre-owned 2021 McLaren Elva, 292 miles, $1,599,996. View at McLaren Charlotte">
-          <span class="lot__car"><img src="assets/stock/mclaren-elva.webp" width="1340" height="540" alt="" loading="lazy"></span>
-          <span class="lot__body"><span class="lot__id"><span class="mark mark--mclaren" aria-hidden="true"></span><b>Elva</b></span>
-          <span class="lot__facts"><span>Pre-owned 2021</span><span>292 mi</span><span class="lot__price">$1,599,996</span></span></span>
-          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
-        </a><div class="lot__tools" data-name="2021 McLaren Elva" data-url="https://www.charlottemclaren.com/2021-mclaren-elva-c-2193.htm">
-          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2021 McLaren Elva" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2021 McLaren Elva" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2021 McLaren Elva to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
-        </div></li>
-        <li class="lot" data-marque="ferrari"><a href="https://www.charlottemclaren.com/2024-ferrari-sf90-spider-c-5283.htm" rel="noopener" aria-label="Pre-owned 2024 Ferrari SF90 Spider, 2,141 miles, $799,996. View at McLaren Charlotte">
-          <span class="lot__car"><img src="assets/stock/ferrari-sf90-spider.webp" width="1340" height="540" alt="" loading="lazy"></span>
-          <span class="lot__body"><span class="lot__id"><span class="mark mark--ferrari" aria-hidden="true"></span><b>SF90 Spider</b></span>
-          <span class="lot__facts"><span>Pre-owned 2024</span><span>2,141 mi</span><span class="lot__price">$799,996</span></span></span>
-          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
-        </a><div class="lot__tools" data-name="2024 Ferrari SF90 Spider" data-url="https://www.charlottemclaren.com/2024-ferrari-sf90-spider-c-5283.htm">
-          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2024 Ferrari SF90 Spider" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2024 Ferrari SF90 Spider" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2024 Ferrari SF90 Spider to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
-        </div></li>
-        <li class="lot" data-marque="rolls-royce"><a href="https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-black-badge-cullinan-c-5121/" rel="noopener" aria-label="New 2027 Rolls-Royce Black Badge Cullinan, 24 miles, $576,850. View at Rolls-Royce Motor Cars Charlotte">
-          <span class="lot__car"><img src="assets/stock/rollsroyce-bb-cullinan.webp" width="1340" height="540" alt="" loading="lazy"></span>
-          <span class="lot__body"><span class="lot__id"><span class="mark mark--rolls-royce" aria-hidden="true"></span><b>Black Badge Cullinan</b></span>
-          <span class="lot__facts"><span>New 2027</span><span>24 mi</span><span class="lot__price">$576,850</span></span></span>
-          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
-        </a><div class="lot__tools" data-name="2027 Rolls-Royce Black Badge Cullinan" data-url="https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-black-badge-cullinan-c-5121/">
-          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2027 Rolls-Royce Black Badge Cullinan" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2027 Rolls-Royce Black Badge Cullinan" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2027 Rolls-Royce Black Badge Cullinan to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
-        </div></li>
-        <li class="lot" data-marque="mclaren"><a href="https://www.charlottemclaren.com/2027-mclaren-750s-spider-c-5312.htm" rel="noopener" aria-label="New 2027 McLaren 750S Spider, 30 miles, $448,750. View at McLaren Charlotte">
-          <span class="lot__car"><img src="assets/stock/mclaren-750s-spider.webp" width="1340" height="540" alt="" loading="lazy"></span>
-          <span class="lot__body"><span class="lot__id"><span class="mark mark--mclaren" aria-hidden="true"></span><b>750S Spider</b></span>
-          <span class="lot__facts"><span>New 2027</span><span>30 mi</span><span class="lot__price">$448,750</span></span></span>
-          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
-        </a><div class="lot__tools" data-name="2027 McLaren 750S Spider" data-url="https://www.charlottemclaren.com/2027-mclaren-750s-spider-c-5312.htm">
-          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2027 McLaren 750S Spider" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2027 McLaren 750S Spider" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2027 McLaren 750S Spider to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
-        </div></li>
-        <li class="lot" data-marque="ferrari" data-more hidden><a href="https://www.charlottemclaren.com/2023-ferrari-812-gts-c-5049.htm" rel="noopener" aria-label="Pre-owned 2023 Ferrari 812 GTS, 2,049 miles, $799,996. View at McLaren Charlotte">
-          <span class="lot__car"><img src="assets/stock/ferrari-812-gts.webp" width="1340" height="540" alt="" loading="lazy"></span>
-          <span class="lot__body"><span class="lot__id"><span class="mark mark--ferrari" aria-hidden="true"></span><b>812 GTS</b></span>
-          <span class="lot__facts"><span>Pre-owned 2023</span><span>2,049 mi</span><span class="lot__price">$799,996</span></span></span>
-          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
-        </a><div class="lot__tools" data-name="2023 Ferrari 812 GTS" data-url="https://www.charlottemclaren.com/2023-ferrari-812-gts-c-5049.htm">
-          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2023 Ferrari 812 GTS" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2023 Ferrari 812 GTS" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2023 Ferrari 812 GTS to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
-        </div></li>
-        <li class="lot" data-marque="rolls-royce" data-more hidden><a href="https://www.rollsroycemotorcarscharlotte.com/used-vehicle-2025-rolls-royce-black-badge-ghost-c-4623/" rel="noopener" aria-label="Pre-owned 2025 Rolls-Royce Black Badge Ghost, 10,654 miles, $419,996. View at Rolls-Royce Motor Cars Charlotte">
-          <span class="lot__car"><img src="assets/stock/rollsroyce-bb-ghost.webp" width="1340" height="540" alt="" loading="lazy"></span>
-          <span class="lot__body"><span class="lot__id"><span class="mark mark--rolls-royce" aria-hidden="true"></span><b>Black Badge Ghost</b></span>
-          <span class="lot__facts"><span>Pre-owned 2025</span><span>10,654 mi</span><span class="lot__price">$419,996</span></span></span>
-          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
-        </a><div class="lot__tools" data-name="2025 Rolls-Royce Black Badge Ghost" data-url="https://www.rollsroycemotorcarscharlotte.com/used-vehicle-2025-rolls-royce-black-badge-ghost-c-4623/">
-          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2025 Rolls-Royce Black Badge Ghost" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2025 Rolls-Royce Black Badge Ghost" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2025 Rolls-Royce Black Badge Ghost to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a>
-        </div></li>
-        <li class="lot lot--all" data-lot-all hidden><a href="https://www.charlottemclaren.com/all-inventory/" rel="noopener"><span data-all-label>All cars</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></li>
-    </ol>
-    <p class="sr-only" aria-live="polite" data-stock-status></p>
-
-    <form class="find" action="https://www.charlottemclaren.com/all-inventory/" method="get" data-find>
-      <p class="find__say">240 in stock in Charlotte.</p>
-      <label><span>Make</span><select name="make" data-make><option value="">Any make</option><optgroup label="The five marques"><option value="CZINGER">Czinger (1)</option><option value="FERRARI">Ferrari (35)</option><option value="KOENIGSEGG">Koenigsegg (1)</option><option value="MCLAREN">McLaren (29)</option><option value="ROLLS-ROYCE">Rolls-Royce (64)</option></optgroup><optgroup label="Also in stock"><option value="ASTON MARTIN">Aston Martin (5)</option><option value="AUDI">Audi (3)</option><option value="BENTLEY">Bentley (3)</option><option value="BMW">BMW (1)</option><option value="CADILLAC">Cadillac (1)</option><option value="CHEVROLET">Chevrolet (3)</option><option value="DODGE">Dodge (1)</option><option value="FORD">Ford (1)</option><option value="FREIGHTLINER">Freightliner (1)</option><option value="LAMBORGHINI">Lamborghini (25)</option><option value="LAND ROVER">Land Rover (6)</option><option value="MASERATI">Maserati (4)</option><option value="MERCEDES-BENZ">Mercedes-Benz (36)</option><option value="PORSCHE">Porsche (17)</option><option value="RAM">Ram (1)</option><option value="RIVIAN">Rivian (1)</option><option value="SHELBY BACKDRAFT">Shelby Backdraft (1)</option></optgroup></select></label>
-      <label><span>Model</span><select name="model" data-model disabled><option value="">Any model</option></select></label>
-      <button class="find__go" type="submit"><span data-find-label>Browse all 240</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></button>
-    </form>
-    <p class="stock__note">Read from the showrooms’ live listings on 24 November 2026. Price and availability change daily.</p>
-    <script type="application/json" data-facets>{"CZINGER":[["21C","21C",1]],"MCLAREN":[["620R","620R",1],["720S SPIDER","720S Spider",1],["750S","750S",4],["750S SPIDER","750S Spider",3],["765LT SPIDER","765LT Spider",1],["ARTURA","Artura",1],["ARTURA SPIDER","Artura Spider",11],["ELVA","Elva",1],["GT","GT",1],["GTS","GTS",3],["SENNA","Senna",2]],"KOENIGSEGG":[["REGERA","Regera",1]],"LAMBORGHINI":[["AVENTADOR","Aventador",3],["HURACAN","Huracán",8],["MURCIELAGO","Murciélago",1],["REVUELTO","Revuelto",3],["URUS","Urus",10]],"PORSCHE":[["911","911",15],["CAYENNE","Cayenne",1],["MACAN","Macan",1]],"FERRARI":[["458 SPIDER","458 Spider",1],["488 GTB","488 GTB",4],["488 PISTA","488 Pista",1],["488 PISTA SPIDER","488 Pista Spider",1],["488 SPIDER","488 Spider",8],["599 GTB FIORANO","599 GTB Fiorano",2],["812 GTS","812 GTS",6],["F12BERLINETTA","F12berlinetta",1],["F8 SPIDER","F8 Spider",5],["F8 TRIBUTO","F8 Tributo",2],["PUROSANGUE","Purosangue",2],["SF90 SPIDER","SF90 Spider",1],["SF90 STRADALE","SF90 Stradale",1]],"ROLLS-ROYCE":[["BLACK BADGE CULLINAN","Black Badge Cullinan",10],["BLACK BADGE DAWN","Black Badge Dawn",1],["BLACK BADGE GHOST","Black Badge Ghost",2],["BLACK BADGE SPECTRE","Black Badge Spectre",1],["CULLINAN","Cullinan",30],["DAWN","Dawn",3],["GHOST","Ghost",6],["PHANTOM","Phantom",8],["PHANTOM DROPHEAD COUPE","Phantom Drophead Coupe",1],["SPECTRE","Spectre",1],["WRAITH","Wraith",1]],"MERCEDES-BENZ":[["G-CLASS","G-Class",9],["GLS","GLS",3],["S-CLASS","S-Class",2],["SLS AMG","SLS AMG",1],["SPRINTER","Sprinter",21]],"ASTON MARTIN":[["DB12","DB12",1],["DBS","DBS",1],["DBX","DBX",2],["VANTAGE","Vantage",1]],"BENTLEY":[["BENTAYGA","Bentayga",1],["CONTINENTAL","Continental",1],["FLYING SPUR","Flying Spur",1]],"AUDI":[["R8","R8",3]],"LAND ROVER":[["DEFENDER","Defender",1],["RANGE ROVER","Range Rover",3],["RANGE ROVER SPORT","Range Rover Sport",1],["RANGE ROVER VELAR","Range Rover Velar",1]],"FREIGHTLINER":[["CUSTOM CHASSIS","Custom Chassis",1]],"CADILLAC":[["ESCALADE-V","Escalade-V",1]],"SHELBY BACKDRAFT":[["COBRA ROADSTER","Cobra Roadster",1]],"BMW":[["M4","M4",1]],"CHEVROLET":[["CORVETTE","Corvette",3]],"FORD":[["MUSTANG","Mustang",1]],"RIVIAN":[["R1T","R1T",1]],"MASERATI":[["GRECALE","Grecale",3],["LEVANTE","Levante",1]],"RAM":[["1500","1500",1]],"DODGE":[["VIPER","Viper",1]]}</script>
-  </section>
 
   <!-- ===== 5 · ownership — a tall film of hands at work, and four real services ===== -->
   <section class="craft" id="ownership" aria-labelledby="craft-title">
@@ -674,9 +678,9 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
   <div class="door" id="door" data-ground="light">
     <div class="door__ground" aria-hidden="true"></div>
     <section class="enquire" id="enquire" aria-labelledby="enquire-title">
-      <h2 class="sr-only" id="enquire-title">Enquire</h2>
+      <h2 class="sr-only" id="enquire-title">Inquire</h2>
       <div class="enquire__top">
-        <a class="enquire__cta" href="tel:+17042480009" aria-label="Enquire — call the Collection in Charlotte on (704) 248-0009"><span class="enquire__frame" aria-hidden="true"></span><span class="enquire__word" data-enquire>Enquire</span></a>
+        <a class="enquire__cta" href="tel:+17042480009" aria-label="Inquire — call the Collection in Charlotte on (704) 248-0009"><span class="enquire__frame" aria-hidden="true"></span><span class="enquire__word" data-enquire>Inquire</span></a>
         <p class="enquire__tel"><span>The Collection, Charlotte</span><a href="tel:+17042480009">(704) 248-0009</a></p>
       </div>
       <dl class="enquire__facts">
@@ -689,7 +693,7 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
       <dl class="enquire__facts enquire__facts--more" data-placeholder="hours and enquiry address simulated">
         <div><dt>Monday to Friday</dt><dd>9 am – 7 pm</dd></div>
         <div><dt>Saturday</dt><dd>9 am – 6 pm</dd></div>
-        <div><dt>Enquiries</dt><dd><a href="mailto:collection@ztautogroup.com">collection@ztautogroup.com</a></dd></div>
+        <div><dt>Inquiries</dt><dd><a href="mailto:collection@ztautogroup.com">collection@ztautogroup.com</a></dd></div>
         <div><dt>Contact form</dt><dd><a href="https://www.ztautogroup.com/contact/" rel="noopener">ztautogroup.com</a></dd></div>
       </dl>
     </section>
@@ -703,7 +707,7 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
       <div><h2>Brands</h2><a href="#collection" data-filter="czinger">Czinger</a><a href="#collection" data-filter="ferrari">Ferrari</a><a href="#collection" data-filter="koenigsegg">Koenigsegg</a><a href="#collection" data-filter="mclaren">McLaren</a><a href="#collection" data-filter="rolls-royce">Rolls-Royce</a></div>
       <div><h2>The Collection</h2><a href="#house">The house</a><a href="#collection" data-filter="all">Inventory</a><a href="#ownership">Ownership</a><a href="#trade">Buy, sell, trade</a><a href="#showrooms">Showrooms</a><a href="#journal">News and Events</a></div>
       <div><h2>ZT Automotive</h2><a href="#network">Group dealerships</a><a href="https://www.ztautogroup.com/" rel="noopener">ztautogroup.com</a><a href="https://www.ztautogroup.com/careers/" rel="noopener">Careers</a><a href="https://www.ztautogroup.com/zt-automotive-foundation/" rel="noopener">Foundation</a><a href="https://investor.ztcorporate.com/" rel="noopener">Investors</a></div>
-      <div><h2>Follow</h2><a href="https://www.instagram.com/ztautogroup/" rel="noopener">Instagram</a><a href="https://www.facebook.com/ZTAutomotive/" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/ztautomotive/" rel="noopener">LinkedIn</a><a href="#enquire">Enquire</a></div>
+      <div><h2>Follow</h2><a href="https://www.instagram.com/ztautogroup/" rel="noopener">Instagram</a><a href="https://www.facebook.com/ZTAutomotive/" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/ztautomotive/" rel="noopener">LinkedIn</a><a href="#enquire" data-open="inquire" aria-haspopup="dialog">Inquire</a></div>
     </nav>
   </div>
   <div class="foot__base">
@@ -716,7 +720,31 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
-<script defer src="main.js?v=71"></script>
-<script defer src="home.js?v=84"></script>
+<script defer src="main.js?v=78"></script>
+<script defer src="home.js?v=93"></script>
+
+<!-- v6, 1 Dec 2026: Inquire opens a panel that slides in from the right (Alex). PLACEHOLDER: the form sends nothing yet; where it goes (ZT's CRM or an address) is for ZT to confirm. -->
+<div class="ask-veil" data-ask-close hidden></div>
+<aside class="ask" id="inquire" role="dialog" aria-modal="true" aria-labelledby="ask-title" hidden data-lenis-prevent data-placeholder="form not connected">
+  <div class="ask__head">
+    <h2 id="ask-title">Inquire</h2>
+    <button class="ask__close" type="button" data-ask-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <p class="ask__lede">Tell us which car or brand you are interested in, and the Collection team in Charlotte will reply.</p>
+  <form class="ask__form" data-ask-form novalidate>
+    <div class="ask__row">
+      <label><span>First name</span><input name="first" autocomplete="given-name" required></label>
+      <label><span>Last name</span><input name="last" autocomplete="family-name" required></label>
+    </div>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+    <label><span>Brand</span><select name="brand"><option value="">Any brand</option><option>Czinger</option><option>Ferrari</option><option>Koenigsegg</option><option>McLaren</option><option>Rolls-Royce</option></select></label>
+    <label><span>Message</span><textarea name="message" rows="4" placeholder="The car, a question, a time to call"></textarea></label>
+    <button class="ask__send" type="submit"><span>Send inquiry</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    <p class="ask__note" data-ask-note aria-live="polite"></p>
+  </form>
+  <p class="ask__call">Or call <a href="tel:+17042480009">(704) 248-0009</a></p>
+</aside>
+<script defer src="inquire.js?v=1"></script>
 </body>
 </html>

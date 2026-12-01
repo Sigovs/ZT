@@ -188,3 +188,11 @@
 @media (min-width: 901px) { .atlas canvas { -webkit-mask-image: linear-gradient(transparent 5%, #000 30%, #000 54%, rgba(0, 0, 0, .72) 68%, rgba(0, 0, 0, .34) 82%, rgba(0, 0, 0, .08) 92%, transparent 98%); mask-image: linear-gradient(transparent 5%, #000 30%, #000 54%, rgba(0, 0, 0, .72) 68%, rgba(0, 0, 0, .34) 82%, rgba(0, 0, 0, .08) 92%, transparent 98%); } }
 /* no hint at the pointer on the map (Alex, 28 Nov 2026: "podskazku na map ne nado delatj"); the cursor still shows what can be pressed */
 .atlas__tip { display: none; }
+
+/* 1 Dec 2026: every state line has the open line's geometry, so nothing moves when one is chosen (Alex: "otstup takoj zhe kak na active, chto bi ne skakal text") */
+.is-focused .atlas__states > li { margin: 0 -10px; padding: 0 10px; }
+.is-focused .atlas__states > li > .atlas__state { margin: 0 -10px; width: calc(100% + 20px); padding: 8px 10px; }
+@media (max-width: 900px) {
+  .is-focused .atlas__states > li, .is-focused .atlas__states > li.is-open { margin: 0; padding: 0 10px; }
+  .is-focused .atlas__states > li > .atlas__state { margin: 0 -10px; }
+}

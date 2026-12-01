@@ -605,3 +605,36 @@
 
 /* ---------- the hero pill shows the five brands only; the ZT mark is gone from it (Alex, 30 Nov 2026). The Collection film still opens the hero and stays in the rotation ---------- */
 .hero .index li:has([data-key="collection"]) { display: none; }
+
+/* 1 Dec 2026: each brand slide is its own film; the still under it is the film's own frame (stills from older builds removed), brightened like the Rolls-Royce film */
+
+/* 1 Dec 2026: a slide with a film shows the film only, never the photograph under it (stills stay for reduced motion) */
+html:not(.rm) .plate:has(.plate__film) > img { visibility: hidden; }
+html:not(.rm) .plate .plate__film { transition: none; }
+@media (prefers-reduced-motion: reduce) { html .plate:has(.plate__film) > img { visibility: visible; } }
+
+/* 1 Dec 2026: the Rolls-Royce slide is the Black Badge film from rolls-roycemotorcars.com; it needs no brightening */
+.plate__film[data-marque-film="rolls-royce"], .plate[data-plate="rolls-royce"] img { filter: none; }
+/* the first slide plays Czinger's film, so Czinger's mark is the lit one (Alex, 1 Dec 2026) */
+.hero[data-hero="none"] .index:has([data-key="collection"].is-active) [data-key="czinger"] { opacity: 1; }
+
+/* 1 Dec 2026 (as in v6): a quieter hover (Alex: "bolee elegantnim, ne takim bold i boljshim"): the mark, the name and the facts rise,
+   and a slim View Details key comes up from the foot of the card. No black plate. */
+.stock .lot__go {
+  top: auto; left: 20px; right: 20px; bottom: 18px; height: 46px; padding: 0 16px 0 18px; gap: var(--s3);
+  background: var(--ink); color: var(--ivory); clip-path: none;
+  opacity: 0; transform: translateY(20px); transition: transform .55s cubic-bezier(.16, 1, .3, 1), opacity .3s var(--ease);
+}
+.stock .lot__go b { font-family: var(--text); font-weight: 500; font-size: 15px; letter-spacing: 0; transform: none; opacity: 1; transition: none; }
+.stock .lot__go svg { width: 16px; height: 16px; stroke: var(--ivory); stroke-width: 1.5; transform: none; opacity: 1; transition: transform .4s var(--ease); }
+.stock .lot__body { transition: transform .55s cubic-bezier(.16, 1, .3, 1); }
+.stock .lot__car { transition: transform .55s cubic-bezier(.16, 1, .3, 1); }
+.stock .lot > a:focus-visible .lot__body { opacity: 1; transform: translateY(-56px); }
+.stock .lot > a:focus-visible .lot__go { opacity: 1; transform: none; clip-path: none; }
+@media (hover: hover) and (pointer: fine) {
+  .stock .lot:hover > a .lot__body { opacity: 1; transform: translateY(-56px); }
+  .stock .lot:hover > a .lot__car { transform: translateY(-14px); }
+  .stock .lot:hover > a .lot__go { opacity: 1; transform: none; clip-path: none; transition: transform .6s cubic-bezier(.16, 1, .3, 1) .06s, opacity .35s var(--ease) .06s; }
+  .stock .lot:hover > a .lot__go svg { transform: translate(2px, -2px); }
+  .stock .lot:hover > a .lot__go b, .stock .lot:hover > a .lot__go svg { opacity: 1; }
+}

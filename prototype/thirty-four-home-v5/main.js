@@ -177,6 +177,7 @@
     say(key);
 
     const tl = gsap.timeline({
+      paused: true,
       onComplete: () => {
         prev.classList.remove('is-active');
         next.classList.add('is-active'); next.classList.remove('is-entering');
@@ -196,6 +197,13 @@
     tl.to(creditEl, { autoAlpha: 0, duration: 0.25 }, 0)
       .add(() => { creditEl.textContent = btn ? btn.dataset.credit : HOME; }, 0.3)
       .to(creditEl, { autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, 0.5);
+    // 1 Dec 2026: no photograph between films (Alex). A slide with a film comes in only once that film is playing (at most 4 s)
+    const film = $('.plate__film, video.film', next);
+    if (film && !document.documentElement.classList.contains('rm') && !film.classList.contains('is-playing') && (film.paused || film.readyState < 3)) {
+      let go = () => { go = () => {}; tl.play(); };
+      film.addEventListener('playing', () => go(), { once: true });
+      setTimeout(() => go(), 4000);
+    } else tl.play();
   }
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let homeT;
@@ -246,7 +254,7 @@
       .to(bar, { autoAlpha: 0, duration: 0.12 }, 0.88)
       .to('.display', { yPercent: -38, autoAlpha: 0, duration: 0.55, ease: 'power2.in' }, 0)
       .to('.hero__what', { y: -60, autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, 0)
-      .to('.pick, .scrollcue, .hero__film', { autoAlpha: 0, duration: 0.3, ease: 'power2.in' }, 0)
+      .fromTo('.pick, .scrollcue, .hero__film', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3, ease: 'power2.in', immediateRender: false }, 0)   // explicit start: the intro had them hidden when this was first drawn, so going back up kept them hidden (1 Dec 2026)
       .to(colState, { p: 1, duration: 1, ease: 'none', onUpdate: drawCols }, 0)
       .to('.col > img', { scale: 1, duration: 1, ease: 'none' }, 0)
       .fromTo('.col__body', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.25, stagger: -0.04, ease: 'power2.out' }, 0.7);

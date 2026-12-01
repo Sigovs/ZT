@@ -242,9 +242,11 @@
       .fromTo(text, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, stagger: stagger / 2, ease: 'power2.out', clearProps: 'opacity,visibility' }, 0.45);
   }
   function setLots(key) {
-    lots.forEach(l => { l.hidden = key === 'all' ? l.hasAttribute('data-more') : l.dataset.marque !== key; });
+    const strip = stock.classList.contains('is-strip');   // v6: the strip carries every car we have, and ends on the way to all of them
+    lots.forEach(l => { l.hidden = key === 'all' ? l.hasAttribute('data-more') : l.dataset.marque !== key; });   // the strip shows seven cars (Alex, 1 Dec 2026: four out)
     const m = MAKE_OF[key];
-    lotAll.hidden = !m;
+    lotAll.hidden = !m && !strip;
+    if (!m && strip) { $('a', lotAll).href = LIVE; $('[data-all-label]', lotAll).textContent = 'All cars in stock'; }
     stock.classList.toggle('is-filtered', !!m);
     if (m) {
       const n = sumOf(m[0]);
@@ -275,6 +277,7 @@
       });
   }
   $$('.filter__btn', stock).forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+  if (stock.classList.contains('is-strip')) setLots('all');
 
   {   // save, share, text. Saved cars are remembered in this browser only; a text carries the car and its link to any number
     const KEY = 'zt-saved';
@@ -325,7 +328,23 @@
     const hand = $('.stock__hand', stock);
     if (hand) gsap.fromTo(hand, { clipPath: 'inset(-12% 100% -12% -2%)' }, { clipPath: 'inset(-12% -2% -12% -2%)', duration: 1.7, ease: 'power2.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: stock, start: 'top 68%', once: true } });
     else if (word) gsap.from(splitChars(word), { yPercent: 108, duration: 1.2, stagger: 0.035, ease: 'expo.out', scrollTrigger: { trigger: stock, start: 'top 68%', once: true } });
-    for (let i = 0; i < shown.length; i += per) {
+    if (stock.classList.contains('is-strip')) {
+      const tl = driveIn(shown.slice(0, mobile ? 2 : 4), 0.1).pause(0);
+      rowTls.push(tl);
+      ScrollTrigger.create({ trigger: stock, start: 'top 72%', once: true, onEnter: () => tl.play() });
+      if (!mobile) {
+        // the strip is pinned while the page's own scroll carries it sideways, to its last card
+        const row = $('.lots', stock), cta = $('.nav__cta');
+        const run = () => Math.max(0, row.scrollWidth - (stock.clientWidth - row.offsetLeft));
+        const docked = () => innerWidth > 1200 && getComputedStyle($('.filter', stock)).display !== 'none';   // the tabs are hidden for now (1 Dec 2026)   // wide screens: the tabs stand in the navigation's row while the strip runs
+        const navc = () => { if (cta) stock.style.setProperty('--navc', Math.round(10 + cta.offsetHeight / 2) + 'px'); };   // the compact (stuck) bar: 10px above its keys
+        navc(); ScrollTrigger.addEventListener('refreshInit', navc);
+        gsap.to(row, { x: () => -run(), ease: 'none', scrollTrigger: { trigger: stock, start: 'top top', end: () => '+=' + run(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
+        ScrollTrigger.create({ trigger: stock, start: 'top 110px', end: () => '+=' + (110 + run() + 80), invalidateOnRefresh: true,
+          onToggle: self => document.documentElement.classList.toggle('strip-docked', self.isActive && docked()) });
+        ScrollTrigger.sort(); ScrollTrigger.refresh();   // the brands' pin (main.js) was made first but stands lower on the page: order by position
+      }
+    } else for (let i = 0; i < shown.length; i += per) {
       const row = shown.slice(i, i + per), tl = driveIn(row, 0.12).pause(0);
       rowTls.push(tl);
       ScrollTrigger.create({ trigger: row[0], start: 'top 82%', once: true, onEnter: () => tl.play() });
@@ -494,7 +513,7 @@
   /* =========================== nav: stays; past the hero it is a compact bar ===========================
      Plain scroll logic, so it also holds with reduced motion. Over a paper ground it inverts. */
   {
-    const first = $('#house'), lights = $$('[data-ground="light"]');
+    const first = $('.stock.is-strip') || $('#house'), lights = $$('[data-ground="light"]');
     let lastY = window.scrollY, ticking = false;
     const update = () => {
       ticking = false;
