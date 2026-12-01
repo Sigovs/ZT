@@ -196,3 +196,19 @@
   .is-focused .atlas__states > li, .is-focused .atlas__states > li.is-open { margin: 0; padding: 0 10px; }
   .is-focused .atlas__states > li > .atlas__state { margin: 0 -10px; }
 }
+
+/* 1 Dec 2026: no scroll inside the panel (Alex: "chto bi vnutrennego skrolla ne bilo"). On desktop the section grows with the panel;
+   the map holds the screen (sticky) while a long list goes by with the page. A short panel still stays put under the navigation. */
+@media (min-width: 901px) {
+  .atlas__stage { height: auto; min-height: 100vh; min-height: 100svh; }
+  .atlas__view { position: sticky; inset: auto; top: 0; height: 100vh; height: 100svh; }
+  .atlas__side { position: relative; left: auto; top: auto; bottom: auto; margin: -100vh 0 0 var(--pad); margin-top: -100svh; min-height: 100vh; min-height: 100svh; }
+  .atlas__card { max-height: none; }
+  .atlas__list { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+}
+/* 1 Dec 2026: smaller type in the panel (Alex: "17 dlja texta absolutno tut ne nado", "i 27 tozhe gromadnij") */
+.atlas__state b, .is-open .atlas__state b { font-size: clamp(17px, calc(20 * var(--u)), 21px); line-height: 1.2; letter-spacing: -.01em; }
+.atlas__state small { font-size: 13px; }
+.atlas__place, .atlas__detail[data-detail="NC"] .atlas__place { font-size: 14px; min-height: 30px; }
+.atlas__group li em, .atlas__group li a { font-size: 14px; }
+.atlas__place .ico { width: 15px; height: 15px; }

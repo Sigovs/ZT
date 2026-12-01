@@ -120,3 +120,4 @@ Later on 30 Nov (v6 only): the hero has no diagonal "for now" (Alex: "ubiraj dio
 - All CTAs are straight rectangles. Enquire is now Inquire (American); Inquire in the nav, menu and footer opens a form panel from the right. PLACEHOLDER: the form sends nothing and says so; ZT must say where it goes. The big Inquire word still calls.
 - Nav is a sticky bar from the end of the hero. Card hover (v5 and v6): the text rises and a slim View Details key comes up; the black plate is gone. "Read from the showrooms' live listings..." removed (v5 and v6).
 - Fixes: the hero pagination now comes back after scrolling up (v5 and v6); map state lines all share the open line's geometry so nothing moves when one opens (v5 and v6).
+- Map panel (v5 and v6): no scroll inside the panel; on desktop the section grows with the list while the map holds the screen. Smaller type: state 17 to 20 px, places and dealerships 14 px, counts 13 px.
