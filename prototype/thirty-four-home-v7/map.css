@@ -1,0 +1,214 @@
+/* ZT homepage v7 · the dealership map. Until the model is ready (or without WebGL) the list of dealerships stands as before. */
+.atlas { display: none; }
+.has-atlas.group { display: block; max-width: none; padding: 0; margin: 0; }
+.has-atlas .group__cols, .has-atlas > h3 { display: none; }
+.has-atlas .atlas { display: block; position: relative; }
+.atlas__stage { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
+.atlas__view { position: absolute; inset: 0; }
+.atlas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; -webkit-mask-image: linear-gradient(transparent 5%, #000 30%, #000 76%, transparent); mask-image: linear-gradient(transparent 5%, #000 30%, #000 76%, transparent); }
+.atlas .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- names on the model: type on the dark, no plates ---------- */
+.atlas__tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.atlas__tag { position: absolute; left: 0; top: 0; width: 0; height: 0; font-size: 15px; line-height: 1.2; white-space: nowrap; opacity: 0; transition: opacity .35s var(--ease); }
+.atlas__tag.is-on { opacity: 1; }
+.atlas__tag b { position: absolute; padding: 5px 0; font-weight: 500; letter-spacing: -.005em; color: var(--ivory); text-shadow: 0 0 3px #0b0c0d, 0 0 8px #0b0c0d, 0 0 16px rgba(11, 12, 13, .9); transition: color .3s var(--ease); cursor: pointer; }
+.atlas__tag.is-on b { pointer-events: auto; }
+.atlas__tag[data-side="right"] b { left: 22px; top: 0; transform: translateY(-50%); }
+.atlas__tag[data-side="left"] b { right: 22px; top: 0; transform: translateY(-50%); }
+.atlas__tag[data-side="up"] b { left: 0; bottom: 16px; transform: translateX(-50%); }
+.atlas__tag[data-side="down"] b { left: 0; top: 16px; transform: translateX(-50%); }
+.atlas__tag.is-hot b { color: #ff5c7a; }
+.atlas__tag[data-side="mid"] b { left: 0; top: 0; transform: translate(-50%, -50%); }
+/* a state's name, on the state */
+.atlas__name b { font-family: var(--display); font-weight: 600; font-size: clamp(17px, calc(21 * var(--u)), 24px); letter-spacing: -.015em; padding: 12px 10px; }
+.atlas__name b:hover { color: #ff5c7a; }
+/* beside a chosen state its neighbours step back */
+.atlas.is-focused .atlas__name b { color: var(--ivory-2); font-size: clamp(15px, calc(17 * var(--u)), 19px); }
+.atlas.is-focused .atlas__name b:hover { color: var(--ivory); }
+/* a city: a pill on a line with one bend (Alex, 24 Nov 2026; "sderzhanij": graphite, red only for Charlotte and the choice) */
+.atlas { --pill-1: #30353a; --pill-2: #1b1f22; --lead: #b9b8b4; --home-1: #dd1740; --home-2: #8a0c2b; }
+.atlas__leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.atlas__leads stop { stop-color: var(--lead); transition: stop-color .25s var(--ease); }
+.atlas__leads .is-home stop, .atlas__leads .is-hot stop { stop-color: #ff2d55; }
+.atlas__leads path { fill: none; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: opacity .25s var(--ease), stroke-dashoffset 0s .3s; }
+.atlas__leads path.is-on { opacity: 1; stroke-dashoffset: 0; transition: opacity .2s var(--ease), stroke-dashoffset .55s cubic-bezier(.2, .7, .2, 1) .12s; }
+.atlas__pill b { left: 0; top: 0; padding: 6px 15px 7px; border-radius: 999px; font-family: var(--text); font-size: 16px; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; color: #fff; text-shadow: none; background: linear-gradient(var(--pill-1), var(--pill-2)); box-shadow: inset 0 0 0 1px rgba(239, 237, 232, .2); transition: background .3s var(--ease), box-shadow .3s var(--ease); }
+.atlas__pill.is-home b { background: linear-gradient(var(--home-1), var(--home-2)); }
+.atlas__pill.is-on { transition-delay: 0s; }
+.atlas__pill b::after { content: ""; position: absolute; inset: -7px -4px; }
+/* a chosen city is not the home city: it carries a light ring */
+.atlas__tag.atlas__pill.is-picked b { box-shadow: inset 0 0 0 1.5px rgba(239, 237, 232, .9); }
+.atlas__tag.atlas__pill.is-hot b, .atlas__pill b:hover { color: #fff; background: linear-gradient(var(--home-1), var(--home-2)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+.atlas__addr b { font-family: var(--display); font-size: max(19px, calc(24 * var(--u))); letter-spacing: -.02em; }
+.atlas__addr strong { font-weight: 200; font-size: 1.8em; letter-spacing: -.05em; line-height: 1; vertical-align: -1px; margin-right: 3px; }
+.atlas__addr b > span { display: flex; align-items: center; gap: 18px; margin-top: 10px; padding-top: 11px; border-top: 1px solid rgba(239, 237, 232, .34); transition: border-color .3s var(--ease); }
+.atlas__addr .mark { width: calc(var(--w) * .82px); }
+.atlas__addr.is-hot b { color: var(--ivory); }
+.atlas__addr.is-hot b > span { border-color: #ff2d55; }
+.atlas__addr b { color: var(--ivory); padding: 8px 0; }
+
+/* ---------- what can be done here: a line under the map, and a tag at the pointer ---------- */
+.atlas__help { position: absolute; left: calc(var(--pad) + max(332px, calc(440 * var(--u))) + 44px); right: var(--pad); bottom: 30px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; line-height: 1.2; color: var(--ivory-2); pointer-events: none; }
+.atlas__help span { display: inline-flex; align-items: center; gap: 10px; }
+.atlas__help span::before { content: ""; width: 12px; height: 6px; background: #ff2d55; transform: skewX(-34deg); }
+.atlas__tip { position: absolute; left: 0; top: 0; padding: 7px 12px 8px; font-size: 14px; line-height: 1.2; white-space: nowrap; color: var(--ink); background: var(--ivory); opacity: 0; pointer-events: none; transition: opacity .2s var(--ease); }
+.atlas__tip b { font-weight: 600; margin-right: 6px; }
+.atlas__tip.is-on { opacity: 1; }
+
+/* ---------- the panel: a path, and one list that opens in place ---------- */
+.atlas__side { position: absolute; z-index: 2; left: var(--pad); top: 104px; bottom: 32px; width: max(332px, calc(440 * var(--u))); display: flex; flex-direction: column; justify-content: flex-start; pointer-events: none; }
+.atlas__card { pointer-events: auto; min-height: 0; display: flex; flex-direction: column; padding: max(22px, calc(30 * var(--u))) max(22px, calc(28 * var(--u))) max(14px, calc(18 * var(--u))); border-radius: 10px; background: rgba(13, 15, 17, .74); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: inset 0 0 0 1px rgba(239, 237, 232, .12), 0 24px 60px -20px rgba(0, 0, 0, .7); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .atlas__card { background: rgba(13, 15, 17, .95); } }
+.atlas__title { font-family: var(--display); font-weight: 500; font-size: clamp(26px, calc(40 * var(--u)), 50px); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.atlas__hint { margin-top: 14px; max-width: 30ch; font-size: 16px; line-height: 1.45; color: var(--ivory-2); text-wrap: pretty; }
+.atlas.is-focused .atlas__title { display: none; }
+.atlas__back { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 15px; color: var(--ivory-2); transition: color .3s var(--ease); }
+.atlas__back .ico { width: 18px; height: 18px; transition: transform .45s var(--ease); }
+.atlas__back:hover, .atlas__back:focus-visible { color: var(--ivory); }
+.atlas__back:hover .ico { transform: translateX(-4px); }
+.atlas__back[hidden], .atlas__hint[hidden], .atlas__detail[hidden] { display: none; }
+.atlas__list { margin: 20px 0 0 -10px; padding: 0 10px 14px; -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(239, 237, 232, .3) transparent; position: relative; }
+.atlas.is-focused .atlas__list { margin-top: 6px; }
+.atlas ul { list-style: none; }
+.atlas__list :focus-visible { outline-offset: -2px; }
+.atlas__states > li { border-bottom: 1px solid var(--rule); }
+.atlas__states > li:first-child { border-top: 1px solid var(--rule); }
+.atlas__states > li:last-child { border-bottom: 0; }
+.atlas__state { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: 3px 14px; min-height: 48px; padding: 11px 0 12px; color: var(--ivory); transition: color .3s var(--ease); }
+.atlas__state b { font-family: var(--display); font-weight: 500; font-size: clamp(20px, calc(25 * var(--u)), 30px); line-height: 1.15; letter-spacing: -.015em; transition: font-size .6s var(--ease), letter-spacing .6s var(--ease); }
+.atlas__state span { grid-column: 1; font-size: 15px; line-height: 1.4; color: var(--ivory-2); }
+.atlas__state span i { font-style: normal; white-space: nowrap; }
+.atlas__chev { width: 20px; height: 20px; color: var(--ivory-2); transition: transform .45s var(--ease), color .3s var(--ease); }
+.atlas__state:hover .atlas__chev, .atlas__state:focus-visible .atlas__chev { color: #ff2d55; }
+.is-focused .atlas__state { padding-block: 8px; min-height: 46px; }
+.is-focused .atlas__state span { display: none; }
+.is-focused li:not(.is-open) > .atlas__state { color: var(--ivory-2); }
+.atlas__states > li.is-hover > .atlas__state { color: var(--ivory); }
+.atlas__states > li.is-hover .atlas__chev { color: #ff2d55; }
+.is-focused li.is-hover:not(.is-open) > .atlas__state, .is-focused li:not(.is-open) > .atlas__state:hover, .is-focused li:not(.is-open) > .atlas__state:focus-visible { color: var(--ivory); }
+.is-open .atlas__state b { font-weight: 600; font-size: clamp(30px, calc(44 * var(--u)), 52px); line-height: 1.02; letter-spacing: -.035em; }
+.is-open .atlas__chev { transform: rotate(180deg); color: #ff2d55; }
+
+/* an open state: the place, then its dealerships in full-strength type. No rules between the rows: space does the grouping */
+.atlas__detail { padding: 6px 0 22px; }
+.atlas__group + .atlas__group { margin-top: 18px; }
+.atlas__place { display: flex; align-items: center; font-size: 15px; line-height: 1.3; color: var(--ivory-2); padding-bottom: 2px; transition: color .3s var(--ease); }
+/* the city on the map and its group in the list are one thing: both take the mark together */
+.atlas__place::before { content: ""; flex: none; width: 0; height: 6px; margin-right: 0; background: #ff2d55; transform: skewX(-34deg); transition: width .35s var(--ease), margin .35s var(--ease); }
+.atlas__group.is-hot > .atlas__place, .atlas__group.is-picked > .atlas__place { color: var(--ivory); }
+.atlas__group.is-hot > .atlas__place::before, .atlas__group.is-picked > .atlas__place::before { width: 12px; margin-right: 10px; }
+.atlas__detail[data-detail="NC"] .atlas__place { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.015em; color: var(--ivory); padding: 0; }
+.atlas__detail[data-detail="NC"] .atlas__group + .atlas__group { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.atlas__zip { font-size: 15px; line-height: 1.4; color: var(--ivory-2); margin-bottom: 6px; }
+.atlas__group .ico { flex: none; }
+.atlas__group li a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 5px 0; line-height: 1.3; color: var(--ivory); transition: color .3s var(--ease); }
+.atlas__group li em { font-style: normal; font-weight: 500; font-size: 17px; letter-spacing: -.005em; flex: 1; text-wrap: balance; }
+.atlas__group li .ico { width: 17px; height: 17px; color: var(--ivory-2); transition: transform .45s var(--ease), color .3s var(--ease); }
+.atlas__group li a:hover, .atlas__group li a:focus-visible { color: #ff7a93; }
+.atlas__group li a:hover .ico, .atlas__group li a:focus-visible .ico { color: #ff2d55; transform: translate(3px, -3px); }
+.atlas__acts { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 4px; }
+.atlas__acts > * { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; color: var(--ivory-2); transition: color .3s var(--ease); }
+.atlas__acts .ico { width: 17px; height: 17px; }
+.atlas__acts > *:hover, .atlas__acts > *:focus-visible { color: var(--ivory); }
+.atlas__acts [aria-pressed="true"] { color: #ff7a93; }
+.rooms .has-atlas.group, .has-atlas.group { margin-top: calc(110 * var(--u)); }
+
+@media (max-width: 900px) {
+  .atlas__stage { height: auto; min-height: 0; overflow: visible; }
+  .atlas__view { position: sticky; inset: auto; top: 0; z-index: 1; height: 100vh; height: 100svh; background: var(--ink); overflow: hidden; }
+  .atlas canvas { -webkit-mask-image: linear-gradient(transparent 0, #000 12%); mask-image: linear-gradient(transparent 0, #000 12%); }
+  .atlas__side { position: relative; z-index: 2; left: auto; top: auto; bottom: auto; width: auto; margin-top: -43svh; padding: 0 10px 10px; display: block; }
+  .atlas__card { display: block; padding: 22px 20px 12px; background: rgba(13, 15, 17, .86); }
+  .atlas__back { margin-top: -8px; }
+  .atlas__help { left: 0; right: 0; bottom: 45.5svh; justify-content: center; }
+  .atlas__help span + span { display: none; }
+  .atlas.is-focused .atlas__help { display: none; }
+  .atlas__tip { display: none; }
+  .atlas__title { font-size: 28px; }
+  .atlas__list { margin: var(--s4) 0 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .atlas__pill b { font-size: 14px; padding: 5px 11px 6px; }
+  .atlas__name b { font-size: 15px; padding: 9px 3px; }
+  .atlas__addr b { font-size: 16px; }
+  .atlas__addr b > span { gap: 14px; margin-top: 7px; padding-top: 8px; }
+  .atlas__addr .mark { width: calc(var(--w) * .58px); }
+  .atlas__group li a { min-height: 46px; }
+  }
+@media (prefers-reduced-motion: reduce) { .atlas__state b { transition: none; } }
+
+/* ---------- the panel after Alex's reference (28 Nov 2026): the chosen state is a framed card with a red edge, every place has a pin, its dealerships hang on a guide line ---------- */
+.atlas__state { grid-template-columns: auto minmax(0, 1fr) 20px; }
+.atlas__state small { display: none; font-size: 15px; line-height: 1.2; color: var(--ivory-2); white-space: nowrap; }
+.atlas__state span { grid-column: 1 / 3; }
+.atlas__state .atlas__chev { grid-column: 3; grid-row: 1; }
+.is-focused .atlas__state small { display: block; }
+/* in the open card the count stands under the name: a long name never meets the arrow */
+.is-focused .is-open > .atlas__state small { grid-column: 1 / 3; grid-row: 2; }
+.atlas__states > li { transition: background .5s var(--ease), box-shadow .5s var(--ease); }
+.is-focused .atlas__states > li.is-open { position: relative; margin: 8px 0; border-color: transparent; border-radius: 8px; background: rgba(239, 237, 232, .035); box-shadow: inset 0 0 0 1px rgba(239, 237, 232, .14); overflow: hidden; }
+.is-focused .atlas__states > li.is-open > .atlas__state { padding: 12px 16px 13px 19px; background: linear-gradient(90deg, rgba(255, 45, 85, .13), rgba(255, 45, 85, 0) 62%); box-shadow: inset 0 -1px 0 rgba(239, 237, 232, .1); }
+.is-open .atlas__state b { font-size: clamp(22px, calc(28 * var(--u)), 32px); line-height: 1.15; letter-spacing: -.02em; }
+.atlas__detail { padding: 12px 16px 14px 19px; }
+.atlas__place, .atlas__detail[data-detail="NC"] .atlas__place { gap: 10px; min-height: 36px; padding: 0; font-family: var(--text); font-weight: 500; font-size: 17px; line-height: 1.3; letter-spacing: -.005em; color: var(--ivory); }
+.atlas__place::before { content: none; }
+.atlas__place .ico { width: 18px; height: 18px; color: #ff2d55; transition: transform .35s var(--ease); }
+.atlas__group.is-hot > .atlas__place .ico, .atlas__group.is-picked > .atlas__place .ico { transform: translateX(4px); }
+.atlas__zip { margin: -4px 0 6px 28px; }
+.atlas__group ul { margin-left: 8.5px; padding-left: 19px; }   /* no guide line beside the dealerships (Alex, 28 Nov 2026) */
+.atlas__group li em { font-weight: 400; font-size: 16px; }
+.atlas__acts { margin-left: 28px; }
+@media (max-width: 900px) {
+  .is-focused .atlas__states > li.is-open { margin: 0 0 8px; }
+}
+
+/* ---------- only the panel with the locations is sticky: the map scrolls by, the panel holds under the navigation while its section is on screen (Alex, 28 Nov 2026) ---------- */
+@media (min-width: 901px) {
+  .atlas__stage { overflow: clip; }
+  .atlas__side { --hold: clamp(104px, 13.5vh, 124px); top: 0; bottom: 0; box-sizing: border-box; padding: var(--hold) 0 32px; }
+  .atlas__card { position: sticky; top: var(--hold); max-height: calc(100svh - var(--hold) - 32px); }
+}
+/* ---------- the sea is slightly turquoise: a deep tone under the model, ink again at the top and the foot so the section still joins its neighbours ---------- */
+.atlas__stage { background: linear-gradient(var(--ink) 0, rgba(11, 12, 13, 0) 26%, rgba(11, 12, 13, 0) 44%, rgba(11, 12, 13, .3) 58%, rgba(11, 12, 13, .68) 72%, rgba(11, 12, 13, .92) 86%, var(--ink) 96%), radial-gradient(95% 85% at 64% 60%, #0f2a31 0, #0c1d23 46%, #0b1317 100%); }
+/* ---------- nothing in the panel jumps (Alex, 28 Nov 2026: "State name prygajet, sdelaj vse maksimalno plavno"): a state's line keeps its place, size and weight whether open or not; the frame grows outwards round it ---------- */
+.atlas__state { transition: color .3s var(--ease), padding .7s cubic-bezier(.65, 0, .35, 1); }
+.atlas__list { transition: margin-top .7s cubic-bezier(.65, 0, .35, 1); }
+.is-open .atlas__state b { font-weight: 500; font-size: clamp(20px, calc(25 * var(--u)), 30px); line-height: 1.15; letter-spacing: -.015em; }
+.is-focused .is-open > .atlas__state small { grid-column: auto; grid-row: auto; }
+.atlas__states > li { border-radius: 8px; transition: background .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease); }
+.is-focused .atlas__states > li.is-open { margin: 0 -10px; padding: 0 10px; border-color: transparent; overflow: visible; }
+.is-focused .atlas__states > li.is-open > .atlas__state { margin: 0 -10px; width: calc(100% + 20px); padding: 8px 10px; border-radius: 8px 8px 0 0; }
+.atlas__detail { padding: 12px 0 14px; }
+.atlas.is-folding .atlas__title { display: block; }
+.atlas.is-folding .atlas__state span { display: block; }
+.atlas.is-folding .atlas__hint[hidden] { display: block; }
+.atlas.is-folding .atlas__back[hidden] { display: inline-flex; }
+@media (max-width: 900px) { .is-focused .atlas__states > li.is-open { margin: 0; padding: 0 10px; } .is-focused .atlas__states > li.is-open > .atlas__state { margin: 0 -10px; } }
+
+/* the map's foot dissolves over a longer way, so the sea does not end in a band (Alex, 28 Nov 2026) */
+@media (min-width: 901px) { .atlas canvas { -webkit-mask-image: linear-gradient(transparent 5%, #000 30%, #000 54%, rgba(0, 0, 0, .72) 68%, rgba(0, 0, 0, .34) 82%, rgba(0, 0, 0, .08) 92%, transparent 98%); mask-image: linear-gradient(transparent 5%, #000 30%, #000 54%, rgba(0, 0, 0, .72) 68%, rgba(0, 0, 0, .34) 82%, rgba(0, 0, 0, .08) 92%, transparent 98%); } }
+/* no hint at the pointer on the map (Alex, 28 Nov 2026: "podskazku na map ne nado delatj"); the cursor still shows what can be pressed */
+.atlas__tip { display: none; }
+
+/* 1 Dec 2026: every state line has the open line's geometry, so nothing moves when one is chosen (Alex: "otstup takoj zhe kak na active, chto bi ne skakal text") */
+.is-focused .atlas__states > li { margin: 0 -10px; padding: 0 10px; }
+.is-focused .atlas__states > li > .atlas__state { margin: 0 -10px; width: calc(100% + 20px); padding: 8px 10px; }
+@media (max-width: 900px) {
+  .is-focused .atlas__states > li, .is-focused .atlas__states > li.is-open { margin: 0; padding: 0 10px; }
+  .is-focused .atlas__states > li > .atlas__state { margin: 0 -10px; }
+}
+
+/* 1 Dec 2026: no scroll inside the panel (Alex: "chto bi vnutrennego skrolla ne bilo"). On desktop the section grows with the panel;
+   the map holds the screen (sticky) while a long list goes by with the page. A short panel still stays put under the navigation. */
+@media (min-width: 901px) {
+  .atlas__stage { height: auto; min-height: 100vh; min-height: 100svh; }
+  .atlas__view { position: sticky; inset: auto; top: 0; height: 100vh; height: 100svh; }
+  .atlas__side { position: relative; left: auto; top: auto; bottom: auto; margin: -100vh 0 0 var(--pad); margin-top: -100svh; min-height: 100vh; min-height: 100svh; }
+  .atlas__card { max-height: none; }
+  .atlas__list { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+}
+/* 1 Dec 2026: smaller type in the panel (Alex: "17 dlja texta absolutno tut ne nado", "i 27 tozhe gromadnij") */
+.atlas__state b, .is-open .atlas__state b { font-size: clamp(17px, calc(20 * var(--u)), 21px); line-height: 1.2; letter-spacing: -.01em; }
+.atlas__state small { font-size: 13px; }
+.atlas__place, .atlas__detail[data-detail="NC"] .atlas__place { font-size: 14px; min-height: 30px; }
+.atlas__group li em, .atlas__group li a { font-size: 14px; }
+.atlas__place .ico { width: 15px; height: 15px; }
