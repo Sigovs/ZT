@@ -1,0 +1,381 @@
+{
+  "series": "Menu Inventory panel: one empty brutalist parking deck, one flat overcast light, one 1.5 m lens height; each row a different arrangement of cars.",
+  "fal_spend_total_estimate_usd": 2.01,
+  "fal_generations": 26,
+  "budget_usd": 10.0,
+  "images": [
+    {
+      "file": "menu-inv-all.jpg",
+      "content": "Seven cars in one row down the bay, two under covers, five uncovered (seen from the rear)",
+      "prompt": "Wide architectural photograph, camera at standing eye level 1.5 m, 35mm lens, one-point perspective looking straight down the parking bay, perfectly straight verticals, deep depth of field. Inside an empty brutalist multi-storey car park: raw board-formed concrete columns in a regular grid, low concrete ceiling with deep beams, smooth pale-grey concrete floor with no painted lines or markings, one long open side letting in flat, soft overcast daylight; the far back falls into deep cool shade. Completely neutral palette of greys, off-white and charcoal, no colour cast. SUBJECT: a mixed group of seven exotic luxury cars parked close together in one loose row across the middle distance: two of them under fitted matte grey fabric covers, the others uncovered: a low mid-engine supercar, a long V12 grand tourer, a large luxury SUV, a four-door super-saloon and a two-door coupe, in graphite, silver, black, white and dark grey. All cars are seen from the rear three-quarter, fully debadged, with no emblems, no lettering and no number plates; smooth, discreet, unbranded design. The group occupies about half the width of the frame, centred, with generous empty concrete floor in the foreground and clear space to the left, right and above; nothing touches the edge of the frame. No people, no text, no signage, no numbers on columns, no neon, no wet ground, no sunset. Quiet editorial documentary architecture photography, subtle natural grain.",
+      "seed": 3412,
+      "fal_request_id": "01a25a19-dab1-7102-9488-30dd7c526924",
+      "post_processing": "crop x=218..2842 of 3061; channel-mean neutralisation; gamma 1.3; Lanczos to 1640x820; JPEG q80",
+      "recommended_object_position": "50% 55%",
+      "model_endpoint": "google/nano-banana-3",
+      "model_input": {
+        "aspect_ratio": "21:9",
+        "resolution": "2K",
+        "output_format": "jpeg",
+        "num_images": 1
+      },
+      "generated_size": "3061x1312",
+      "delivered_size": "1640x820 (2:1)",
+      "date": "2026-12-09",
+      "synthetic": true,
+      "note": "Generated mood image (not a real ZT premises or a car for sale), approved by Alex for the Inventory menu panel.",
+      "cost_usd": 0.066,
+      "cost_basis": "fal estimate_cost for this input (approximate, list price); not a billed figure"
+    },
+    {
+      "file": "menu-inv-new.jpg",
+      "content": "Three cars under matte grey covers, side by side, centred between columns",
+      "prompt": "Wide architectural photograph, camera at standing eye level 1.5 m, 35mm lens, perfectly straight verticals, deep depth of field. Inside an empty brutalist multi-storey car park: raw board-formed concrete columns in a regular grid, low concrete ceiling with deep beams, smooth pale-grey concrete floor with no painted lines or markings, one long open side letting in flat, soft overcast daylight; the far back falls into deep cool shade. Completely neutral palette of greys, off-white and charcoal, no colour cast. SUBJECT: three cars completely hidden under fitted matte grey fabric car covers, their silhouettes low sleek sports-car shapes, parked side by side in a neat, precisely aligned row, untouched, waiting to be unveiled. The row sits in the middle distance and occupies only the central part of the frame, with generous empty concrete floor in the foreground and clear space to the left, right and above; nothing touches the edge of the frame. No people, no text, no signage, no numbers on columns, no license plates, no logos, no neon, no wet ground, no sunset. Quiet editorial documentary architecture photography, subtle natural grain.",
+      "seed": 3403,
+      "fal_request_id": "01a25a18-2c34-7c12-b767-ef3bc6c67f8c",
+      "post_processing": "crop x=218..2842; channel-mean neutralisation; gamma 1.3; Lanczos to 1640x820; JPEG q80",
+      "recommended_object_position": "50% 60%",
+      "model_endpoint": "google/nano-banana-3",
+      "model_input": {
+        "aspect_ratio": "21:9",
+        "resolution": "2K",
+        "output_format": "jpeg",
+        "num_images": 1
+      },
+      "generated_size": "3061x1312",
+      "delivered_size": "1640x820 (2:1)",
+      "date": "2026-12-09",
+      "synthetic": true,
+      "note": "Generated mood image (not a real ZT premises or a car for sale), approved by Alex for the Inventory menu panel.",
+      "cost_usd": 0.066,
+      "cost_basis": "fal estimate_cost for this input (approximate, list price); not a billed figure"
+    },
+    {
+      "file": "menu-inv-preowned.jpg",
+      "content": "Three different cars, each in its own bay, receding diagonally along the column grid",
+      "prompt": "Wide architectural photograph, camera at standing eye level 1.5 m, 35mm lens, perfectly straight verticals, deep depth of field. Inside an empty brutalist multi-storey car park: raw board-formed concrete columns in a regular grid, low concrete ceiling with deep beams, smooth pale-grey concrete floor with no painted lines or markings, one long open side letting in flat, soft overcast daylight; the far back falls into deep cool shade. Completely neutral palette of greys, off-white and charcoal, no colour cast. SUBJECT: three exotic luxury cars of different recent years, a dark graphite V12 grand tourer, a silver mid-engine supercar and a black long-wheelbase luxury saloon, each parked alone in its own bay between the columns, the three receding diagonally into the depth of the structure along the column grid, seen in side profile. Fully debadged, no emblems, no lettering, no number plates; smooth, discreet, unbranded design. The cars sit in the middle distance and together span about half the frame width, with generous empty concrete floor in the foreground and clear space to the left, right and above; no car touches the edge of the frame. No people, no text, no signage, no numbers on columns, no neon, no wet ground, no sunset. Quiet editorial documentary architecture photography, subtle natural grain.",
+      "seed": 3414,
+      "fal_request_id": "01a25a19-daaf-7132-9a14-25757aa502f1",
+      "post_processing": "headlamp pseudo-lettering on the silver coupe softened (Gaussian blur, source box 1990,728-2045,756); crop x=437..3061; channel-mean neutralisation; gamma 1.3; Lanczos to 1640x820; JPEG q80",
+      "recommended_object_position": "40% 60%",
+      "model_endpoint": "google/nano-banana-3",
+      "model_input": {
+        "aspect_ratio": "21:9",
+        "resolution": "2K",
+        "output_format": "jpeg",
+        "num_images": 1
+      },
+      "generated_size": "3061x1312",
+      "delivered_size": "1640x820 (2:1)",
+      "date": "2026-12-09",
+      "synthetic": true,
+      "note": "Generated mood image (not a real ZT premises or a car for sale), approved by Alex for the Inventory menu panel.",
+      "cost_usd": 0.066,
+      "cost_basis": "fal estimate_cost for this input (approximate, list price); not a billed figure"
+    },
+    {
+      "file": "menu-inv-certified.jpg",
+      "content": "One graphite coupe alone in side profile, framed symmetrically by two columns",
+      "prompt": "Wide architectural photograph, camera at standing eye level 1.5 m, 35mm lens, one-point perspective looking straight down the parking bay, perfectly straight verticals, deep depth of field. Inside an empty brutalist multi-storey car park: raw board-formed concrete columns in a regular grid, low concrete ceiling with deep beams, smooth pale-grey concrete floor with no painted lines or markings, one long open side letting in flat, soft overcast daylight; the far back falls into deep cool shade. Completely neutral palette of greys, off-white and charcoal, no colour cast. SUBJECT: one single dark graphite exotic mid-engine supercar standing alone, seen in exact side profile, parked precisely centred between two concrete columns in a strictly symmetrical composition, immaculate, as if presented after inspection. Fully debadged, no emblems, no lettering, no number plates; smooth, discreet, unbranded design. The car spans about a quarter of the frame width, in the middle distance, with generous empty concrete floor in the foreground and wide clear space to the left, right and above; it touches no edge. No people, no text, no signage, no numbers on columns, no neon, no wet ground, no sunset. Quiet editorial documentary architecture photography, subtle natural grain.",
+      "seed": 3416,
+      "fal_request_id": "01a25a19-db1e-73c0-a482-9dcd4c13af98",
+      "post_processing": "headlamp pseudo-lettering softened (Gaussian blur, source box 1840,755-1895,790); crop x=218..2842; channel-mean neutralisation; gamma 1.3; Lanczos to 1640x820; JPEG q80",
+      "recommended_object_position": "55% 60%",
+      "model_endpoint": "google/nano-banana-3",
+      "model_input": {
+        "aspect_ratio": "21:9",
+        "resolution": "2K",
+        "output_format": "jpeg",
+        "num_images": 1
+      },
+      "generated_size": "3061x1312",
+      "delivered_size": "1640x820 (2:1)",
+      "date": "2026-12-09",
+      "synthetic": true,
+      "note": "Generated mood image (not a real ZT premises or a car for sale), approved by Alex for the Inventory menu panel.",
+      "cost_usd": 0.066,
+      "cost_basis": "fal estimate_cost for this input (approximate, list price); not a billed figure"
+    },
+    {
+      "file": "menu-inv-all-brands.jpg",
+      "content": "Five-brand group on a salt flat at deep blue hour: Ferrari 12Cilindri (red, front left, 3/4 front), McLaren 750S (graphite black, front centre, nose-in), Czinger 21C (silver, right, 3/4 front), Rolls-Royce Spectre (dark green, behind, side profile), Koenigsegg Jesko Absolut (white, behind right, rear 3/4)",
+      "model_endpoint": "google/nano-banana-3/edit",
+      "model_input": {
+        "aspect_ratio": "21:9",
+        "resolution": "2K",
+        "output_format": "jpeg",
+        "num_images": 1,
+        "thinking_level": "high"
+      },
+      "prompt": "Create one new photorealistic photograph that places the five real cars from the five reference images together as a group. Reproduce every car exactly as it appears in its reference: identical body shape and proportions, headlights, tail lights, grille, air intakes, wings, wheels and paint colour. Do not invent or alter any design detail.\nImage 1: Czinger 21C hypercar, liquid silver. Image 2: Ferrari 12Cilindri, deep Rosso red. Image 3: Koenigsegg Jesko Absolut, white. Image 4: McLaren 750S, dark graphite black. Image 5: Rolls-Royce Spectre coupe, dark green.\nSCENE: a vast, perfectly flat dry salt flat in deep blue hour, about twenty minutes after sunset. Cool neutral slate-blue dusk sky, darker towards the top, a faint pale band of light along the far horizon, distant low mountains as a soft dark line. No sun, no orange glow. The salt crust is a muted blue-grey, darker than daylight, with fine natural texture. Soft, even, low-key ambient light; the cars are the brightest, clearest masses in the frame with gentle sky reflections.\nARRANGEMENT: an informal private gathering, not a parade line. The five cars stand close together in a loose staggered cluster at different depths and different angles: the Ferrari in front at the left in three-quarter front view; the McLaren in front at the centre, nose pointing towards the camera; the Czinger at the right in three-quarter front view angled inwards; the Rolls-Royce Spectre behind, centre-left, in exact side profile; the Koenigsegg behind at the right, seen from its rear three-quarter. Cars do not overlap each other heavily; each silhouette is readable.\nCAMERA: wide shot from 1.2 m height, 50 mm lens, level horizon, camera placed far back. Strongly zoomed out: the whole group occupies only the central 40 percent of the frame width, with wide empty salt in the foreground, open sky above and large empty space to the left and right; no car comes near the frame edges.\nNo people, no text, no signs, no watermark. Number plates blank or absent; brand emblems only where the real cars carry them, small and not legible as text; no lettering or script on the bodywork. Editorial automotive photography, restrained, cinematic, natural.",
+      "references": [
+        {
+          "image": 1,
+          "car": "Czinger 21C",
+          "source_file": "assets/img/menu-czinger.jpg",
+          "local_crop": "60,180,1450,720"
+        },
+        {
+          "image": 2,
+          "car": "Ferrari 12Cilindri",
+          "source_file": "assets/img/ferrari-12cilindri.jpg",
+          "local_crop": "200,250,1680,780"
+        },
+        {
+          "image": 3,
+          "car": "Koenigsegg Jesko Absolut",
+          "source_file": "assets/img/koenigsegg-jesko-absolut.jpg",
+          "local_crop": "full frame"
+        },
+        {
+          "image": 4,
+          "car": "McLaren 750S",
+          "source_file": "assets/img/menu-mclaren.jpg",
+          "local_crop": "100,130,1560,720"
+        },
+        {
+          "image": 5,
+          "car": "Rolls-Royce Spectre",
+          "source_file": "assets/img/rollsroyce-spectre.jpg",
+          "local_crop": "700,650,2250,1500"
+        }
+      ],
+      "seed": 5103,
+      "fal_request_id": "01a25a63-db2d-7021-9b42-2a0a63eec112",
+      "generated_size": "3061x1312",
+      "delivered_size": "1640x820 (2:1)",
+      "post_processing": "pseudo-lettering on the Koenigsegg (side script, two rear scripts, rear plate) softened with a local Gaussian blur; centre crop to 2:1; 50% neutralisation of the blue cast; gamma 1.35; soft edge falloff centred on the group (max -35%); Lanczos to 1640x820; JPEG q80",
+      "recommended_object_position": "50% 60%",
+      "cost_usd": 0.09,
+      "cost_basis": "fal estimate_cost for this input (~$0.08) plus high thinking level; approximate list price, not a billed figure",
+      "date": "2026-12-09",
+      "synthetic": true,
+      "note": "Generated mood image built from official OEM photographs used as references; it shows no specific car for sale and no real ZT premises. Approved by Alex for the Inventory menu (All inventory / all brands)."
+    },
+    {
+      "file": "gen-menu-inv-2-zoom.jpg",
+      "row": "2 New inventory, 'the zoom'",
+      "content": "The same five cars, closer: Spectre, Jesko and McLaren whole; the left edge cuts the Ferrari through its cabin, the right edge cuts the Czinger through its rear quarter.",
+      "model_endpoint": "none (crop of the 01a25a63 master)",
+      "source": "crop of the 01a25a63 master: google/nano-banana-3/edit request 01a25a63-db2d-7021-9b42-2a0a63eec112, seed 5103, 3061x1312 (the same file as row 1)",
+      "post_processing": "Koenigsegg pseudo-lettering softened and its rear plate retouched as plain body at master resolution; crop master x 781-2280, y 304-1054 (1499x750); grade: shot-1 channel means for the 50% blue-cast neutralisation, gamma 1.35, edge falloff max -35% recentred on the subject (no black floor, so it overlays shot 1 at x1.75); Lanczos to 1640x820; JPEG q80",
+      "recommended_object_position": "50% 50%",
+      "cost_usd": 0.0,
+      "cost_basis": "no generation",
+      "date": "2026-12-09",
+      "synthetic": true,
+      "delivered_size": "1640x820 (2:1)",
+      "sequence": "Inventory rows 1-4: one moment on the salt flat that the camera walks into; row 1 = menu-inv-all-brands.jpg (seed 5103)",
+      "note": "Crop of the 01a25a63 master (row 1), no new generation; generated mood image approved by Alex for the menu."
+    },
+    {
+      "file": "gen-menu-inv-3-detail.jpg",
+      "row": "3 Pre-owned inventory, 'the detail'",
+      "content": "The nose of the deep dusk-red Ferrari 12Cilindri: the near light unit with its DRL on low at about 64% of the width, the black band running out at the left edge, the wing crown and bonnet above, the intake below, salt and horizon behind.",
+      "model_endpoint": "google/nano-banana-3/edit",
+      "model_input": {
+        "aspect_ratio": "21:9",
+        "resolution": "2K",
+        "output_format": "jpeg",
+        "num_images": 1,
+        "thinking_level": "high"
+      },
+      "prompt": "Image 1 is the master photograph of the scene. Create a new photograph of the same moment, the same light, the same cars and colours as image 1: a dry salt flat in deep blue hour about twenty minutes after sunset, no sun, cool slate-blue sky, the palest band of sky low on the horizon, pale blue-grey salt crust with raised polygon cracks, a low dark snowless mountain line.\nSUBJECT: a close detail of the nose of the deep dusk-red Ferrari 12Cilindri with black roof from image 1 (the red car at front-left). Images 2 and 3 are official photographs of the Ferrari 12Cilindri: reproduce its nose exactly as in them: the full-width gloss black band across the front, the slim horizontal LED light unit at the outer end of the band, the bonnet edge and the shape of the wing crown above the light, the intake below. Do not invent a different lamp graphic. Paint stays the deep dusk red of image 1, not bright studio red.\nCAMERA: standing off the car's front-left corner, 2.2 m from the near light unit, lens height 0.55 m, 85 mm lens at f/2.8, aimed back across the nose about 30 to 35 degrees off the car's axis, horizon level. In frame: the near light unit glowing softly on low (daytime running light only, no beam, no flare) at about 60 to 70 percent of the frame width; the black band running from it toward the left edge and cut by the left edge; above it the red wing crown and bonnet edge carrying a cool highlight from the dusk sky; a strip of the lower intake below; a slice of salt at the foot of the frame. Behind, out of focus: the soft horizon, the low peaks and the salt; other cars only as soft dark masses if the angle puts them there.\nCropped on purpose: the far light unit, the wheel, the brake calliper and any plate area are out of frame; the Ferrari shield on the nose is out of frame or small and soft. Low-key, natural, editorial automotive detail photography.\nNo people, no hands, no text, no lettering, no number plate, no screens, no watermark, no sun, no orange glow, no wet ground, no tyre tracks.",
+      "seed": 6302,
+      "fal_request_id": "01a25a79-18c1-7a11-acd2-490f72e1a0ed",
+      "references": [
+        {
+          "image": 1,
+          "what": "shot-1 master (01a25a63 request output)"
+        },
+        {
+          "image": 2,
+          "what": "Ferrari 12Cilindri",
+          "source_file": "assets/img/ferrari-12cilindri.jpg"
+        },
+        {
+          "image": 3,
+          "what": "Ferrari 12Cilindri nose close-up, official",
+          "source": "https://ferrari.scene7.com/is/image/ferrari/7ffb3e37-dc14-4cda-a7d0-f49b4a05f30a (from ferrari.com, downloaded 9 Dec 2026)"
+        }
+      ],
+      "post_processing": "shallow-focus ramp toward the left edge (max Gaussian 6 px at master) plus a local soften of the nose shield so its lettering is not legible; crop master x 0-2624; grade: shot-1 channel means for the 50% blue-cast neutralisation, gamma 1.35, edge falloff max -35% recentred on the subject, darks floored at #0d0f11; Lanczos to 1640x820; JPEG q80",
+      "recommended_object_position": "60% 50%",
+      "cost_usd": 0.09,
+      "cost_basis": "fal estimate_cost list price, approximate",
+      "date": "2026-12-09",
+      "synthetic": true,
+      "delivered_size": "1640x820 (2:1)",
+      "sequence": "Inventory rows 1-4: one moment on the salt flat that the camera walks into; row 1 = menu-inv-all-brands.jpg (seed 5103)",
+      "note": "Generated mood image (part of the Inventory sequence), approved by Alex for the menu; not a real event, premises or car for sale."
+    },
+    {
+      "file": "gen-menu-inv-4-inside.jpg",
+      "row": "4 Certified inventory, 'from inside'",
+      "content": "From the Ferrari's passenger seat: black roof header, A-pillar band at right with the white Jesko and the red mirror in the side glass, matte dash and the red bonnet at the foot; through the glass the graphite McLaren 750S from its left and the silver Czinger 21C nose-on against the pale band.",
+      "model_endpoint": "google/nano-banana-3/edit",
+      "model_input": {
+        "aspect_ratio": "21:9",
+        "resolution": "2K",
+        "output_format": "jpeg",
+        "num_images": 1,
+        "thinking_level": "high"
+      },
+      "prompt": "Image 1 is the master photograph of the scene; image 2 is a closer view of the same scene showing the car positions. Create a new photograph of the same moment, the same light, the same cars and colours as image 1: a dry salt flat in deep blue hour about twenty minutes after sunset, no sun, cool slate-blue sky, the palest band of sky low on the horizon, blue-grey salt crust with raised polygon cracks, a low dark snowless mountain line.\nVIEWPOINT: sitting in the passenger seat (right seat) of the deep dusk-red Ferrari 12Cilindri from image 1, looking out through its windscreen. 35 mm lens at f/5.6, eye height about 1.0 m above the salt, about 0.7 m behind the base of the windscreen, aimed 20 to 25 degrees to the right of the car's axis, horizon level. Image 3 is an official Ferrari 12Cilindri interior photograph: use it only for the shape of the dashboard top and windscreen frame.\nFRAMING: the top 10 to 12 percent of the frame is the black soft roof header, near-black. The right 18 to 22 percent is the A-pillar as a dark soft band; beyond it, through the side glass, the rear wing of the white Koenigsegg Jesko, small. The bottom 12 to 15 percent is the matte dark dashboard top, and just above it, outside the glass, the two red front wing crowns of the Ferrari catching the dusk sky. The interior is a near-black silhouette with no lit surfaces; no steering wheel, no instruments, no screens, no switches in frame.\nTHROUGH THE GLASS: the graphite McLaren 750S of image 4, seen in front three-quarter from its left side, about 5 m away, left of centre; the liquid silver Czinger 21C of image 5, nose toward us, about 10 m away, right of centre, backlit by the pale band of sky; behind them the cracked salt, the low mountain range and the dusk sky. The white Koenigsegg Jesko of image 6 only partly visible through the right side glass. The outside cars are the brightest things in the frame and exactly match their reference photographs. Clean windscreen, only a faint reflection.\nNo people, no hands, no text, no lettering, no number plates, no screens or interface reflections, no watermark, no sun, no orange glow, no wet ground, no tyre tracks.",
+      "seed": 6401,
+      "fal_request_id": "01a25a79-18c1-7402-a1be-64348de92958",
+      "references": [
+        {
+          "image": 1,
+          "what": "shot-1 master"
+        },
+        {
+          "image": 2,
+          "what": "row-2 crop (positions)",
+          "source_file": "assets/img/gen-menu-inv-2-zoom.jpg"
+        },
+        {
+          "image": 3,
+          "what": "Ferrari 12Cilindri interior, official (dash-top and windscreen shape only)",
+          "source": "https://ferrari.scene7.com/is/image/ferrari/b277a023-a2bb-4c38-88f4-916edda2cfba (from ferrari.com, downloaded 9 Dec 2026)"
+        },
+        {
+          "image": 4,
+          "what": "McLaren 750S",
+          "source_file": "assets/img/menu-mclaren.jpg (crop)"
+        },
+        {
+          "image": 5,
+          "what": "Czinger 21C",
+          "source_file": "assets/img/menu-czinger.jpg (crop)"
+        },
+        {
+          "image": 6,
+          "what": "Koenigsegg Jesko Absolut",
+          "source_file": "assets/img/koenigsegg-jesko-absolut.jpg"
+        }
+      ],
+      "post_processing": "Jesko rear plate and side script and a dash label softened; crop master x 516-2800, y 109-1251 (2284x1142) to bring the roof header to about 15%; grade: shot-1 channel means for the 50% blue-cast neutralisation, gamma 1.35, edge falloff max -35% recentred on the subject, darks floored at #0d0f11; bottom 18% darkened a further 40%; Lanczos to 1640x820; JPEG q80",
+      "recommended_object_position": "45% 50%",
+      "cost_usd": 0.09,
+      "cost_basis": "fal estimate_cost list price, approximate",
+      "date": "2026-12-09",
+      "synthetic": true,
+      "delivered_size": "1640x820 (2:1)",
+      "sequence": "Inventory rows 1-4: one moment on the salt flat that the camera walks into; row 1 = menu-inv-all-brands.jpg (seed 5103)",
+      "note": "Generated mood image (part of the Inventory sequence), approved by Alex for the menu; not a real event, premises or car for sale."
+    },
+    {
+      "date": "2026-12-09",
+      "synthetic": true,
+      "delivered_size": "1640x820 (2:1)",
+      "model_endpoint": "google/nano-banana-3/edit",
+      "model_input": {
+        "aspect_ratio": "21:9",
+        "resolution": "2K",
+        "output_format": "jpeg",
+        "num_images": 1,
+        "thinking_level": "high"
+      },
+      "cost_usd": 0.09,
+      "cost_basis": "fal estimate_cost list price, approximate",
+      "sequence": "Inventory rows 1-4: one moment on the salt flat that the camera walks into; row 1 = menu-inv-all-brands.jpg (seed 5103)",
+      "note": "Generated mood image (part of the Inventory sequence), approved by Alex for the menu; not a real event, premises or car for sale.",
+      "file": "gen-menu-inv-2-walk.jpg",
+      "row": "2 New inventory, 'the walk-in' (replaces the crop gen-menu-inv-2-zoom.jpg, which Alex called boring: 'prosto zoom dazhe bez smeny ugla')",
+      "content": "Low (0.5 m), close camera off the front right of the group: the graphite McLaren 750S large in the right foreground, cut by the edge; the red Ferrari 12Cilindri mid-frame, nose toward the McLaren; the green Spectre and white Jesko behind; mountains and the pale band on the horizon. The Czinger is behind the camera.",
+      "prompt": "Image 1 is the master photograph of the scene. Create a new photograph of the same moment, the same light, the same cars and colours as image 1, from a new camera position inside the group: a dry salt flat in deep blue hour about twenty minutes after sunset, no sun, cool slate-blue sky, the palest band of sky low on the horizon, blue-grey salt crust with raised polygon cracks, a low dark snowless mountain line.\nThe five cars keep exactly their places from image 1: the deep dusk-red Ferrari 12Cilindri with black roof (image 2) front-left, nose pointing right; the graphite McLaren 750S (image 3) front-centre, nose toward the original camera; the liquid silver Czinger 21C (image 4) at the right, nose pointing left, facing the Ferrari across the McLaren; the dark green Rolls-Royce Spectre (image 5) behind centre-left in profile; the white Koenigsegg Jesko Absolut (image 6) behind at the right, seen from the rear three-quarter. Every car must match its reference photograph exactly: body shape, lights, wheels, paint.\nNEW CAMERA: the photographer has walked into the group and crouched down. Lens height about 0.5 m above the salt, 45 mm lens, standing 6 to 8 m from the group, off the front-right between the Czinger and the McLaren, looking back across the group. The McLaren's front three-quarter is large in the foreground at the right and may be cut by the right edge of the frame on purpose; the red Ferrari stands mid-frame; the green Spectre and the white Jesko stand behind; the low mountains and the pale band of sky sit on a level horizon. The viewpoint and height clearly differ from image 1: this is a low, close, immersive angle, the group fills most of the wide frame, with the cracked salt texture large in the foreground.\nDaytime running lights on low, no beams, no flare. No people, no hands, no text, no lettering, no number plates, no watermark, no sun, no orange glow, no wet ground, no tyre tracks. Editorial automotive photography, low-key, natural.",
+      "seed": 7201,
+      "fal_request_id": "01a25a87-4353-7e73-8969-7e9f8f0e8045",
+      "references": [
+        {
+          "image": 1,
+          "what": "shot-1 master"
+        },
+        {
+          "image": 2,
+          "what": "Ferrari 12Cilindri",
+          "source_file": "assets/img/ferrari-12cilindri.jpg"
+        },
+        {
+          "image": 3,
+          "what": "McLaren 750S",
+          "source_file": "assets/img/menu-mclaren.jpg (crop)"
+        },
+        {
+          "image": 4,
+          "what": "Czinger 21C",
+          "source_file": "assets/img/menu-czinger.jpg (crop)"
+        },
+        {
+          "image": 5,
+          "what": "Rolls-Royce Spectre",
+          "source_file": "assets/img/rollsroyce-spectre.jpg (crop)"
+        },
+        {
+          "image": 6,
+          "what": "Koenigsegg Jesko Absolut",
+          "source_file": "assets/img/koenigsegg-jesko-absolut.jpg"
+        }
+      ],
+      "post_processing": "softened: McLaren nose badge, McLaren tyre-sidewall and wheel-centre lettering, Jesko rear plate and three scripts; crop master x 150-2774; grade: shot-1 channel means for the 50% blue-cast neutralisation, gamma 1.35, edge falloff max -35% recentred on the subject, darks floored at #0d0f11; Lanczos to 1640x820; JPEG q80",
+      "recommended_object_position": "45% 55%"
+    },
+    {
+      "date": "2026-12-09",
+      "synthetic": true,
+      "delivered_size": "1640x820 (2:1)",
+      "model_endpoint": "google/nano-banana-3/edit",
+      "model_input": {
+        "aspect_ratio": "21:9",
+        "resolution": "2K",
+        "output_format": "jpeg",
+        "num_images": 1,
+        "thinking_level": "high"
+      },
+      "cost_usd": 0.09,
+      "cost_basis": "fal estimate_cost list price, approximate",
+      "sequence": "Inventory rows 1-4: one moment on the salt flat that the camera walks into; row 1 = menu-inv-all-brands.jpg (seed 5103)",
+      "note": "Generated mood image (part of the Inventory sequence), approved by Alex for the menu; not a real event, premises or car for sale.",
+      "file": "gen-menu-inv-4-driver.jpg",
+      "row": "4 Certified inventory, 'the driver's seat' (replaces the passenger-seat gen-menu-inv-4-inside.jpg; Alex: 'hotja by so storony voditelja')",
+      "content": "From the Ferrari's driver's seat: left A-pillar as a dark band, roof header and rear-view mirror at top right, the dark top arc of the steering wheel at the foot, the red bonnet over the dash; through the glass the graphite McLaren 750S from its left and the silver Czinger 21C nose-on against the pale band.",
+      "prompt": "Image 1 is the master photograph of the scene; image 2 is a closer view of the same scene showing the car positions. Create a new photograph of the same moment, the same light, the same cars and colours as image 1: a dry salt flat in deep blue hour about twenty minutes after sunset, no sun, cool slate-blue sky, the palest band of sky low on the horizon, blue-grey salt crust with raised polygon cracks, a low dark snowless mountain line.\nVIEWPOINT: the DRIVER's seat (left seat) of the deep dusk-red Ferrari 12Cilindri from image 1, looking straight ahead out through its windscreen, eye height about 1.0 m above the salt, 35 mm lens at f/2.8 with the focus on the cars outside, horizon level. Images 3 and 4 are official Ferrari 12Cilindri interior photographs: the steering wheel and the instrument binnacle must match them exactly in shape.\nFRAMING: the top of the frame is the near-black roof header with the rear-view mirror hanging at top centre-right. The LEFT A-pillar is a dark soft band at the left side of the frame. At the bottom of the frame, out of focus and dark: only the top arc of the steering wheel rim, exactly the 12Cilindri wheel shape, and the dark hood of the instrument binnacle behind it; no screen content, no lit graphics, no legible marks. Just above the dash, outside the glass, the red front wings and bonnet of the Ferrari catching the dusk sky. The interior is a near-black silhouette, no lit surfaces.\nTHROUGH THE WINDSCREEN: the graphite McLaren 750S of image 5, seen in front three-quarter from its left side, about 5 m away, slightly left of centre; the liquid silver Czinger 21C of image 6, nose toward us, about 10 m away, right of centre, backlit by the pale band of sky; behind them the cracked salt, the low mountain range and the dusk sky. The outside cars are the brightest things in the frame, sharp, and exactly match their reference photographs. Clean windscreen, only a faint reflection.\nNo people, no hands, no text, no lettering, no number plates, no screens or interface, no watermark, no sun, no orange glow, no wet ground, no tyre tracks.",
+      "seed": 7402,
+      "fal_request_id": "01a25a87-4337-78e0-bf45-540a38470806",
+      "references": [
+        {
+          "image": 1,
+          "what": "shot-1 master"
+        },
+        {
+          "image": 2,
+          "what": "row-2 crop (positions)",
+          "source_file": "assets/img/gen-menu-inv-2-zoom.jpg"
+        },
+        {
+          "image": 3,
+          "what": "Ferrari 12Cilindri steering wheel and binnacle, official, cropped",
+          "source": "https://ferrari.scene7.com/is/image/ferrari/b277a023-a2bb-4c38-88f4-916edda2cfba (from ferrari.com)"
+        },
+        {
+          "image": 4,
+          "what": "Ferrari 12Cilindri interior, official",
+          "source": "https://ferrari.scene7.com/is/image/ferrari/b277a023-a2bb-4c38-88f4-916edda2cfba (from ferrari.com)"
+        },
+        {
+          "image": 5,
+          "what": "McLaren 750S",
+          "source_file": "assets/img/menu-mclaren.jpg (crop)"
+        },
+        {
+          "image": 6,
+          "what": "Czinger 21C",
+          "source_file": "assets/img/menu-czinger.jpg (crop)"
+        }
+      ],
+      "post_processing": "crop master x 250-2350, y 120-1170 (2100x1050); grade: shot-1 channel means for the 50% blue-cast neutralisation, gamma 1.35, edge falloff max -35% recentred on the subject, darks floored at #0d0f11; bottom 30% darkened a further 40%, top 12% a further 30%; Lanczos to 1640x820; JPEG q80",
+      "recommended_object_position": "55% 50%"
+    }
+  ]
+}

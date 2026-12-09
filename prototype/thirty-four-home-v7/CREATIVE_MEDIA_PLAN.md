@@ -2,6 +2,71 @@
 
 8 December 2026 · `prototype/thirty-four-home-v7/` · an exact copy of v6 as the client saw it (commit 8aa423f), the approved base for the client's feedback of 8 December. Everything below describes v6 until v7 changes it.
 
+## Round 3, 9 Dec 2026: one photographic world from The house down (audit fixes, not yet approved)
+
+The rule: a photograph that would not hold beside the Brands panel's studio set goes. Where nothing better exists, the page shows no photograph rather than a weak one.
+
+**Removed from the page.** The files stay on disk.
+- `kenley-exterior.jpg`, the facade with a crane behind it.
+- `kenley-workshop.jpg`, the fluorescent service bays.
+- `people-cheque.jpg`, the cheque.
+- `social/kenley-lane-aerial.jpg`, the car lot from the air.
+- `social/zt-service-team.jpg`, a group photograph at a service drive.
+- `social/rollsroyce-spectre-reel.jpg`, which rendered black.
+- Every History photograph, including the Toyota, Acura, Nissan and Honda stores, the rooftop and the 600LT, because History itself is gone (client).
+
+**New, all taken from ZT's own films.**
+- `img/kenley-interior.jpg` is The house's photograph: the Kenley Lane showroom inside (Senna on the plinth, the ring light). It is frame 4 s of `video/showroom.mp4`, 1280×720, so it is a little soft at 2×.
+- `video/craft-2.mp4` and `craft-2.webm` are the Service film trimmed to start at 5.6 s. It now opens on the painter and the coachline, not on an out-of-focus finger.
+- `video/craft-poster-2.jpg` is its sharp first frame.
+- `video/hero-poster-phone.jpg` is the hero film at 6.6 s: the car head-on and centred, whole in a portrait crop. It is shown on phones only.
+
+**Every film now has a VP9 twin.** Each `.mp4` has a `.webm` beside it, used where the browser plays VP9. The hero film is 7.5 MB as MP4 and 1.8 MB as WebM.
+
+**Waiting for the client.** The rooftop photograph under the Showrooms doors stands in until the client sends their own "Charlotte & Minneapolis" photograph; an HTML comment marks it.
+
+## Menu panel photographs (9 Dec 2026, second set, not yet approved)
+
+The panel shows one 2:1 photograph beside its list (`.mega__frame`). Credits are never shown beside a picture. The sources are kept here and in an HTML comment beside the frame.
+
+**One series for all nine.** Alex, 9 Dec 2026: "vse po odnoj priblizitelno cvetovoj palitre". The first Brands set was not one palette (night street, daylight track, studio smoke), so the second set holds one look:
+- a dark, neutral studio or a low-key night;
+- a near-black ground with a floor and a contact shadow;
+- the car as the only light mass;
+- a front or rear three-quarter view at about headlight height.
+
+Only official sources are used. A light global grade (saturation and black point) unifies the set; no car is retouched. Each file is 1640×820, JPEG at about quality 80. Mean luminance ranges from 44 to 57 across all nine.
+
+**Brands**
+
+| File | Car | Source page |
+|---|---|---|
+| `menu-czinger.jpg` | Czinger 21C V Max | https://www.czinger.com/model-21c-v-max (`vmax-hero-canon.jpg`) |
+| `menu-ferrari.jpg` | Ferrari 12Cilindri Spider, dark concrete studio | https://www.ferrari.com/en-EN/auto/ferrari-12cilindri-spider |
+| `menu-koenigsegg.jpg` | Koenigsegg CC GT, black studio | https://news.cision.com/koenigsegg/r/the-new-koenigsegg-ccgt1,c4382728 (Koenigsegg's press channel) |
+| `menu-mclaren.jpg` | McLaren 750S Le Mans, dark studio | https://cars.mclaren.press/models/mclaren-750s/photos |
+| `menu-rolls-royce.jpg` | Rolls-Royce Black Badge Spectre Series II, low-key studio | https://www.rolls-roycemotorcars.com/en_US/showroom/black-badge-spectre.html |
+
+**Inventory.** These cars come from the group's own brands, at BMW and Mercedes price level. Alex: "bratj mozhno vse mashiny, toljko s cenoj kotoryje dotjagivajut po urovnju mercedes bmw".
+
+| File | Car | Source page |
+|---|---|---|
+| `menu-inv-all.jpg` | Chevrolet Corvette ZR1X, wide studio view | https://www.chevrolet.com/performance/corvette |
+| `menu-inv-new.jpg` | Mercedes-Maybach S 680 (MAYBACH by Virgil Abloh edition) | https://www.mbusa.com/en/maybach |
+| `menu-inv-preowned.jpg` | Chevrolet Corvette ZR1X, front three-quarter | https://www.chevrolet.com/performance/corvette/zr1x |
+| `menu-inv-certified.jpg` | Chevrolet Corvette ZR1X, rear three-quarter | https://www.chevrolet.com/performance/corvette/zr1x |
+
+**Compromises**
+- Czinger publishes no dark studio photograph. This one is a night street, desaturated.
+- Koenigsegg and McLaren stand larger in the frame (about 78% and 82% of the width), because their only dark studio shots are framed tightly.
+- Rolls-Royce faces right and is the one pastel car. It is the only dark, neutral studio shot Rolls-Royce publishes.
+- Three Inventory images are one car, the ZR1X. Among BMW, Mercedes, GMC, Ford, Jeep, Nissan and Acura, the checked official sources gave no dark-studio image with room at 2:1 and a usable size; only Chevrolet and Mercedes had one.
+- The Maybach is the one warm car. Its source is small (1380 px wide), so it is slightly soft on 2× screens. Its limited-edition plate is legible.
+
+**Kept on disk, not wired.** The four generated images (fal, nano-banana-3) of a brutalist parking deck are now `menu-inv-*.gen.jpg`. Their provenance is in `menu-inv.provenance.json`, which still names them by their old file names. The first Brands set exists only in the scratchpad.
+
+The old `col-*.jpg` files stay, because the brand columns under the hero use them.
+
 ---
 
 # (v6) ZT Automotive Collection — Homepage v6

@@ -265,7 +265,8 @@ export async function mountAtlas(root, { gsap, ScrollTrigger, motion, fine }) {
   /* ---------- what the page knows: dealerships by state, showrooms by address ---------- */
   const host = root.closest('.group'), dealers = {};
   host.querySelectorAll('.group__cols dl').forEach(dl => { const k = Object.keys(NAMES).find(x => NAMES[x] === dl.querySelector('dt').textContent.trim()); dealers[k] = [...dl.querySelectorAll('dd a')].map(a => ({ n: a.firstChild.textContent.trim(), c: a.querySelector('span').textContent.trim(), u: a.href })); });
-  const doors = [...document.querySelectorAll('.doorway')].map((d, i) => ({
+  // only the two Charlotte doors belong to the NC model; the Minneapolis door (9 Dec 2026) has no place on this map yet and must not break it
+  const doors = [...document.querySelectorAll('.doorway')].filter(d => /,\s*NC\b/.test((d.querySelector('.doorway__foot span') || {}).textContent || '')).map((d, i) => ({
     id: ['kenley', 'tryon'][i], no: d.querySelector('.doorway__title span').textContent.trim(), st: d.querySelector('.doorway__title').lastChild.textContent.trim(), dir: d.querySelector('.doorway__foot a').href, zip: d.querySelector('.doorway__foot span').textContent.trim(),
     items: [...d.querySelectorAll('li')].map(li => { const a = li.querySelector('a[href^="http"]'), m = li.querySelector('.mark'), p = li.querySelector('.doorway__plain'); return { u: a.href, n: ((p ? p.textContent + ' ' : '') + a.textContent).trim().replace(/\s+/g, ' '), mark: m ? [...m.classList].find(c => c.startsWith('mark--')) : null }; }),
   }));

@@ -1,5 +1,5 @@
 /* ZT homepage v7 · everything after the approved hero.
-   Menu · films · marque columns that open in place · the house · inventory · ownership · showrooms · enquire.
+   Menu · films · marque columns that open in place · the house · inventory · service · showrooms · enquire.
    The 34° line is used where it starts or ends something; the rooms in between move on their own terms.
    Every section is complete without script and with reduced motion. */
 
@@ -13,15 +13,70 @@
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const M = Math.tan(34 * Math.PI / 180);
   const splitChars = el => { el.setAttribute('aria-label', el.textContent); el.innerHTML = [...el.textContent].map(c => `<span class="ch" aria-hidden="true"><span>${c === ' ' ? '&nbsp;' : c}</span></span>`).join(''); return $$('.ch > span', el); };
+  // a heading set in lines (Showrooms, 9 Dec 2026) keeps its lines, and each word stays whole: a line never breaks inside a word
+  const chars = t => [...t].map(c => `<span class="ch" aria-hidden="true"><span>${c}</span></span>`).join('');
+  const splitLines = el => { el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim()); $$(':scope > span', el).forEach(line => { line.innerHTML = line.textContent.trim().split(/\s+/).map(w => `<span class="w">${chars(w)}</span>`).join(' '); }); return $$('.ch > span', el); };
   const lenis = () => window.ztLenis;
+  const VP9 = !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
+  const film = url => (VP9 ? url.replace(/\.mp4(\?|$)/, '.webm$1') : url);   // every MP4 in assets/ has a .webm beside it (9 Dec 2026)
   const goTo = (y, opts) => (lenis() ? lenis().scrollTo(y, opts) : window.scrollTo({ top: typeof y === 'number' ? y : y.getBoundingClientRect().top + window.scrollY, behavior: motion ? 'smooth' : 'auto' }));
   if (motion) gsap.registerPlugin(ScrollTrigger);
 
   /* =========================== mega menu =========================== */
   const nav = $('#nav'), mega = $('#mega'), veil = $('.mega-veil'), toggle = $('.nav__toggle');
   const navLinks = $$('.nav__links a'), megaGroups = $$('.mega [data-group]');
-  const brandsBtn = $('[data-mega]');
-  let open = false, closeT;
+  // Inventory and Brands open one panel, each with its own contents (Alex, 9 Dec 2026: "mne nado odinakovij")
+  const megaBtns = $$('[data-mega]'), panels = $$('.mega [data-panel]');
+  let open = false, closeT, panel = 'brands';
+  function setPanel(name) {
+    panel = name;
+    panels.forEach(p => { p.hidden = p.dataset.panel !== name; });
+    megaBtns.forEach(b => b.setAttribute('aria-expanded', String(open && b.dataset.mega === name)));
+    if (open) activate($('.mrow', $(`[data-panel="${name}"]`, mega)), true);
+  }
+
+  /* the viewfinder: one row is always active; its photograph is cut in over the last along the slanted keys' angle (CSS does the cut) */
+  const frame = $('.mega__frame', mega), shots = frame ? $$('img', frame) : [];
+  const roomy = window.matchMedia('(min-width: 1101px)');
+  let topShot = null, zTop = 1, hoverT, shotT;
+  function showShot(id) {
+    if (!frame || getComputedStyle(frame).display === 'none') return;
+    const img = $(`[data-shot="${id}"]`, frame);
+    if (!img || img === topShot) return;
+    topShot = img;
+    img.style.zIndex = ++zTop;
+    img.classList.remove('is-in'); void img.offsetWidth; img.classList.add('is-in');
+    const done = e => {
+      if (e.target !== img) return;
+      img.removeEventListener('transitionend', done);
+      if (topShot === img) shots.forEach(o => { if (o !== img) o.classList.remove('is-in'); });   // the covered pictures go only once they are covered
+    };
+    img.addEventListener('transitionend', done);
+  }
+  function activate(row, first) {
+    if (!row || !roomy.matches) return;
+    $$('.mrow', row.parentElement).forEach(r => r.classList.toggle('is-active', r === row));
+    clearTimeout(shotT);
+    if (first) shotT = setTimeout(() => showShot(row.dataset.shot), 200);   // after the ground has begun to unroll
+    else showShot(row.dataset.shot);
+  }
+  $$('.mega .mrow').forEach(row => {
+    row.addEventListener('pointerenter', () => { clearTimeout(hoverT); hoverT = setTimeout(() => activate(row), 80); });   // a fast sweep does not flicker
+    row.addEventListener('pointerleave', () => clearTimeout(hoverT));
+    row.addEventListener('focusin', () => activate(row));
+  });
+  mega.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const mains = $$('[data-panel]:not([hidden]) .mrow__main', mega), i = mains.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const next = mains[(i + (e.key === 'ArrowDown' ? 1 : mains.length - 1)) % mains.length];
+    next.focus({ preventScroll: true });
+  });
+  // the nine photographs are fetched the first time the visitor comes near a word that opens the panel
+  let preloaded = false;
+  const preload = () => { if (preloaded) return; preloaded = true; shots.forEach(i => { i.loading = 'eager'; i.decode && i.decode().catch(() => {}); }); };
+  [...megaBtns, toggle].forEach(b => { b.addEventListener('pointerenter', preload, { once: true }); b.addEventListener('focus', preload, { once: true }); });
   function setHot(key) {
     navLinks.forEach(a => a.classList.toggle('is-hot', !!key && a === key));
     megaGroups.forEach(c => c.classList.toggle('is-hot', !!key && c.dataset.group === key.dataset.menu));
@@ -32,18 +87,32 @@
     if (v === open) return;
     open = v;
     mega.classList.toggle('is-open', v); veil.classList.toggle('is-open', v); nav.classList.toggle('is-open', v);
-    toggle.setAttribute('aria-expanded', String(v)); brandsBtn.setAttribute('aria-expanded', String(v));
+    toggle.setAttribute('aria-expanded', String(v)); megaBtns.forEach(b => b.setAttribute('aria-expanded', String(v && b.dataset.mega === panel)));
     $('.nav__toggle-label').textContent = v ? 'Close' : 'Menu';
     mega.inert = !v;
-    if (v) { mega.scrollTop = 0; lenis() && lenis().stop(); } else { setHot(null); if (!worldOpen) lenis() && lenis().start(); }
+    if (v) {
+      mega.style.setProperty('--navh', nav.offsetHeight + 'px');   // the stuck bar is shorter; the rows start under the bar as it is now
+      mega.scrollTop = 0; lenis() && lenis().stop();
+      preload(); activate($('.mrow', $(`[data-panel="${panel}"]`, mega)), true);   // every open starts on the first row
+    } else {
+      setHot(null); if (!worldOpen) lenis() && lenis().start();
+      clearTimeout(shotT);
+      setTimeout(() => { if (!open) { topShot = null; shots.forEach(o => o.classList.remove('is-in')); } }, 450);   // the next open cuts into an empty frame
+    }
   }
   mega.inert = true;
-  toggle.addEventListener('click', () => { setOpen(!open); if (open) { const f = $('a', mega); f && f.focus({ preventScroll: true }); } });
-  // the menu opens with a click on Brands, never with a hover (Alex, 25 Nov 2026). Every other link goes to its section.
-  brandsBtn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setOpen(!open, brandsBtn); if (open && e.detail === 0) { const f = $('a', mega); f && f.focus({ preventScroll: true }); } });
-  navLinks.forEach(a => { if (a !== brandsBtn) a.addEventListener('click', () => setOpen(false)); });
+  toggle.addEventListener('click', () => { if (!open) setPanel('brands'); setOpen(!open); if (open) { const f = $('a', mega); f && f.focus({ preventScroll: true }); } });
+  // the panel opens with a click on Inventory or Brands, never with a hover (Alex, 25 Nov 2026). A second click on the same word closes it;
+  // a click on the other word changes the contents in place. Every other link goes to its section.
+  megaBtns.forEach(btn => btn.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    if (open && panel === btn.dataset.mega) { setOpen(false); return; }
+    setPanel(btn.dataset.mega); setOpen(true, btn);
+    if (e.detail === 0) { const f = $('[data-panel]:not([hidden]) a', mega); f && f.focus({ preventScroll: true }); }
+  }));
+  navLinks.forEach(a => { if (!a.hasAttribute('data-mega')) a.addEventListener('click', () => setOpen(false)); });
   let opener = toggle;
-  [brandsBtn, toggle].forEach(b => b.addEventListener('click', () => { opener = b; }));
+  [...megaBtns, toggle].forEach(b => b.addEventListener('click', () => { opener = b; }));
   veil.addEventListener('click', () => setOpen(false));
   mega.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
 
@@ -70,11 +139,12 @@
   const films = {};
   let worldOpen = false;
   $$('video[data-film]').forEach(v => { films[v.dataset.film] = { el: v, wanted: motion && !mobile, inView: false }; });
+  if (mobile && films.hero) films.hero.el.poster = 'assets/video/hero-poster-phone.jpg';
   let syncFilm = function (name) {
     const f = films[name]; if (!f) return;
     const play = f.wanted && f.inView && !document.hidden && !worldOpen;
     if (play) {
-      if (f.el.dataset.src && !f.el.getAttribute('src')) f.el.src = f.el.dataset.src;
+      if (f.el.dataset.src && !f.el.getAttribute('src')) f.el.src = film(f.el.dataset.src);
       const p = f.el.play(); if (p && p.catch) p.catch(() => {});
     } else f.el.pause();
     $$(`[data-film-toggle="${name}"]`).forEach(b => { b.setAttribute('aria-pressed', String(!f.wanted)); $('span', b).textContent = f.wanted ? 'Pause film' : 'Play film'; });
@@ -102,7 +172,7 @@
     const mf = marqueFilms[heroKey];
     Object.entries(marqueFilms).forEach(([k, v]) => { if (k !== heroKey) { v.pause(); v.classList.remove('is-playing'); } });
     if (mf && heroAllowed()) {
-      if (!mf.getAttribute('src')) mf.src = mf.dataset.src;
+      if (!mf.getAttribute('src')) mf.src = film(mf.dataset.src);
       const pr = mf.play(); if (pr && pr.catch) pr.catch(() => {});
     } else if (mf) mf.pause();
     const hero = films.hero.el;
@@ -115,6 +185,10 @@
 
   // whichever film is in the bar, reduced to a 64×36 field of light, sits behind the word
   const amb = $('.hero__ambient');
+  if (amb && !(motion && !mobile)) {
+    const still = new Image(); still.src = mobile ? 'assets/video/hero-poster-phone.jpg' : 'assets/video/hero-poster.jpg?v=3';
+    still.decode().then(() => { amb.getContext('2d').drawImage(still, 0, 0, amb.width, amb.height); amb.classList.add('is-on'); }).catch(() => {});
+  }
   if (amb && films.hero && motion && !mobile) {
     const ctx = amb.getContext('2d'); let n = 0;
     gsap.ticker.add(() => {
@@ -166,7 +240,7 @@
 
     // the text of the column being left goes first
     if (prev) {
-      tl.to(lines(prev), { yPercent: 110, duration: 0.45, ease: 'power3.in', stagger: 0.03 }, 0)
+      tl.to(lines(prev), { yPercent: 125, duration: 0.45, ease: 'power3.in', stagger: 0.03 }, 0)
         .to($('.col__acts', prev), { autoAlpha: 0, y: 10, duration: 0.3, ease: 'power2.in' }, 0)
         .to($('.col__body', prev), { y: 0, duration: 0.9 }, 0.1);
     }
@@ -197,7 +271,7 @@
       const lift = Math.max(0, bodyEl.getBoundingClientRect().bottom - y0 - $('.col__open', next).getBoundingClientRect().top + (mobile ? 16 : 28));
       tl.fromTo($('img', next), { scale: 1.1 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, t0 + 0.1)
         .to($('.col__body', next), mobile ? { y: -lift, duration: 1.1 } : { y: 0, duration: 0.01 }, t0 + 0.1)
-        .fromTo(lines(next), { yPercent: 110 }, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: 0.07 }, t0 + 0.6)
+        .fromTo(lines(next), { yPercent: 125 }, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: 0.07 }, t0 + 0.6)
         .fromTo($('.col__acts', next), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out' }, t0 + 0.85);
       if (!mobile) tl.fromTo(bodyEl, { autoAlpha: 0, x: 72 }, { autoAlpha: 1, x: 0, duration: 1.0, ease: 'expo.out' }, t0 + 1.45);
     }
@@ -327,7 +401,7 @@
     // the word is Alex's own drawing (assets/the-collection.svg): it is written on from the left, once
     const hand = $('.stock__hand', stock);
     if (hand) gsap.fromTo(hand, { clipPath: 'inset(-12% 100% -12% -2%)' }, { clipPath: 'inset(-12% -2% -12% -2%)', duration: 1.7, ease: 'power2.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: stock, start: 'top 68%', once: true } });
-    else if (word) gsap.from(splitChars(word), { yPercent: 108, duration: 1.2, stagger: 0.035, ease: 'expo.out', scrollTrigger: { trigger: stock, start: 'top 68%', once: true } });
+    else if (word) gsap.from(splitChars(word), { yPercent: 135, duration: 1.2, stagger: 0.035, ease: 'expo.out', scrollTrigger: { trigger: stock, start: 'top 68%', once: true } });
     if (stock.classList.contains('is-strip')) {
       const tl = driveIn(shown.slice(0, mobile ? 2 : 4), 0.1).pause(0);
       rowTls.push(tl);
@@ -339,7 +413,7 @@
         const docked = () => innerWidth > 1200 && getComputedStyle($('.filter', stock)).display !== 'none';   // the tabs are hidden for now (1 Dec 2026)   // wide screens: the tabs stand in the navigation's row while the strip runs
         const navc = () => { if (cta) stock.style.setProperty('--navc', Math.round(10 + cta.offsetHeight / 2) + 'px'); };   // the compact (stuck) bar: 10px above its keys
         navc(); ScrollTrigger.addEventListener('refreshInit', navc);
-        gsap.to(row, { x: () => -run(), ease: 'none', scrollTrigger: { trigger: stock, start: 'top top', end: () => '+=' + run(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
+        gsap.to(row, { x: () => -run(), ease: 'none', scrollTrigger: { trigger: stock, start: () => (stock.offsetHeight < innerHeight ? 'bottom bottom' : 'top top'), end: () => '+=' + run(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });   // a strip shorter than the screen pins on its foot: no empty grey band under it (audit, 9 Dec 2026)
         ScrollTrigger.create({ trigger: stock, start: 'top 110px', end: () => '+=' + (110 + run() + 80), invalidateOnRefresh: true,
           onToggle: self => document.documentElement.classList.toggle('strip-docked', self.isActive && docked()) });
         ScrollTrigger.sort(); ScrollTrigger.refresh();   // the brands' pin (main.js) was made first but stands lower on the page: order by position
@@ -351,38 +425,6 @@
     }
   }
 
-  /* =========================== the house: history, one year at a time =========================== */
-  {
-    const past = $('.past'), nav = $('.past__nav', past), tabs = $$('button', nav), events = $$('.past__event', past);
-    const years = tabs.map(t => +t.textContent), span = years[years.length - 1] - years[0];
-    tabs.forEach((t, k) => { t.style.setProperty('--at', ((years[k] - years[0]) / span).toFixed(4)); t.style.setProperty('--i', (k / (tabs.length - 1)).toFixed(4)); t.setAttribute('aria-label', String(years[k])); });
-    const ARROW = d => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-    const year = document.createElement('p'); year.className = 'past__year'; year.setAttribute('aria-hidden', 'true'); year.innerHTML = '<span></span>';
-    const stepBox = document.createElement('div'); stepBox.className = 'past__step';
-    stepBox.innerHTML = `<button type="button" aria-label="Earlier year">${ARROW('M19 12H5M11 18l-6-6 6-6')}</button><button type="button" aria-label="Later year">${ARROW('M5 12h14M13 6l6 6-6 6')}</button>`;
-    nav.before(year, stepBox);
-    past.classList.add('is-enhanced');
-    const digits = year.firstChild, [prevB, nextB] = stepBox.children;
-    let at = tabs.findIndex(t => t.classList.contains('is-active'));
-    const show = (i, quiet) => {
-      const dir = i >= at ? 1 : -1, same = i === at; at = i;
-      tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.setAttribute('aria-pressed', String(k === i)); });
-      events.forEach((ev, k) => ev.classList.toggle('is-active', k === i));
-      prevB.disabled = i === 0; nextB.disabled = i === tabs.length - 1;
-      digits.textContent = years[i];
-      const all = $$('.past__text, .past__prints, .past__prints > *', past); gsap.killTweensOf(all); gsap.set(all, { clearProps: 'all' });   // a year left half way must not stay in sight
-      if (!motion || quiet || same) return;
-      gsap.fromTo(digits, { yPercent: 62 * dir, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: 'expo.out', overwrite: true, clearProps: 'all' });
-      gsap.fromTo($$('.past__text, .past__prints > :not(img):not(.past__plate)', events[i]), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, delay: 0.1, ease: 'power2.out', overwrite: true, clearProps: 'all' });
-      // each photograph opens along its own 34-degree edge, from the side the year came from
-      const shut = dir > 0 ? 'polygon(33.72% 0%, 33.72% 0%, 0% 100%, 0% 100%)' : 'polygon(100% 0%, 100% 0%, 66.28% 100%, 66.28% 100%)';
-      gsap.fromTo($$('.past__prints img, .past__plate', events[i]), { clipPath: shut }, { clipPath: 'polygon(33.72% 0%, 100% 0%, 66.28% 100%, 0% 100%)', duration: 0.9, stagger: 0.09, ease: 'expo.out', overwrite: true, clearProps: 'clipPath' });
-    };
-    show(at, true);
-    tabs.forEach((t, i) => { t.addEventListener('click', () => show(i)); if (fine) t.addEventListener('mouseenter', () => show(i)); t.addEventListener('focus', () => show(i)); });
-    prevB.addEventListener('click', () => { show(Math.max(0, at - 1)); if (prevB.disabled) nextB.focus(); });
-    nextB.addEventListener('click', () => { show(Math.min(tabs.length - 1, at + 1)); if (nextB.disabled) prevB.focus(); });
-  }
 
   /* =========================== beyond the showroom: the filmstrip ===========================
      The strip is a native sideways scroller (touch, trackpad, keyboard) that can also be dragged with a mouse.
@@ -407,12 +449,12 @@
       const tile = v.closest('.post');
       v.addEventListener('playing', () => v.classList.add('is-playing'));
       if (fine && motion) {
-        tile.addEventListener('mouseenter', () => { if (!v.getAttribute('src')) v.src = v.dataset.src; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); });
+        tile.addEventListener('mouseenter', () => { if (!v.getAttribute('src')) v.src = film(v.dataset.src); const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); });
         tile.addEventListener('mouseleave', () => { v.pause(); v.classList.remove('is-playing'); });
       }
     });
     if (motion) {
-      gsap.from('.beyond__head .ln > span', { yPercent: 104, duration: 1.3, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.beyond__head', start: 'top 82%', once: true } });
+      gsap.from('.beyond__head .ln > span', { yPercent: 135, duration: 1.3, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.beyond__head', start: 'top 82%', once: true } });
       // the strip arrives already travelling: a short drift tied to the page scroll, then it is the visitor's
       if (!mobile) gsap.fromTo(track, { x: () => innerWidth * 0.14 }, { x: 0, ease: 'none', scrollTrigger: { trigger: strip, start: 'top bottom', end: 'top 30%', scrub: 0.6 } });
     }
@@ -425,6 +467,10 @@
     doors.forEach(x => { const on = x === d; x.classList.toggle('is-open', on); $('.doorway__title', x).setAttribute('aria-expanded', String(on)); });
     if (mobile && hasGSAP) setTimeout(() => ScrollTrigger.refresh(), 950);
   }
+  // every door's body keeps the height of the tallest, so the numbers and streets stand at one height and the spare room falls under the foot
+  const bodies = doors.map(d => $('.doorway__body', d));
+  const fitDoors = () => { bodies.forEach(b => { b.style.minHeight = ''; }); if (mobile) return; const m = Math.max(...bodies.map(b => b.offsetHeight)); bodies.forEach(b => { b.style.minHeight = m + 'px'; }); };
+  fitDoors(); window.addEventListener('resize', fitDoors); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDoors);
   doors.forEach(d => {
     $('.doorway__title', d).addEventListener('click', () => openDoor(d));
     d.addEventListener('click', e => { if (!e.target.closest('a, button')) openDoor(d); });
@@ -444,32 +490,15 @@
 
     // the house: calm. Lines of type rise out of their own baselines; the building opens from its left edge
     // and drifts a few pixels inside its frame.
-    gsap.from('.house__head .ln > span', { yPercent: 104, duration: 1.3, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.house__head', start: 'top 82%', once: true } });
+    gsap.from('.house__head .ln > span', { yPercent: 135, duration: 1.3, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.house__head', start: 'top 82%', once: true } });
     const photo = $('.house__photo .clipbox'), pimg = $('img', photo);
     gsap.fromTo(photo, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: photo, start: 'top 86%', once: true } });
     gsap.fromTo(pimg, { yPercent: -3.5 }, { yPercent: 3.5, ease: 'none', scrollTrigger: { trigger: photo, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from('.sum .ln > span', { yPercent: 104, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.sum', start: 'top 90%', once: true } });
-    // the three lines slide to their common left edge with the scroll, each from further away
-    $$('.sum .ln').forEach((l, i) => gsap.fromTo(l, { x: () => [0.05, 0.2, 0.46][i] * window.innerWidth }, { x: 0, ease: 'power1.out', scrollTrigger: { trigger: '.sum', start: 'top 92%', end: () => `top ${[58, 50, 42][i]}%`, scrub: 0.7, invalidateOnRefresh: true } }));
 
-    // ownership: the film opens sideways from a slit
+    // service: the film opens sideways from a slit
     const slit = $('.slit');
     gsap.fromTo(slit, { '--cut': '44%' }, { '--cut': '0%', ease: 'power2.out', scrollTrigger: { trigger: '.craft', start: 'top 80%', end: mobile ? 'top 30%' : 'top 12%', scrub: 0.6 } });
 
-    // buy, sell, trade: the three verbs are set, letter by letter
-    {
-      const verbs = $$('.verb'), build = (list, trigger) => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger, start: 'top 74%', once: true } });
-        list.forEach((v, i) => {
-          const t = i * 0.16, rows = $$('p, li', v);
-          tl.from(splitChars($('h3', v)), { yPercent: 108, duration: 1.3, stagger: 0.06, ease: 'expo.out' }, 0.15 + t)
-            .fromTo(rows, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out', clearProps: 'all' }, 0.6 + t);
-        });
-        return tl;
-      };
-      if (mobile) verbs.forEach(v => build([v], v));
-      else build(verbs, '.deal__cols').fromTo('.deal__cols', { '--line': 0 }, { '--line': 1, duration: 1.4, ease: 'expo.inOut' }, 0).from(verbs.slice(1), { borderLeftColor: 'rgba(11,12,13,0)', duration: 0.8, ease: 'power2.out', clearProps: 'borderLeftColor' }, 0.5);
-    }
 
     // interlude: the bars arrive from alternating ends, the way the monogram is drawn; then the ivory faces of
     // the outer two are drawn off along the bar and the word turns from ink to light. Scrubbed, never pinned.
@@ -486,7 +515,7 @@
     }
 
     // showrooms: the two doors widen from an inset block to the full width
-    gsap.from(splitChars($('.rooms__head h2')), { yPercent: 108, duration: 1.2, stagger: 0.035, ease: 'expo.out', scrollTrigger: { trigger: '.rooms__head', start: 'top 80%', once: true } });
+    gsap.from(splitLines($('.rooms__head h2')), { yPercent: 135, duration: 1.2, stagger: 0.035, ease: 'expo.out', scrollTrigger: { trigger: '.rooms__head', start: 'top 80%', once: true } });
     if (!mobile) {
       gsap.fromTo('.doors', { clipPath: 'inset(16% 9% 0% 9%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: '.doors', start: 'top 96%', end: 'top 34%', scrub: 0.5 } });
       gsap.fromTo('.skyline img', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.skyline', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -507,7 +536,7 @@
     word.innerHTML = [...word.textContent].map(c => `<span class="ch"><span>${c}</span></span>`).join('');
     gsap.timeline({ scrollTrigger: { trigger: '.enquire', start: 'top 62%', once: true } })
       .from('.enquire__frame', { scaleX: 0, duration: 1.3, ease: 'expo.inOut', clearProps: 'transform' }, 0)
-      .from('.enquire__word .ch > span', { yPercent: 108, duration: 1.1, stagger: 0.04, ease: 'expo.out' }, 0.45);
+      .from('.enquire__word .ch > span', { yPercent: 135, duration: 1.1, stagger: 0.04, ease: 'expo.out' }, 0.45);
   }
 
   /* =========================== nav: stays; past the hero it is a compact bar ===========================
@@ -535,7 +564,7 @@
       const io = new IntersectionObserver(es => {
         if (!es.some(e => e.isIntersecting)) return;
         io.disconnect();
-        import('./map.js?v=73').then(m => m.mountAtlas(atlas, { gsap, ScrollTrigger, motion, fine })).then(a => { if (a && motion) ScrollTrigger.refresh(); }).catch(() => { /* the list stays */ });
+        import('./map.js?v=74').then(m => m.mountAtlas(atlas, { gsap, ScrollTrigger, motion, fine })).then(a => { if (a && motion) ScrollTrigger.refresh(); }).catch(() => { /* the list stays */ });
       }, { rootMargin: '1400px 0px' });
       io.observe(atlas.closest('.group'));
     }

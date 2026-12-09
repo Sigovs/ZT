@@ -2,10 +2,61 @@
 
 Figma file: https://www.figma.com/design/NkR9bvaMl2D0hUMfB6mOLv/ZT-AUTO-GROUP
 
+## Resume here (9 Dec 2026, end of day, home computer)
+
+- **Read first:** `CLAUDE.md` (the feedback log), then this block. Work in `prototype/thirty-four-home-v7/` only. Never edit v5 or v6.
+- **Run it:** `python -m http.server 4173` in the repo root, then http://127.0.0.1:4173/prototype/thirty-four-home-v7/. Current cache numbers: `v4.css?v=204`, `home.js?v=101`, `map.js?v=74`. Raise them after every css or js change.
+- **How we work:** Claude names the next change and proposes a solution. Alex approves, Claude implements, and then the next change. Visual and frontend work goes to the `designer` agent with Design DNA loaded, and to the `art-director` agent when the direction is open. The quality bar is the official ferrari.com, koenigsegg.com, mclaren.com and rolls-roycemotorcars.com.
+- **Inventory menu images:** these are now a generated salt-flat sequence of the five brands, a disclosed synthetic image made at Alex's request. All four are wired in `index.html`:
+  - All inventory: `menu-inv-all-brands.jpg`
+  - New: `gen-menu-inv-2-walk.jpg`, a walk-in at a new angle
+  - Pre-owned: `gen-menu-inv-3-detail.jpg`, the Ferrari nose in detail
+  - Certified: `gen-menu-inv-4-driver.jpg`, the view from the driver's seat
+  
+  The prompts and sources are in `assets/img/menu-inv.provenance.json`. The other `gen-*` and `menu-inv-*` files are drafts and are not wired.
+- **Map fix:** `map.js` keeps only the doors whose foot reads ", NC". The third (Minneapolis) door had crashed the map. Every door's foot text must keep the "City, ST ZIP" format.
+- **Third audit round is done and reported to Alex, with no verdict yet.** The page is 14,534 px.
+- **Six questions are still waiting for Alex's answer:**
+  1. **The house.** Replace the slogan "A national presence. / A personal approach." with the client's line, for example "In Charlotte & Minneapolis.", which is client item 11. Then wait for the client's photograph. The present Kenley interior is a soft 1280×720 frame, and the red car is cut at the edge.
+  2. **News.** Either keep the two Collection stories without the Foundation column (the Ron Carter / Alvin TX story) and the empty Events, or drop the section and move "All press" to the footer.
+  3. **Pins.** Shorten the Collection strip pin and the brands hold, about 4,200 px between them, to bring the page down to about 10k px.
+  4. **Inventory cards.** The white rounded cards from the approved v6 base: keep them or redo them.
+  5. **Footer note.** Add a line in the footer saying the menu images are generated: yes or no.
+  6. **Films.** Look for 1080p Czinger and Ferrari films: yes or no.
+- **Client list of 8 Dec, still open:**
+  - **Item 10, the map.** Show luxury locations only (NC and Minnesota), with the brand logos on the map. Minnesota is not in the map model yet.
+  - **Item 8, inventory strip.** It needs the showrooms' real car photographs.
+  - **Item 11.** Wait for the client's photograph.
+  - **Then:** the listing and detail pages.
+- **Ferrari ownership:** Twin Cities Performance Ferrari is ZT's according to the client only. Public records say Lithia bought it in 2024, so the client must confirm.
+- **Nothing is verified yet in:** Safari, a real phone, or real mouse hover.
+
 ## Start here (24 Nov 2026, end of day, Mac)
 
 - **8 Dec 2026: newest is `prototype/thirty-four-home-v7/`**, an exact copy of v6 as the client saw it (8aa423f), the approved base. The client's feedback of 8 Dec (hero text out, brand marks larger, brands beside the logo, Inventory first with a dropdown, Ownership to Service, luxury brands and locations only, "240 in stock" without Charlotte, real car photographs, Ferrari of Minnesota / Twin Cities, map with logos, "in Charlotte and Minneapolis" with their photograph, History out) goes into v7; then the listing and detail pages. v5 and v6 stay as they are. The map pin stop is still in `git stash` (not in v7).
-- 8 Dec 2026, done in v7 (pushed): hero text removed (h1 visually hidden), brand marks larger on one line with the key at the foot, no jump on a click, lift on hover; new main-nav hover (word rolls, others dim, Inquire fills ivory); Inventory first with a full-width dropdown band (approved: "eto horoshij stilj"; New / Pre-owned / Certified are PLACEHOLDERS to the strip until the listing page exists); brand marks beside the logo only on the stuck bar; on the stuck bar the wordmark becomes "ZT" (`assets/zt-short.svg`, cropped from the wordmark) and the bar is always dark. Next on the client list: Ownership to Service, Brands menu luxury only, "240 in stock", real car photos, Ferrari of Minnesota, map, national presence copy, History out; then listing and detail pages. Work one item at a time, only the one Alex names. Open: where the dropdown style goes in "our DS" (design_dna, Jarvis or Figma).
+- 8 Dec 2026, done in v7 (pushed): hero text removed (h1 visually hidden), brand marks larger on one line with the key at the foot, no jump on a click, lift on hover; new main-nav hover (word rolls, others dim, Inquire fills ivory); Inventory first with a full-width dropdown band (approved: "eto horoshij stilj"; New / Pre-owned / Certified are PLACEHOLDERS to the strip until the listing page exists); brand marks beside the logo only on the stuck bar; on the stuck bar the wordmark becomes "ZT" (`assets/zt-short.svg`, cropped from the wordmark) and the bar is always dark. 9 Dec: Ownership renamed Service everywhere (anchor `#service`); Brands menu luxury brands only, as a half-height band; Inventory and Brands open one panel with two contents (navdrop.js is no longer loaded). After Alex's 1/10 on the card grid, the panel was rebuilt with the art-director agent as a viewfinder: one large colour photograph (2:1) left, the list as large words on hairlines right, rows dividing the photograph's height, the next photograph cut in along the 34-degree line; classes `.mega__frame`, `.mega__list`, `.mrow*` (not `.row`, which the v1 rules in home.css still style). Not yet reviewed by Alex; short logo ZT + boxed A from the wordmark's own letters. Next on the client list: "240 in stock", real car photos, Ferrari of Minnesota, map, national presence copy, History out; then listing and detail pages. Work one item at a time, only the one Alex names. Open: where the dropdown style goes in "our DS" (design_dna, Jarvis or Figma). Later on 9 Dec (local, not reviewed by Alex):
+  - **Brands rows.** The ivory "View inventory" box is gone. A row is now mark, town and arrow, all on the row's vertical centre (within 0.5 px at every width). Under the pointer or keyboard focus, "Showroom ↗" (quiet) and "Inventory" (ivory, beside the arrow) appear. The whole row now opens the brand's inventory; before, it travelled to the brand column. Keyboard focus turns the row's hairline ivory. Touch screens and the Menu sheet show "Showroom ↗" all the time, and on phones it sits under the town.
+  - **Brands photographs.** There are five new official photographs, one cool low-key series (`menu-*.jpg`, sources in `CREATIVE_MEDIA_PLAN.md`). The Inventory panel has four synthetic parking-deck images (`menu-inv-*.jpg`, Alex's exception to the no-AI rule).
+  - **Desktop menu.** There is no Close button on desktop. The panel closes with a second click on its word, a click outside, or Escape. Inquire keeps its place, because the page reserves the scrollbar gutter (`scrollbar-gutter: stable`).
+  - **Ferrari of Minnesota.** It is now Twin Cities Performance Ferrari, 9191 Wayzata Blvd, Minneapolis, (763) 330-1080. It appears in the menu row ("Minneapolis"), the brand column and a third showroom door. Showrooms is now "Charlotte / and Minneapolis", with three doors at 2 : 1 : 1. Ownership is per the client only and is noted in an HTML comment.
+  - **Cut letters.** All reveal masks (`.ch`, `.ln`, `.col__open h3`, `.past__year`) now share one rule, `--mask-t/-x/-b`, and the reveals start at yPercent 135 or 125.
+  - **Still open.** The enquiry block lists no Ferrari phone yet.
+  - **Second round, later on 9 Dec:**
+    - **Menu photographs, one series.** All nine are now one dark-studio set, the car the only light mass. The Brands set was re-sourced from official press and brand sites. Inventory is now a ZR1X ×3 plus a Maybach S 680, from chevrolet.com and mbusa.com. The generated parking-deck images are kept as `menu-inv-*.gen.jpg`. Sources and compromises are in `CREATIVE_MEDIA_PLAN.md`. A generated photograph of the five brands for "All inventory" is coming from another agent.
+    - **Wayzata door.** The photograph stands at 150% of the door's height on its foot, so neither state shows the cut sign.
+    - **Showrooms heading.** It reads "Charlotte / & Minneapolis".
+    - **Big Inquire.** Its frame is a heavy ink rule of about 5 px at 1440, sitting one even 0.1em off the word's ink.
+  - **Third round, 9 Dec (audit fixes, local, not reviewed by Alex):**
+    - **Client items.** History and the "18 dealerships" figures are out. Inquire carries the Ferrari Minneapolis line, the stock line reads "240 in stock." and the stock filter says "five brands".
+    - **Shorter page.** Buy, sell, trade is now plain rows inside Service. News keeps only the Collection's own two stories. The house is dark, and one paper grey (#cacaca) is used throughout.
+    - **Photographs.** Weak operational photographs are out: the crane facade, the workshop, the cheque, the car-lot aerial, the service-drive group. The house shows the Kenley interior from the showroom film. The Service film now starts on a sharp frame, and phones get their own hero poster. Sources are in `CREATIVE_MEDIA_PLAN.md`.
+    - **Accessibility.** Reduced motion has a global rule; under it the inventory wraps into a grid and the ambient canvas shows a still. The Play key is visible on phones. Every film has a WebM twin. Targets are at least 44 px. The page has one constant visually hidden h1.
+    - **Type.** Display type is tracked at -0.035em with wider word spacing, one weight per heading. Phone numbers share one format.
+    - **Open, for Alex:**
+      - the inventory cards' Inter Tight 600;
+      - the generated Inventory menu images;
+      - 1080p brand films (not sourced);
+      - the client's own "Charlotte & Minneapolis" photograph (still awaited).
 - `git pull --ff-only`, then read `CLAUDE.md` (feedback log) and this file. Newest homepage: `prototype/thirty-four-home-v5/`. Work there; v4 and older stay as they are.
 - Live: https://sigovs.github.io/ZT/ (all versions), https://sigovs.github.io/ZT/prototype/thirty-four-home-v5/. Local: `python3 -m http.server 4173` in the project root.
 - When css or js changes, raise the `?v=` number in `index.html`, and for the map also the one in `home.js`.
