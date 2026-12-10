@@ -73,6 +73,7 @@ Rejected, do not repeat
 Standing rules
 
 - TEXT NEVER TOUCHES THE EDGE of its container: keys, fields, dropdowns, option lists, tags, panels, cards (Alex, 10 Dec 2026, after repeating it many times: "nikogda text ne dolzhen prilipatj"). There are no native `<select>` option lists in visible UI; use a custom listbox in ZT tokens with real padding. Measure it in QA at every width. Every agent brief carries this rule.
+- ACTIONS THAT END ADJACENT COLUMNS SHARE ONE LINE: same top, same bottom, same height (Alex, 10 Dec 2026, VDP contact: "podnimi knopku Send na urovenj Get directions… i zapomni eto"). Helper text never pushes a key down. Measure it (0px) at every desktop width; it does not apply once the columns stack.
 
 - ZT is an automotive group portal. The page needs the group, its people, architecture, service, buying and selling, news and community beside the cars.
 - The five marques (McLaren, Rolls-Royce, Koenigsegg, Czinger, Ferrari) stay dominant. From v7 (client, 8 Dec 2026) the Brands menu carries the luxury brands only; v5 and v6 still list every secondary brand and dealership. Source of truth: https://www.ztautogroup.com/ (content only, never a visual reference).

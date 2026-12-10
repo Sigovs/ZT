@@ -670,3 +670,67 @@ html { scroll-padding-top: calc(var(--navh, 72px) + 24px); }
 .ch--contact .contact, .vch--contact .contact { --cw: clamp(360px, 28vw, 480px); grid-template-columns: minmax(0, 1fr) var(--cw); column-gap: var(--s7); }
 @media (min-width: 2400px) { .vch--contact .contact { --cw: min(960px, 30vw); } }
 @media (max-width: 1279px) { .vch--contact .contact { grid-template-columns: minmax(0, 1fr); row-gap: var(--s7); } }
+
+/* 10 Dec 2026 · the open section's content sits on its own tone (Alex: "sdelaj na otkrytom akkordeone drugoj cvet gde lezhit
+   kontent"): one lifted step of ivory over the ink, the text inset from its edges (I6); closed sections stay on the ink.
+   The height animation reads this padding from computed style, so opening and closing stay smooth */
+.vdp .acc.is-open.is-open .acc__body,
+.vdp .acc.is-open.is-open.vsec--photos .acc__body {
+  background: rgba(239, 237, 232, .05);
+  padding: var(--s6) var(--s6) var(--s7);
+  margin-top: var(--s3);
+}
+@media (max-width: 600px) {
+  .vdp .acc.is-open.is-open .acc__body,
+  .vdp .acc.is-open.is-open.vsec--photos .acc__body { padding: var(--s5) var(--s4) var(--s6); }
+}
+
+/* ---------- 10 Dec 2026 · Contact and Related as ONE closing zone on the site's paper grey (Alex: "Contact i Related celikom
+   davaj v drugom cvete sdelajem, mozhet serij"). --paper-2 is the homepage Collection's ground, so the inventory cards stand on
+   the ground they were designed for. The band runs edge to edge (box-shadow + clip-path: no scroll width), with no ink stripe
+   between the two chapters; type flips to ink; the dealer box becomes the one ink surface, the same family as the price card.
+   Send stands on Get directions' line (standing rule I7: same top, bottom, height) ---------- */
+.vdp--classic .vdp__car > section.vch--contact,
+.vdp--classic .vdp__car > section.vch--related {
+  background: var(--paper-2); color: var(--ink);
+  box-shadow: 0 0 0 100vmax var(--paper-2); clip-path: inset(0 -100vmax);
+  border-top-color: rgba(11, 12, 13, .18);
+}
+.vdp--classic .vdp__car > section.vch--contact { padding-bottom: var(--s8); }
+.vdp--classic .vdp__car > section.vch--related { margin-top: 0; padding-bottom: var(--s8); }
+.vdp--classic { padding-bottom: 0; }
+.vch--contact .vch__title, .vch--related .vch__title { color: var(--ink); }
+
+/* the form, in ink on paper */
+.vdp .vch--contact .inline-form label > span { color: var(--ink-soft, #4a4b4d); }
+.vdp .vch--contact .inline-form input, .vdp .vch--contact .inline-form textarea { color: var(--ink); border-bottom-color: rgba(11, 12, 13, .4); }
+.vdp .vch--contact .inline-form input:focus, .vdp .vch--contact .inline-form textarea:focus { border-bottom-color: var(--ink); }
+.vdp .vch--contact .inline-form .ask__note, .vdp .vch--contact .inline-form .share__req { color: var(--ink-soft, #4a4b4d); }
+.vdp .vch--contact .inline-form .check__box { border-color: var(--ink); }
+.vdp .vch--contact .inline-form .check__box svg { stroke: var(--ivory); }
+.vdp .vch--contact .inline-form .check input:checked + .check__box { background: var(--ink); }
+.vdp .vch--contact .inline-form .check input:focus-visible + .check__box { outline-color: var(--ink); }
+.vdp .vch--contact .inline-form label.check .check__text { color: var(--ink); }
+.vdp .vch--contact .inline-form .ask__send { background: var(--ink); color: var(--ivory); min-height: 56px; }
+.vdp .vch--contact .inline-form .ask__send:hover, .vdp .vch--contact .inline-form .ask__send:focus-visible { background: #000; }
+.vdp .vch--contact .inline-form :focus-visible { outline-color: var(--ink); }
+
+/* the dealer box: the zone's one ink surface */
+.vdp .vch--contact .shop { background: var(--ink); color: var(--ivory); }
+.vdp .vch--contact .shop .shop__go { min-height: 56px; }
+
+/* Send on Get directions' line: the form ends where the box's key ends (the box's own bottom padding) */
+.vdp .vch--contact .inline-form { padding-bottom: var(--s6); }
+@media (max-width: 1279px) { .vdp .vch--contact .inline-form { padding-bottom: 0; } }
+@media (max-width: 600px) { .vdp .vch--contact .shop { padding: var(--s5); } }
+
+/* related: arrows and links in ink */
+.vch--related .rel__arrow { background: rgba(11, 12, 13, .08); color: var(--ink); }
+.vch--related .rel__arrow:hover:not(:disabled) { background: rgba(11, 12, 13, .16); }
+.vch--related .rel__arrow:focus-visible { outline-color: var(--ink); }
+.vch--related a, .vch--related .rel__all { color: var(--ink); }
+.vch--related .related__floor { background: transparent; }
+
+/* 10 Dec 2026 · the phone car bar is a slim strip at the foot: the homepage's own .cbar (the creed band) set top: 50%, which
+   turned it into a half-screen black slab over the page */
+.cbar[role="region"] { top: auto; height: auto; width: auto; }

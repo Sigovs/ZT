@@ -441,19 +441,22 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ease = 'cubic-bezier(.16, 1, .3, 1)';
   function setAcc(b, open, now) {
-    const body = $('#' + b.getAttribute('aria-controls'));
+    const body = $('#' + b.getAttribute('aria-controls')), sec = b.closest('.acc');
     b.setAttribute('aria-expanded', String(open));
-    if (RM || now) { body.hidden = !open; body.style.height = ''; return; }
+    // .is-open carries the open section's tone and padding; on close it stays on until the panel has shut, so the tone leaves
+    // with the content instead of vanishing on the click
+    if (RM || now) { body.hidden = !open; body.style.height = ''; if (sec) sec.classList.toggle('is-open', open); return; }
     body.getAnimations().forEach(a => a.cancel());
-    if (open) body.hidden = false;
+    if (open) { body.hidden = false; if (sec) sec.classList.add('is-open'); }
     // the panel's padding is part of what it takes up: it is animated with the height, so nothing is left to snap shut at the end
-    const cs = getComputedStyle(body), pt = cs.paddingTop, pb = cs.paddingBottom;
+    const cs = getComputedStyle(body), pt = cs.paddingTop, pb = cs.paddingBottom, mt = cs.marginTop;
     const h = body.getBoundingClientRect().height;
-    const full = { height: h + 'px', paddingTop: pt, paddingBottom: pb, opacity: 1 }, none = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 };
+    const full = { height: h + 'px', paddingTop: pt, paddingBottom: pb, marginTop: mt, opacity: 1 }, none = { height: '0px', paddingTop: '0px', paddingBottom: '0px', marginTop: '0px', opacity: 0 };
     body.style.overflow = 'hidden'; body.style.boxSizing = 'border-box';
     const anim = body.animate(open ? [none, full] : [full, none], { duration: Math.min(900, 380 + h * 0.25), easing: ease });
-    anim.onfinish = () => { body.style.overflow = ''; body.style.boxSizing = ''; if (!open) body.hidden = true; };
+    anim.onfinish = () => { body.style.overflow = ''; body.style.boxSizing = ''; if (!open) { body.hidden = true; if (sec) sec.classList.toggle('is-open', false); } };
   }
+  $$('.acc__btn').forEach(b => { const a = b.closest('.acc'); if (a) a.classList.toggle('is-open', b.getAttribute('aria-expanded') === 'true'); });
   $$('.acc__btn').forEach(b => b.addEventListener('click', () => setAcc(b, b.getAttribute('aria-expanded') !== 'true')));
   // the section tabs: open the section, then glide to it; the tab of the section in view is marked
   const navH = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')) || 72) + 24;
