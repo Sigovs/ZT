@@ -1397,3 +1397,13 @@ input:autofill { background-color: transparent; }
   /* the marks not playing stand at 55% here, not 35: on a phone the dim ones read as gone */
   .hero[data-hero="none"] .index__item:not(.is-active) { opacity: .55; }
 }
+
+/* Service on phones and portrait tablets (Alex, 10 Dec 2026: "SERVICE video na full screen, sticky, play by default"): the film fills the screen
+   and holds (sticky) for one screen of scroll while the line, the paragraph and the key pass over it; then the page goes on */
+@media (max-width: 900px) {
+  .craft__film { height: 200svh; }
+  .craft__screen { position: sticky; top: 0; height: 100svh; aspect-ratio: auto; max-height: none; }
+  .craft__screen .film { --pos: 58% 50%; }
+  .craft__call { top: 0; bottom: 0; }
+  .craft__film figcaption { position: absolute; bottom: calc(var(--s4) + env(safe-area-inset-bottom)); }
+}

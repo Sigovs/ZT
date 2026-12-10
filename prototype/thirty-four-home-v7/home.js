@@ -142,6 +142,8 @@
   $$('video[data-film]').forEach(v => { films[v.dataset.film] = { el: v, wanted: motion && !mobile, inView: false }; });
   // the hero's McLaren film plays on phones as well, like the other brands' films in the bar (Alex, 10 Dec 2026: "mclaren video ne igrajet na mobile"); reduced motion keeps the still
   if (films.hero && motion) films.hero.wanted = true;
+  // the Service film plays on phones too, full screen and held (Alex, 10 Dec 2026: "play by default")
+  if (films.craft && motion) films.craft.wanted = true;
   // 10 Dec 2026: the hero opens on McLaren's film. A phone held upright gets its first frame cropped for portrait; a phone on its side keeps the wide frame
   const portrait = window.matchMedia('(orientation: portrait)').matches;
   const HERO_STILL = mobile && portrait ? 'assets/video/hero-poster-mclaren-phone.jpg?v=2' : 'assets/video/hero-poster-mclaren.jpg?v=2';
