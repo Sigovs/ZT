@@ -1,0 +1,78 @@
+/* ZT homepage v7 · the showroom map, variant ?map=night (Alex, 9 Dec 2026, a brief for a compact split: "davaj poprobujem"). Over map-globe.css, loaded by map-globe.js with that parameter only.
+   One header row: the heading, and the cities as words. Under it the night earth at the left and the places at the right, halves, both from one top line.
+   Flat: no panel, no card, no logo strip, no coordinates; one hairline between two addresses. The canvas lies under the whole section and dissolves into the ground on all sides. */
+.globe--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; align-items: start; min-height: 0; padding: calc(var(--bar) + 40px) 0 clamp(96px, 12vh, 140px); row-gap: clamp(36px, 5vh, 56px); }
+.rooms .globe--split .globe__title { position: relative; left: 0; top: 0; z-index: 1; grid-area: 1 / 1; margin-left: var(--pad); min-height: 44px; display: flex; align-items: center; }
+.split__cities { grid-area: 1 / 2; position: relative; z-index: 2; display: flex; gap: clamp(28px, 2.6vw, 48px); margin-left: clamp(24px, 2.8vw, 56px); align-self: center; }
+/* a city: a word; the chosen one is brighter, heavier and carries a line the length of the word */
+.split__city { position: relative; min-height: 44px; min-width: 44px; display: grid; place-items: center; font-family: var(--display); font-weight: 400; font-size: clamp(20px, calc(24 * var(--u)), 28px); line-height: 1.1; letter-spacing: -.015em; color: var(--ivory-2); transition: color .3s var(--ease); }
+.split__city::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 2px; background: var(--ivory); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.65, 0, .2, 1); }
+.split__city:hover { color: var(--ivory); }
+.split__city:hover::after { transform: scaleX(.3); }
+.split__city[aria-pressed="true"] { color: var(--ivory); font-weight: 500; }
+.split__city[aria-pressed="true"]::after { transform: none; }
+
+.globe--split .split__details { grid-area: 2 / 2; background: none; min-height: 0; padding: 0 var(--pad) 0 clamp(24px, 2.8vw, 56px); display: block; }
+.split__details h4 { margin: -.12em 0 0 -.03em; font-family: var(--display); font-weight: 500; font-size: 56px; line-height: 1.05; letter-spacing: -.035em; color: var(--ivory); }
+.split__group { padding-top: clamp(22px, 3vh, 32px); }
+.split__group + .split__group { margin-top: clamp(22px, 3vh, 32px); border-top: 1px solid var(--rule); }
+/* one measure for the whole column; the hairline between two addresses is its width */
+.split__details .globe__swap { max-width: 640px; }
+.split__group h5 { font-family: var(--display); font-weight: 500; font-size: clamp(22px, calc(26 * var(--u)), 28px); line-height: 1.2; letter-spacing: -.02em; color: var(--ivory); }
+.split__group a { color: var(--ivory); }
+.split__group h5 a { display: inline-flex; align-items: center; min-height: 44px; }
+.split__group h5 a span { padding-bottom: 3px; background: linear-gradient(rgba(242, 240, 235, .42), rgba(242, 240, 235, .42)) 0 100% / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease); }
+.split__group h5 a:hover span { background-size: 100% 1px, 100% 1px; }
+/* a dealership is one unit: the mark, and beside it the name over the number, close enough to read as one thing; each line is still 44px to a finger */
+.split__unit { --slot: clamp(144px, 11.4vw, 176px); display: grid; grid-template-columns: var(--slot) minmax(0, 1fr); column-gap: clamp(24px, 2.2vw, 40px); align-items: center; }
+.split__slot { grid-row: 1 / 3; display: flex; align-items: center; }
+.split__unit a { grid-column: 2; justify-self: start; min-height: 44px; font-size: clamp(18px, calc(19 * var(--u)), 20px); font-weight: 500; line-height: 24px; padding: 18px 0 2px; }
+.split__unit a[href^="tel"] { font-size: clamp(16px, calc(17 * var(--u)), 18px); font-weight: 400; padding: 2px 0 18px; color: var(--ivory-2); font-variant-numeric: tabular-nums; transition: color .3s var(--ease); }
+.split__unit a[href^="tel"]:hover { color: var(--ivory); }
+.split__unit .ico { display: inline-block; width: 17px; height: 17px; margin-left: 6px; vertical-align: -3px; transition: transform .45s var(--ease); }
+.split__unit a:hover .ico { transform: translate(3px, -3px); }
+.split__logo { width: calc(var(--lw) * var(--s, 1) * 1px); background: var(--ivory); }
+.split__logo.mark--mclaren { --lw: 140; } .split__logo.mark--koenigsegg { --lw: 136; } .split__logo.mark--rr { --lw: 40; } .split__logo.mark--czinger { --lw: 92; } .split__logo.mark--ferrari { --lw: 28; }
+@media (min-width: 1600px) { .split__logo { --s: 1.18; } }
+
+@media (min-width: 1025px) {
+  /* no WebGL: the still runs under the words the same way; the mask is on the picture's own box, so the markers keep their strength */
+  .globe--split.is-still .globe__stage { -webkit-mask: none; mask: none; }
+  .globe--split.is-still .globe__still { -webkit-mask-image: linear-gradient(90deg, #000 33%, rgba(0,0,0,.9) 43%, rgba(0,0,0,.68) 51%, rgba(0,0,0,.4) 58%, rgba(0,0,0,.16) 66%, rgba(0,0,0,.04) 72%, transparent 76%), linear-gradient(#000 calc(var(--cut) * .5), rgba(0,0,0,.85) calc(var(--cut) * .64), rgba(0,0,0,.5) calc(var(--cut) * .78), rgba(0,0,0,.15) calc(var(--cut) * .9), transparent var(--cut)), linear-gradient(transparent, #000 2.6%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #000 33%, rgba(0,0,0,.9) 43%, rgba(0,0,0,.68) 51%, rgba(0,0,0,.4) 58%, rgba(0,0,0,.16) 66%, rgba(0,0,0,.04) 72%, transparent 76%), linear-gradient(#000 calc(var(--cut) * .5), rgba(0,0,0,.85) calc(var(--cut) * .64), rgba(0,0,0,.5) calc(var(--cut) * .78), rgba(0,0,0,.15) calc(var(--cut) * .9), transparent var(--cut)), linear-gradient(transparent, #000 2.6%); mask-composite: intersect; }
+}
+/* ---------- tablet and phone: heading, cities, places, then the map ---------- */
+@media (max-width: 1024px) {
+  .globe--split { display: block; padding: calc(var(--bar) + 16px) 0 0; background: var(--ink); }
+  .rooms .globe--split .globe__title { margin-left: var(--pad); }
+  .split__cities { position: sticky; top: calc(var(--bar) - 8px); z-index: 3; margin: 12px 0 0; padding: 10px var(--pad) 18px; background: linear-gradient(var(--ink) 70%, rgba(11, 12, 13, 0)); gap: 32px; }
+  .split__city { font-size: 22px; }
+  .globe--split .split__details { padding: 20px var(--pad) 0; }
+  .globe--split .globe__stage { position: relative; inset: auto; height: 62vw; margin-top: 24px; }
+}
+@media (max-width: 640px) {
+  .split__details h4 { font-size: 44px; }
+  .split__unit { --slot: 96px; column-gap: 20px; }
+  .split__unit a { font-size: 17px; }
+  .split__unit a[href^="tel"] { font-size: 16px; }
+  .split__logo { --s: .68; }
+  .split__group h5 { font-size: 22px; }
+  .globe--split .globe__stage { height: 100vw; margin-top: 16px; }
+}
+
+/* a marker out of the frame, or on its way under the words */
+.globe--split .globe__dot { transition: opacity .3s var(--ease), visibility .3s; }
+.globe--split .globe__dot.is-off { opacity: 0; visibility: hidden; }
+/* the markers: a point and its word. The chosen one has a hairline ring and the brighter word; the lights under both sink in the shader (quiet), so there is no plate */
+.globe--split .globe__dot i { position: relative; z-index: 1; width: 5px; height: 5px; background: #f3e9d8; box-shadow: none; transition: transform .45s var(--ease); }
+.globe--split .globe__dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 23px; height: 23px; margin: -11.5px 0 0 -11.5px; border: 1px solid rgba(243, 233, 216, .85); border-radius: 50%; opacity: 0; transform: scale(.4); transition: transform .6s var(--ease), opacity .6s var(--ease); }
+.globe--split .globe__dot:hover i { transform: none; }
+.globe--split .globe__dot:hover::after { opacity: .6; transform: scale(.7); }
+.globe--split .globe__dot[aria-pressed="true"] i { background: #fff6e6; box-shadow: none; transform: scale(1.5); }
+.globe--split .globe__dot[aria-pressed="true"]::after { opacity: 1; transform: none; }
+.globe--split .globe__dot b, .globe--split .globe__dot:hover b, .globe--split .globe__dot[aria-pressed="true"] b { left: 43px; padding: 0; background: none; font: 400 15px/1.2 var(--text); letter-spacing: .01em; color: var(--ivory-2); transition: color .45s var(--ease); margin-top: -1px; }
+.globe--split .globe__dot:hover b, .globe--split .globe__dot[aria-pressed="true"] b { color: var(--ivory); }
+.globe--split .globe__dot:focus-visible { box-shadow: none; outline: 1px solid var(--ivory); outline-offset: -4px; }
+.globe--split .globe__dot:focus-visible b { color: var(--ivory); }
+/* no WebGL: no shader to sink the lights, so a soft patch does it */
+.globe--split.is-still .globe__dot b { z-index: 0; }
+.globe--split.is-still .globe__dot b::before { content: ""; position: absolute; z-index: -1; inset: -20px -30px -20px -56px; background: radial-gradient(closest-side, rgba(17, 18, 19, .88) 35%, rgba(17, 18, 19, 0)); }

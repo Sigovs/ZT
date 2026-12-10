@@ -2,7 +2,16 @@
 
 Figma file: https://www.figma.com/design/NkR9bvaMl2D0hUMfB6mOLv/ZT-AUTO-GROUP
 
-## Resume here (9 Dec 2026, end of day, home computer)
+## Resume here (9 Dec 2026, evening, Mac)
+
+- **Read first:** `CLAUDE.md`, then this block. Work in `prototype/thirty-four-home-v7/` only. Cache numbers: `v4.css?v=218`, `home.js?v=147`, `map-globe.js?v=30` (number in `home.js` and `V` inside the file).
+- **The map (client item 10) is the open decision.** Variants by URL: `?map=night#network` is the one Alex worked on all evening (night globe, city selector, addresses; `map-globe.js`, `map-night.css`, `assets/map/globe/`). Also `?map=globe` (panel over the globe), `?map=p`, `?card=a|b|c|d`. No parameter still opens the first map with the ivory card, which Alex rejected ("polnaja huin ja"). Alex has not yet said to make night the default; when he does, remove the losers.
+- **In `?map=night`, on Alex's word:** both cities always visible; no photographs; each dealership's logo before its name; the address is the directions link (no "Get directions"); quiet markers, plain labels; the globe runs under the text with long seamless fades; on a switch the globe zooms out, turns and zooms in while a warm arc of light runs to the chosen city and goes out. Heading "Where to Find Us". Weak: Minneapolis has one dealership, so the right side below it is empty; the phone and tablet cameras have the older tilt.
+- **Also done today in v7:** content removed without the client's asking is back from v6 (The house, Buy/sell/trade rows, news, Beyond posts); real listing photographs in the inventory (approved: "its good"); the Service section's pinned film scroll with a new film; News columns swapped, Events and drives out; no logos in the three showroom doors; hero marks in the order McLaren, Rolls-Royce, Ferrari, Koenigsegg, Czinger (the stuck bar keeps the old order).
+- **Left on the Mac, not in git:** `assets/stock/real/orig/` (the dealers' untouched listing photographs), `v6/` (PNG export), `MOOD BOARD/map/`, `.playwright-mcp/`.
+- **Still open with the client:** item 11 (the Charlotte and Minneapolis line and photograph), then the listing and detail pages. To confirm: Ferrari Minneapolis ownership, "23 dealerships, 20 brands, 6 states", rights to the films and listing photographs; "240 in stock" is a 24 Nov count.
+
+## Earlier the same day (9 Dec 2026, home computer; superseded by the block above where they differ)
 
 - **Read first:** `CLAUDE.md` (the feedback log), then this block. Work in `prototype/thirty-four-home-v7/` only. Never edit v5 or v6.
 - **Run it:** `python -m http.server 4173` in the repo root, then http://127.0.0.1:4173/prototype/thirty-four-home-v7/. Current cache numbers: `v4.css?v=204`, `home.js?v=101`, `map.js?v=74`. Raise them after every css or js change.

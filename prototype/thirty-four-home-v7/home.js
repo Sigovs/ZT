@@ -285,7 +285,7 @@
   // menu marks: travel to the columns, then open the one that was asked for
   document.addEventListener('click', e => {
     const opener = e.target.closest('[data-open]');
-    if (!opener) return;
+    if (!opener || opener.dataset.open === 'inquire') return;   // Inquire is inquire.js's: it is not a brand column (it threw with reduced motion and on phones)
     e.preventDefault();
     const key = opener.dataset.open;
     setTimeout(() => goTo(mobile || !motion ? colOf(key) : stageEnd(), { duration: 1.2, offset: mobile ? -60 : 0 }), 60);
@@ -309,10 +309,15 @@
 
   // the cards lift, the cars drive in from the right
   function driveIn(list, stagger = 0.07) {
-    const cards = list.map(l => $(':scope > a', l)), cars = list.map(l => $('.lot__car', l)), text = list.flatMap(l => $$('.lot__id, .lot__facts', l));
+    const cards = list.map(l => $(':scope > a', l)), text = list.flatMap(l => $$('.lot__id, .lot__facts', l));
+    // v7, 9 Dec 2026: a listing photograph fills its frame, so the picture drives in inside the frame (a slight overscale
+    // keeps the frame covered); a cut-out car (v6 markup) still drives in as a whole
+    const cars = list.map(l => { const c = $('.lot__car', l); return c.classList.contains('lot__car--photo') ? $('img', c) : c; });
+    const isPhoto = c => c.tagName === 'IMG';
     return gsap.timeline()
       .fromTo(cards, { y: 46 }, { y: 0, duration: 1.2, stagger, ease: 'expo.out', clearProps: 'transform' }, 0)
-      .fromTo(cars, { x: mobile ? 40 : 90, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.25, stagger, ease: 'expo.out', clearProps: 'transform,opacity,visibility' }, 0.1)
+      .fromTo(cars, { x: i => isPhoto(cars[i]) ? 0 : (mobile ? 40 : 90), xPercent: i => isPhoto(cars[i]) ? (mobile ? 3 : 4) : 0, scale: i => isPhoto(cars[i]) ? 1.1 : 1, autoAlpha: 0 },
+        { x: 0, xPercent: 0, scale: 1, autoAlpha: 1, duration: 1.25, stagger, ease: 'expo.out', clearProps: 'transform,opacity,visibility' }, 0.1)
       .fromTo(text, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, stagger: stagger / 2, ease: 'power2.out', clearProps: 'opacity,visibility' }, 0.45);
   }
   function setLots(key) {
@@ -460,6 +465,12 @@
     }
   }
 
+  /* service: the call to book opens the Inquire panel with the subject already written, if the visitor has not written one */
+  {
+    const cta = $('.craft__cta');
+    if (cta) cta.addEventListener('click', () => { const m = $('#inquire textarea[name="message"]'); if (m && !m.value.trim()) m.value = 'I would like to schedule a service appointment.'; });
+  }
+
   /* =========================== showrooms: two doors =========================== */
   const doors = $$('[data-door]');
   function openDoor(d) {
@@ -494,10 +505,88 @@
     const photo = $('.house__photo .clipbox'), pimg = $('img', photo);
     gsap.fromTo(photo, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: photo, start: 'top 86%', once: true } });
     gsap.fromTo(pimg, { yPercent: -3.5 }, { yPercent: 3.5, ease: 'none', scrollTrigger: { trigger: photo, start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from('.sum .ln > span', { yPercent: 135, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.sum', start: 'top 90%', once: true } });
+    // the three lines slide to their common left edge with the scroll, each from further away
+    $$('.sum .ln').forEach((l, i) => gsap.fromTo(l, { x: () => [0.05, 0.2, 0.46][i] * window.innerWidth }, { x: 0, ease: 'power1.out', scrollTrigger: { trigger: '.sum', start: 'top 92%', end: () => `top ${[58, 50, 42][i]}%`, scrub: 0.7, invalidateOnRefresh: true } }));
 
-    // service: the film opens sideways from a slit
-    const slit = $('.slit');
-    gsap.fromTo(slit, { '--cut': '44%' }, { '--cut': '0%', ease: 'power2.out', scrollTrigger: { trigger: '.craft', start: 'top 80%', end: mobile ? 'top 30%' : 'top 12%', scrub: 0.6 } });
+    // service (Alex, 9 Dec 2026): the section holds; the words leave upward while the film opens from its frame to
+    // the whole screen, and the call to book arrives in the last third. Pinned and scrubbed on desktop only.
+    {
+      const craft = $('.craft'), body = $('.craft__body', craft), head = $$('.eyebrow, h2', body), rows = $('.services', body);
+      const call = $('.craft__call', craft), cta = $('.craft__cta', craft), veil = $('.craft__veil', craft), screen = $('.craft__screen', craft);
+      const navCta = $('.nav__cta');
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 901px) and (min-height: 600px)', () => {
+        craft.classList.add('is-staged');
+        const navh = () => craft.style.setProperty('--navh', Math.round(20 + (navCta ? navCta.offsetHeight : 46)) + 'px');   // the stuck bar: its key and 10px above and below
+        navh();
+        // the held screen has to carry every row; where it cannot (a short window), the section stays static
+        const room = craft.clientHeight - parseFloat(getComputedStyle(craft).paddingTop) - parseFloat(getComputedStyle(craft).paddingBottom);
+        if (body.offsetHeight > room) { craft.classList.remove('is-staged'); craft.style.removeProperty('--navh'); return; }
+        // Alex, 9 Dec 2026: "nemnogo pauzu nad" — the words leave first, completely; the frame stands alone a beat; then the film opens.
+        // Later: once the film is open, the line and the key rise into it on their own (time, not scroll); scrolling on
+        // sends them up and away first, and only then does the bare film leave. The arrival moves the line and the key,
+        // the scrubbed exit moves their wrapper, so a fast scroll during the arrival never makes either one jump.
+        // The timeline is written in screen heights of scroll, so the scrub maps one unit to one screen.
+        const T = 1.66;                                // the pin's length in screen heights
+        const OPEN = 1.008, EXIT = 1.31;               // the film is fully open; the call starts to leave
+        const parts = [...call.children];
+        let shown = false;
+        const gate = () => craft.classList.toggle('is-called', shown && tl.time() < EXIT);
+        const arrive = gsap.timeline({ paused: true, onComplete: () => { shown = true; gate(); }, onReverseComplete: gate })
+          .fromTo(parts, { opacity: 0, y: 56 }, { opacity: 1, y: 0, duration: 1.05, stagger: 0.12, ease: 'expo.out', immediateRender: false });
+        const tl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: craft, start: 'top top', end: () => '+=' + Math.round(innerHeight * T), pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onRefreshInit: navh },
+          onUpdate: () => {
+            const t = tl.time();
+            if (t >= OPEN - 0.01 && (arrive.reversed() || arrive.progress() === 0)) { arrive.timeScale(1).play(); }   // reached the open film: the call rises in
+            else if (t < OPEN - 0.1 && !arrive.reversed() && arrive.progress() > 0) { shown = false; arrive.timeScale(1.8).reverse(); }   // the film closes again: it sinks back, ready to rise again
+            gate();
+          }
+        });
+        tl.to(head, { y: () => -innerHeight * 0.32, duration: 0.364 }, 0)                       // 0–0.39: the words rise and are gone
+          .to(head, { opacity: 0, duration: 0.28, ease: 'power1.in' }, 0.056)
+          .to(rows, { y: () => -innerHeight * 0.4, duration: 0.364 }, 0.028)
+          .to(rows, { opacity: 0, duration: 0.28, ease: 'power1.in' }, 0.112)
+          // 0.39–0.53: the frame alone, still in its place
+          .to(craft, { '--open': 1, duration: 0.476, ease: 'power2.inOut' }, 0.532)              // 0.53–1.01: the film opens
+          .to(veil, { opacity: 1, duration: 0.35 }, 0.7)                                         // 0.70–1.05: the scrim
+          // 1.01–1.31: the call rises in on its own and stands
+          .fromTo(call, { y: 0, opacity: 1 }, { y: () => -innerHeight * 0.22, duration: 0.2, ease: 'power1.in', immediateRender: false }, EXIT)   // 1.31–1.51: it rises and is gone
+          .to(call, { opacity: 0, duration: 0.15, ease: 'power1.in' }, EXIT + 0.02)
+          .to({}, { duration: 0.15 }, EXIT + 0.2);                                               // 1.51–1.66: the bare film, then the page goes on
+        const st = tl.scrollTrigger;
+        // keyboard: a row taken in focus brings the words back; the key taken in focus brings the middle of the hold
+        const toRows = () => { if (st.progress > 0.03) goTo(st.start, { duration: 0.9 }); };
+        const toCall = () => { if (!craft.classList.contains('is-called')) goTo(st.start + (st.end - st.start) * (((OPEN + EXIT) / 2) / T), { duration: 0.9 }); };
+        body.addEventListener('focusin', toRows); cta.addEventListener('focus', toCall);
+        return () => {
+          body.removeEventListener('focusin', toRows); cta.removeEventListener('focus', toCall);
+          arrive.kill(); gsap.set(parts, { clearProps: 'opacity,transform' }); craft.classList.remove('is-staged', 'is-called'); craft.style.removeProperty('--navh'); craft.style.removeProperty('--open');
+        };
+      });
+      // phones: no hold. The film widens to the full bleed as it arrives and the call rises once over it
+      mm.add('(max-width: 900px)', () => {
+        gsap.fromTo(screen, { clipPath: 'inset(0% 6% 0% 6%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: screen, start: 'top 96%', end: 'top 40%', scrub: 0.6 } });
+        gsap.from(call.children, { opacity: 0, y: 24, duration: 1.1, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: screen, start: 'top 55%', once: true } });
+      });
+    }
+
+    // buy, sell, trade: the three verbs are set, letter by letter
+    {
+      const verbs = $$('.verb'), build = (list, trigger) => {
+        const tl = gsap.timeline({ scrollTrigger: { trigger, start: 'top 74%', once: true } });
+        list.forEach((v, i) => {
+          const t = i * 0.16, rows = $$('p, li', v);
+          tl.from(splitChars($('h3', v)), { yPercent: 135, duration: 1.3, stagger: 0.06, ease: 'expo.out' }, 0.15 + t)
+            .fromTo(rows, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out', clearProps: 'all' }, 0.6 + t);
+        });
+        return tl;
+      };
+      if (mobile) verbs.forEach(v => build([v], v));
+      else build(verbs, '.deal__cols').fromTo('.deal__cols', { '--line': 0 }, { '--line': 1, duration: 1.4, ease: 'expo.inOut' }, 0).from(verbs.slice(1), { borderLeftColor: 'rgba(11,12,13,0)', duration: 0.8, ease: 'power2.out', clearProps: 'borderLeftColor' }, 0.5);
+    }
 
 
     // interlude: the bars arrive from alternating ends, the way the monogram is drawn; then the ivory faces of
@@ -557,17 +646,17 @@
     update();
   }
 
-  /* =========================== the atlas: a 3D model of the five states, fetched when its block comes near =========================== */
+  /* =========================== the atlas: the lower 48 drawn flat (map.js), fetched when its block comes near =========================== */
   {
     const atlas = $('[data-atlas]');
     if (atlas && hasGSAP && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => {
         if (!es.some(e => e.isIntersecting)) return;
         io.disconnect();
-        import('./map.js?v=74').then(m => m.mountAtlas(atlas, { gsap, ScrollTrigger, motion, fine })).then(a => { if (a && motion) ScrollTrigger.refresh(); }).catch(() => { /* the list stays */ });
+        import(/[?&]map=(globe|night)\b/.test(location.search) ? './map-globe.js?v=30' : './map.js?v=92').then(m => m.mountAtlas(atlas, { gsap, ScrollTrigger, motion, fine })).then(a => { if (a && motion) ScrollTrigger.refresh(); }).catch(() => atlas.closest('.group').classList.add('no-atlas'));   // no map: the list
       }, { rootMargin: '1400px 0px' });
       io.observe(atlas.closest('.group'));
-    }
+    } else if (atlas) atlas.closest('.group').classList.add('no-atlas');
   }
 
   /* fonts and late images change measurements */

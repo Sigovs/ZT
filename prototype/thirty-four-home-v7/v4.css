@@ -1087,26 +1087,6 @@ html.lenis.lenis-stopped { overflow: hidden; }
 /* one paper tone, the Collection's approved grey (v6 base); the near-identical #dfdfdf is retired */
 :root { --paper: #cacaca; --paper-2: #cacaca; }
 
-/* the house goes dark: four ground changes down the page (dark, the Collection's grey, dark, Inquire's paper) */
-.house { background: var(--ink); color: var(--ivory); }
-.house .eyebrow { color: var(--ivory-3); }
-.house .more--ink { color: var(--ivory); }
-.house figcaption { color: var(--ivory-3); }
-.house__say p { color: var(--ivory-2); }
-
-/* Buy, sell, trade, folded into Service as plain rows (no giant words); every real link kept */
-.trade { margin-top: calc(80 * var(--u) + 16px); scroll-margin-top: 110px; }
-.trade .eyebrow { margin-bottom: var(--s3); color: var(--ivory-3); }
-.trade__rows { list-style: none; border-top: 1px solid var(--ivory); }
-.trade__rows li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 20px; align-items: center; gap: var(--s5); min-height: max(60px, calc(80 * var(--u))); padding: var(--s2) 0; border-bottom: 1px solid var(--rule); }
-.trade__rows b { font-family: var(--display); font-weight: 500; font-size: max(18px, calc(24 * var(--u))); line-height: 1.15; letter-spacing: -.015em; }
-.trade__rows li > span { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 0 var(--s5); }   /* on the services' second column */
-.trade__rows a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: max(14px, calc(15 * var(--u))); color: var(--ivory-2); transition: color .3s var(--ease); }
-.trade__rows a .ico { width: 14px; height: 14px; transition: transform .5s var(--ease); }
-.trade__rows a:hover, .trade__rows a:focus-visible { color: var(--ivory); }
-.trade__rows a:hover .ico, .trade__rows a:focus-visible .ico { transform: translate(3px, -3px); }
-@media (max-width: 600px) { .trade__rows li { grid-template-columns: 1fr; gap: 0; padding: var(--s3) 0; } .trade__rows li > span { grid-column: 1; } }
-
 /* the three bars: where the film does not play by itself (phones, touch, reduced motion) its Play key is in sight */
 @media (max-width: 900px), (hover: none), (prefers-reduced-motion: reduce) {
   .creed__foot { opacity: 1 !important; pointer-events: auto; }
@@ -1117,8 +1097,7 @@ a[href^="tel:"]:not(.enquire__cta), .tel { white-space: nowrap; letter-spacing: 
 
 /* display type above 90px: optical tracking, not a new voice (-.05 to -.065em read "Anational"); a touch of word space */
 .house__head h2, .craft__body h2, .rooms__head h2, .beyond__head h2, .doorway__title span, .enquire__cta, .cbar b { letter-spacing: -.035em; word-spacing: .08em; }
-.house__head .ln--b, .beyond__head .ln--b { font-weight: inherit; letter-spacing: inherit; }   /* the bold/light tagline pairs are retired: one weight per heading */
-.trade__rows b, .services b { font-weight: 500; }
+.services b { font-weight: 500; }
 /* the Inquire frame was measured at -.065em: at -.035em the word's ink stands .046em inside its box on the right (re-measured) */
 .enquire__frame { right: calc(-.054em - var(--bw)); }
 
@@ -1173,3 +1152,126 @@ a[href^="tel:"]:not(.enquire__cta), .tel { white-space: nowrap; letter-spacing: 
 @media (min-width: 901px) {
   .doorway.is-open .doorway__body ul, .doorway.is-open .doorway__foot { transition: opacity .35s var(--ease) .1s, transform .5s var(--ease) .1s, visibility 0s; }
 }
+
+/* ---------- v7, 9 Dec 2026, client item 8 ("needs to show their actual car images otherwise they feel it's false advertising"):
+   every card shows the showroom's own listing photograph of that car, uncut, studio and floor kept. One frame for all:
+   3:2, the listing camera's own format (1920 x 1280), so nothing of the dealer's frame is cropped and every car stands whole.
+   The photograph fills the card's top edge to edge; per-image framing through --pos. The cut-out rules above stay for v6. ---------- */
+.lot__car--photo { aspect-ratio: 3 / 2; overflow: hidden; background: #e9e9e7; will-change: auto; }
+.lot__car--photo img { position: absolute; inset: 0; left: 0; top: 0; width: 100%; height: 100%; max-width: none; margin: 0; aspect-ratio: auto; object-fit: cover; object-position: var(--pos, 50% 50%); transform: none; transform-origin: 50% 50%; translate: 0 0; transition: translate .55s cubic-bezier(.16, 1, .3, 1); }
+/* the photograph meets the card's text on a hairline, as a print meets its mount */
+.lot__car--photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(11, 12, 13, .08); pointer-events: none; }
+/* the three discs now stand on a photograph's pale wall: a faint shadow keeps their edge */
+.lot:has(.lot__car--photo) .lot__tools > * { box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 2px 8px -2px rgba(0, 0, 0, .12); }
+/* hover: the text rises and the slim key comes up from the foot, as approved in v6. A whole photograph cannot rise into the
+   card's top edge without cutting roofs and wings, so its frame gives way from below instead: the foot closes by the text's
+   rise (--rise) while the picture moves up by half of it, trimming only wall and floor, never the car. On the narrow cards
+   (300-385 px, laptops) the key is a little slimmer so the rise is 40 px: the frame then still keeps 10%-90% of its height,
+   which holds every car of the set whole (the tight Rolls-Royce frames run from 11% to 88%). */
+.stock.is-strip .lot:has(.lot__car--photo) { --rise: 56px; }
+@media (min-width: 901px) and (max-width: 1429px) {
+  .stock.is-strip .lot:has(.lot__car--photo) { --rise: 40px; }
+  .stock.is-strip .lot:has(.lot__car--photo) .lot__go { height: 40px; bottom: 12px; }
+}
+.stock.is-strip .lot__car--photo { transition: clip-path .55s cubic-bezier(.16, 1, .3, 1); clip-path: inset(0 0 0 0); }
+.stock.is-strip .lot > a:focus-visible .lot__car--photo { clip-path: inset(0 0 var(--rise) 0); transform: none; }
+.stock.is-strip .lot > a:focus-visible .lot__car--photo img { translate: 0 calc(var(--rise) * -.5); }
+.stock.is-strip .lot:has(.lot__car--photo) > a:focus-visible .lot__body { transform: translateY(calc(var(--rise) * -1)); }
+@media (hover: hover) and (pointer: fine) {
+  .stock.is-strip .lot:hover > a .lot__car--photo { transform: none; clip-path: inset(0 0 var(--rise) 0); }
+  .stock.is-strip .lot:hover > a .lot__car--photo img { transform: none; translate: 0 calc(var(--rise) * -.5); }
+  .stock.is-strip .lot:has(.lot__car--photo):hover > a .lot__body { transform: translateY(calc(var(--rise) * -1)); }
+}
+.rm .lot__car--photo, .rm .lot__car--photo img { transition: none !important; }
+.rm .lot:hover > a .lot__car--photo img { transform: none; }
+/* the reduced-motion grid has narrow cards (about 300 px) at every width: the slim key and the 40 px rise there too */
+@media (min-width: 901px) {
+  .rm .stock.is-strip .lot:has(.lot__car--photo) { --rise: 40px; }
+  .rm .stock.is-strip .lot:has(.lot__car--photo) .lot__go { height: 40px; bottom: 12px; }
+}
+
+/* =====================================================================
+   5 · Service (Alex, 9 Dec 2026): the workshop photograph is gone. The services, then the film opens to the
+   whole screen and one call to book stands in its centre.
+   Static (no script, reduced motion, phones): the rows, then the film full width with the call over it.
+   .is-staged (home.js, desktop with motion): one screen held by a pin. The frame is a clip of a full-screen film,
+   so opening it is one property, --open 0 → 1; the words leave upward while it opens.
+   ===================================================================== */
+.craft { display: block; max-width: none; padding: var(--sec) 0 0; gap: 0; background: var(--ink); }
+.craft__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: calc(120 * var(--u)); align-items: start; padding-inline: var(--pad); }
+.craft__body .eyebrow { grid-column: 1; grid-row: 1; }
+.craft__body h2 { grid-column: 1; grid-row: 2; }
+.craft__body .services { grid-column: 2; grid-row: 2; margin-top: 0; }
+.craft__film { position: relative; top: auto; margin: calc(120 * var(--u)) 0 0; }
+.craft__screen { position: relative; display: block; height: min(100svh, 56.25vw); overflow: hidden; background: var(--ink-2); }
+.craft__screen .film { position: absolute; inset: 0; --pos: 50% 50%; }
+/* the scrim lives with the film, not behind the type: a centred field for the call, a foot for the film control */
+.craft__veil { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 46% at 50% 53%, rgba(11, 12, 13, .72), rgba(11, 12, 13, .36) 100%),
+    linear-gradient(to top, rgba(11, 12, 13, .62), rgba(11, 12, 13, 0) 22%); }
+.craft__call { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s6); padding: var(--pad); text-align: center; pointer-events: none; }
+.craft__line { font-family: var(--display); font-weight: 600; font-size: clamp(40px, calc(112 * var(--u)), 134px); line-height: 1; letter-spacing: -.045em; color: var(--ivory); text-wrap: balance; }
+.craft__cta { position: relative; display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--s6); font-weight: 500; font-size: max(15px, calc(17 * var(--u))); color: var(--ivory); background: rgba(11, 12, 13, .3); box-shadow: inset 0 0 0 1px var(--ivory); isolation: isolate; overflow: hidden; pointer-events: auto; transition: color .4s var(--ease); }
+.craft__cta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ivory); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .55s cubic-bezier(.16, 1, .3, 1); }
+.craft__cta:hover, .craft__cta:focus-visible { color: var(--ink); }
+.craft__cta:hover::after, .craft__cta:focus-visible::after { transform: scaleY(1); }
+.craft__cta:hover .roll > span, .craft__cta:focus-visible .roll > span { transform: translateY(-1.25em); }
+.craft__cta:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px; }
+.craft__film figcaption { position: absolute; z-index: 3; left: var(--pad); bottom: var(--s4); margin: 0; display: block; }
+.craft__film .vbtn { color: var(--ivory); }
+@media (prefers-reduced-motion: reduce) {
+  .craft__cta, .craft__cta::after, .craft__cta .roll > span { transition: none; }
+  .craft__cta:hover .roll > span, .craft__cta:focus-visible .roll > span { transform: none; }
+}
+
+/* desktop with motion: one held screen */
+.craft.is-staged {
+  --navh: 66px;                                             /* replaced by the stuck bar's measured height (home.js) */
+  --gap: calc(120 * var(--u));
+  --ft: calc(var(--navh) + var(--s7));                      /* the frame's top: under the bar, with air */
+  --fb: calc(var(--s4) + 44px + var(--s3));                 /* the frame's foot: room for the film control under it */
+  --open: 0;
+  position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gap);
+  height: 100vh; padding: var(--ft) var(--pad) var(--fb); overflow: hidden;
+}
+.craft.is-staged .craft__body { grid-column: 2; grid-row: 1; display: block; position: relative; z-index: 1; padding: 0; align-self: start; }
+.craft.is-staged .craft__body h2 { margin-top: var(--s4); font-size: max(42px, min(clamp(42px, calc(132 * var(--u)), 158px), 12.5vh)); }
+.craft.is-staged .services { margin-top: max(var(--s6), min(calc(88 * var(--u)), 6vh)); }
+.craft.is-staged .services a { min-height: max(56px, min(calc(104 * var(--u)), 8vh)); }
+.craft.is-staged .craft__film { grid-column: 1; grid-row: 1; position: static; margin: 0; }
+.craft.is-staged .craft__screen { position: absolute; inset: 0; height: auto; z-index: 0;
+  clip-path: inset(
+    calc(var(--ft) * (1 - var(--open)))
+    calc((100% - var(--pad) - (100% - 2 * var(--pad) - var(--gap)) * 5 / 12) * (1 - var(--open)))
+    calc(var(--fb) * (1 - var(--open)))
+    calc(var(--pad) * (1 - var(--open)))); }
+.craft.is-staged .craft__veil { opacity: 0; }
+.craft.is-staged .craft__call { padding-top: calc(var(--navh) + var(--pad)); }
+.craft.is-staged .craft__call > * { opacity: 0; }   /* the line and the key arrive on their own once the film is open (home.js) */
+.craft.is-staged:not(.is-called) .craft__cta { pointer-events: none; }
+
+@media (max-width: 900px) {
+  .craft { padding: var(--sec) 0 0; }
+  .craft__body { display: block; }
+  .craft__body h2 { font-size: 15.5vw; }
+  .craft__body .services { margin-top: var(--s6); }
+  .craft__film { margin: var(--s8) 0 0; padding: 0; }
+  .craft__film figcaption { padding: 0; left: var(--pad); bottom: var(--s3); flex-direction: row; }
+  .craft__screen { height: auto; aspect-ratio: 4 / 5; max-height: 84svh; }
+  .craft__screen .film { --pos: 62% 50%; }
+  .craft__veil { background:
+    radial-gradient(ellipse 72% 42% at 50% 50%, rgba(11, 12, 13, .72), rgba(11, 12, 13, .36) 100%),
+    linear-gradient(to top, rgba(11, 12, 13, .66), rgba(11, 12, 13, 0) 24%); }
+  .craft__line { font-size: clamp(40px, 11vw, 72px); }
+  .craft__call { gap: var(--s5); }
+}
+
+/* News and Events (Alex, 9 Dec 2026: "pomenjaj mestami featured article i archive"): the Community feature stands left, the press list right */
+@media (min-width: 1101px) {
+  .journal__side { grid-column: 1 / 5; grid-row: 2; }
+  .press { grid-column: 6 / 13; grid-row: 2; }
+}
+
+/* Showroom doors: no brand marks (Alex, 9 Dec 2026); the names start on the street's left edge */
+@media (min-width: 901px) { .doorway__body li { grid-template-columns: minmax(0, 1fr) auto; } }
