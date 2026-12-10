@@ -197,3 +197,16 @@
 }
 @media (prefers-reduced-motion: reduce) { .globe * { transition: none !important; } .split__city:not([aria-pressed="true"]):hover .roll > span { transform: none; } }
 .rm .globe * { transition: none !important; }
+
+/* ---------- tablet and phone (Alex, 10 Dec 2026: "tut nado globus chtobi bil dinamichnij i ne bilo etogo GAP"):
+   the earth stands right under the city keys, so a switch is seen turning and zooming; the places follow it.
+   The two cities no longer share one cell: the panel is as tall as the chosen city, so Minneapolis leaves no empty room ---------- */
+@media (max-width: 1024px) {
+  .globe { display: flex; flex-direction: column; }
+  .split__cities { order: 1; }
+  .globe__stage { order: 2; align-self: stretch; width: 100%; margin-top: 0; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 66%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 66%, transparent); }   /* no cut edge: the earth dissolves into the ground above and below */
+  .split__details { order: 3; align-self: stretch; padding-top: 8px; padding-bottom: var(--s7); }
+  .globe__swap { position: relative; }
+  .globe__swap > * { grid-area: auto; }
+  .globe__swap > :not(.is-on) { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+}
