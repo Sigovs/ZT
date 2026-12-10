@@ -2,7 +2,14 @@
 
 Figma file: https://www.figma.com/design/NkR9bvaMl2D0hUMfB6mOLv/ZT-AUTO-GROUP
 
-## Resume here (9 Dec 2026, evening, Mac)
+## Resume here (10 Dec 2026, night; last commit 102c67e, live on sigovs.github.io/ZT/prototype/thirty-four-home-v7/)
+
+- **Client's second list of 10 Dec is done** ("Otherwise everything else looks good"): brand marks in the header from the top on desktop and tablet (not on phones, Alex's call), "In Charlotte and Minneapolis." as the house heading's third line, "Ferrari Minneapolis" for the dealership, SRP Year and Price as ticked lists with counts (sliders removed; the unfinished From/To version is only in the session scratchpad, rejected).
+- **Phone pass by Alex, same night:** hero marks on two centred lines (McLaren, Koenigsegg / Rolls-Royce, Ferrari, Czinger) at 1.55x, 64px above full-width keys, dark gradient under them, dim marks at 55%; Inventory is the primary hero key everywhere; swipe/drag steps the hero films; McLaren's film plays on phones (so the films autoplay there too); in-page jumps land under the sticky bar; showroom doors animate; map globe under the city keys, panel as tall as the chosen city; Service film full screen and sticky; the large Inquire opens the form.
+- **Service, desktop and phone:** the opened film stays and Buy, sell, trade slides over it (desktop pin + one screen, `OVER` in home.js; phone track 300svh with `.deal` at -100svh).
+- **Still owed:** a very short note to the client in Alex's own voice ("I", not "we"): the logos twice on the first screen; on phones kept in the hero only. Not checked on a real phone (Chrome emulation only). Bar widths 768–1024 for the new map layout not reviewed.
+
+## Earlier (9 Dec 2026, evening, Mac)
 
 - **10 Dec 2026, late: VDP final polish pushed.** About is open by default and Finance closed at every width. One zone gap (`--zone` = s8). The price card has one strong Inquire key. Related shows whole cards only (3 across, 4 from 1920). Headings sit 32px under their rules. The price card and the dealer box share one column. Every car has its listing's 10-frame gallery in `assets/stock/real/<slug>/g-NN-<w>.webp`; the dealer originals stay local. Open: whether the Senna 'description' (the dealer's lease and warranty lines) stays; the SRP card restyle; a design-critic and gates run on the VDP.
 
