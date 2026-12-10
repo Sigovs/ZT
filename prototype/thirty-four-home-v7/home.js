@@ -129,7 +129,8 @@
     if (t === null || t === undefined) return;
     e.preventDefault();
     if (a.dataset.filter) applyFilter(a.dataset.filter);
-    setTimeout(() => goTo(t, { duration: 1.2 }), 60);   // after the menu has released the scroll
+    // a section lands under the bar, not behind it (phone, 10 Dec 2026: the Collection's word was hidden by the header); a pinned stage's end is a number and lands as it is
+    setTimeout(() => goTo(t, { duration: 1.2, offset: typeof t === 'number' ? 0 : -nav.offsetHeight }), 60);   // after the menu has released the scroll
   });
 
   /* =========================== films ===========================
