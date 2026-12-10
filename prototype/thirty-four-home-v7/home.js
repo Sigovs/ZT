@@ -528,18 +528,19 @@
       const navCta = $('.nav__cta');
       const mm = gsap.matchMedia();
       mm.add('(min-width: 901px) and (min-height: 600px)', () => {
-        craft.classList.add('is-staged');
+        craft.classList.add('is-staged'); document.documentElement.classList.add('craft-held');
         const navh = () => craft.style.setProperty('--navh', Math.round(20 + (navCta ? navCta.offsetHeight : 46)) + 'px');   // the stuck bar: its key and 10px above and below
         navh();
         // the held screen has to carry every row; where it cannot (a short window), the section stays static
         const room = craft.clientHeight - parseFloat(getComputedStyle(craft).paddingTop) - parseFloat(getComputedStyle(craft).paddingBottom);
-        if (body.offsetHeight > room) { craft.classList.remove('is-staged'); craft.style.removeProperty('--navh'); return; }
+        if (body.offsetHeight > room) { craft.classList.remove('is-staged'); document.documentElement.classList.remove('craft-held'); craft.style.removeProperty('--navh'); return; }
         // Alex, 9 Dec 2026: "nemnogo pauzu nad" — the words leave first, completely; the frame stands alone a beat; then the film opens.
         // Later: once the film is open, the line and the key rise into it on their own (time, not scroll); scrolling on
         // sends them up and away first, and only then does the bare film leave. The arrival moves the line and the key,
         // the scrubbed exit moves their wrapper, so a fast scroll during the arrival never makes either one jump.
         // The timeline is written in screen heights of scroll, so the scrub maps one unit to one screen.
-        const T = 1.66;                                // the pin's length in screen heights
+        const T = 1.66;                                // the staged part's length in screen heights
+        const OVER = 1;                                // then the open film holds one more screen while Buy, sell, trade slides over it (Alex, 10 Dec 2026)
         const OPEN = 1.008, EXIT = 1.31;               // the film is fully open; the call starts to leave
         const parts = [...call.children];
         let shown = false;
@@ -548,7 +549,7 @@
           .fromTo(parts, { opacity: 0, y: 56 }, { opacity: 1, y: 0, duration: 1.05, stagger: 0.12, ease: 'expo.out', immediateRender: false });
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: craft, start: 'top top', end: () => '+=' + Math.round(innerHeight * T), pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onRefreshInit: navh },
+          scrollTrigger: { trigger: craft, start: 'top top', end: () => '+=' + Math.round(innerHeight * (T + OVER)), pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onRefreshInit: navh },
           onUpdate: () => {
             const t = tl.time();
             if (t >= OPEN - 0.01 && (arrive.reversed() || arrive.progress() === 0)) { arrive.timeScale(1).play(); }   // reached the open film: the call rises in
@@ -566,15 +567,15 @@
           // 1.01–1.31: the call rises in on its own and stands
           .fromTo(call, { y: 0, opacity: 1 }, { y: () => -innerHeight * 0.22, duration: 0.2, ease: 'power1.in', immediateRender: false }, EXIT)   // 1.31–1.51: it rises and is gone
           .to(call, { opacity: 0, duration: 0.15, ease: 'power1.in' }, EXIT + 0.02)
-          .to({}, { duration: 0.15 }, EXIT + 0.2);                                               // 1.51–1.66: the bare film, then the page goes on
+          .to({}, { duration: 0.15 + OVER }, EXIT + 0.2);                                        // 1.51–2.66: the bare film; in its last screen the next section covers it
         const st = tl.scrollTrigger;
         // keyboard: a row taken in focus brings the words back; the key taken in focus brings the middle of the hold
         const toRows = () => { if (st.progress > 0.03) goTo(st.start, { duration: 0.9 }); };
-        const toCall = () => { if (!craft.classList.contains('is-called')) goTo(st.start + (st.end - st.start) * (((OPEN + EXIT) / 2) / T), { duration: 0.9 }); };
+        const toCall = () => { if (!craft.classList.contains('is-called')) goTo(st.start + (st.end - st.start) * (((OPEN + EXIT) / 2) / (T + OVER)), { duration: 0.9 }); };
         body.addEventListener('focusin', toRows); cta.addEventListener('focus', toCall);
         return () => {
           body.removeEventListener('focusin', toRows); cta.removeEventListener('focus', toCall);
-          arrive.kill(); gsap.set(parts, { clearProps: 'opacity,transform' }); craft.classList.remove('is-staged', 'is-called'); craft.style.removeProperty('--navh'); craft.style.removeProperty('--open');
+          arrive.kill(); gsap.set(parts, { clearProps: 'opacity,transform' }); craft.classList.remove('is-staged', 'is-called'); document.documentElement.classList.remove('craft-held'); craft.style.removeProperty('--navh'); craft.style.removeProperty('--open');
         };
       });
       // phones: no hold. The film widens to the full bleed as it arrives and the call rises once over it

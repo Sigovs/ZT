@@ -1401,9 +1401,17 @@ input:autofill { background-color: transparent; }
 /* Service on phones and portrait tablets (Alex, 10 Dec 2026: "SERVICE video na full screen, sticky, play by default"): the film fills the screen
    and holds (sticky) for one screen of scroll while the line, the paragraph and the key pass over it; then the page goes on */
 @media (max-width: 900px) {
-  .craft__film { height: 200svh; }
+  .craft__film { height: 300svh; }   /* the film holds two screens: the call passes over it in the first, Buy, sell, trade rises over it in the second */
   .craft__screen { position: sticky; top: 0; height: 100svh; aspect-ratio: auto; max-height: none; }
   .craft__screen .film { --pos: 58% 50%; }
   .craft__call { top: 0; bottom: 0; }
   .craft__film figcaption { position: absolute; bottom: calc(var(--s4) + env(safe-area-inset-bottom)); }
 }
+
+/* Buy, sell, trade slides over the opened Service film, which stays (Alex, 10 Dec 2026: "service video ostajetsja sticky posle raskritija,
+   BUY SELL TRADE uzhe layover naverh"). Desktop: the film's pin holds one more screen (home.js) and the section starts a screen early, above it.
+   Phones: the held film's track overlaps the section by one screen, so the film stays stuck while the paper rises over it */
+.craft-held .deal, .deal { position: relative; z-index: 3; }
+.craft-held .deal { margin-top: -100vh; }
+@media (max-width: 900px) { .deal { margin-top: -100svh; } }
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) { .deal { margin-top: 0; } }
