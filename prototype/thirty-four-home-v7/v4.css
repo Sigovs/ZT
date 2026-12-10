@@ -1376,7 +1376,7 @@ input:autofill { background-color: transparent; }
    Czinger on the second; every mark 1.55 times its phone size, so the proportions between them stay as they were. Both lines centred
    (Alex: "sdvinj k centru"), 36px between marks */
 @media (max-width: 520px) {
-  .hero[data-hero="none"] .index { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 36px; row-gap: 6px; bottom: calc(40px + 2 * 52px + 10px + 16px + env(safe-area-inset-bottom)); }
+  .hero[data-hero="none"] .index { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 36px; row-gap: 6px; bottom: calc(40px + 2 * 52px + 10px + 64px + env(safe-area-inset-bottom)); }   /* the marks stand well clear of the keys (Alex: "podnimi logos namnogo vishe ot knopok") */
   .hero[data-hero="none"] .index::after { content: ""; order: 3; flex-basis: 100%; height: 0; }   /* the line break between the two lines */
   .hero[data-hero="none"] .index li { order: 4; }
   .hero[data-hero="none"] .index li:has([data-key="mclaren"]) { order: 1; }
@@ -1393,7 +1393,7 @@ input:autofill { background-color: transparent; }
    gradient rises from the foot of the hero over the film and under the marks and keys, so the white marks read on any frame */
 @media (max-width: 799px) {
   .hero::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    background: linear-gradient(to top, rgba(11, 12, 13, .95) 0%, rgba(11, 12, 13, .9) 26%, rgba(11, 12, 13, .7) 38%, rgba(11, 12, 13, .3) 50%, rgba(11, 12, 13, 0) 62%); }
+    background: linear-gradient(to top, rgba(11, 12, 13, .95) 0%, rgba(11, 12, 13, .9) 30%, rgba(11, 12, 13, .72) 44%, rgba(11, 12, 13, .32) 58%, rgba(11, 12, 13, 0) 72%); }   /* reaches over the raised marks */
   /* the marks not playing stand at 55% here, not 35: on a phone the dim ones read as gone */
   .hero[data-hero="none"] .index__item:not(.is-active) { opacity: .55; }
 }
