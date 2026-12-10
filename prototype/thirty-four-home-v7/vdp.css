@@ -734,3 +734,6 @@ html { scroll-padding-top: calc(var(--navh, 72px) + 24px); }
 /* 10 Dec 2026 · the phone car bar is a slim strip at the foot: the homepage's own .cbar (the creed band) set top: 50%, which
    turned it into a half-screen black slab over the page */
 .cbar[role="region"] { top: auto; height: auto; width: auto; }
+
+/* 10 Dec 2026 · the showroom's terms (lease and finance, extended warranty), moved out of About: one quiet line under the finance links */
+.pc__terms { margin: var(--s3) 0 0; font-size: 14px; line-height: 1.5; color: var(--ivory-3); }

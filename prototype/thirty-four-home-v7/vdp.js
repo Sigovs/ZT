@@ -159,6 +159,7 @@
         <li><button type="button" data-form-open="finance" aria-haspopup="dialog"><span>Apply for financing</span>${I.next}</button></li>
         ${car.windowSticker ? `<li><a href="${esc(car.windowSticker)}" rel="noopener"><span>Window sticker</span>${I.out}</a></li>` : ''}
       </ul>
+      ${d.terms ? `<p class="pc__terms">${d.terms.map(esc).join(' · ')}</p>` : ''}
       <div class="pc__tools">
         <button type="button" data-tool="save" aria-pressed="false">${C.ICON.save}<span>Save</span></button>
         <button type="button" data-tool="share" aria-haspopup="dialog">${C.ICON.share}<span>Share</span></button>
@@ -187,7 +188,7 @@
   // (shown under Options and equipment) and lease / warranty lines (promises, CP6), so they have no Overview section
   const hl = (car.highlights || []).length ? `<ul class="hlist" role="list">${car.highlights.map(h => `<li>${esc(h.text)}</li>`).join('')}</ul>` : '';
   const about = (car.description || []).map(p => `<p>${esc(p)}</p>`).join('');
-  if (about || hl) S.push(['overview', 'About this vehicle', `${about ? `<div class="about">${about}</div>` : ''}${hl ? `<h3 class="sec__sub">Highlights</h3>${hl}` : ''}`]);
+  if (about || hl) S.push(['overview', 'About this vehicle', `${about ? `<div class="about">${about}</div>` : ''}${hl ? `<h3 class="sec__sub">${about ? 'This car' : 'Highlights'}</h3>${hl}` : ''}`]);
   // equipment: the listing's lines, cleaned the same way every time (doubled quotes, a stray quote, "Label Label value", a bare "Yes")
   const clean = t => String(t).replace(/""/g, '"').replace(/(^|\s)"(?=\s|$)/g, '$1').replace(/^(\w[\w-]*) \1 /i, '$1 ').replace(/\s+Yes$/i, '').replace(/\s{2,}/g, ' ').trim();
   const groups = car.options ? Object.entries(car.options).map(([g, l]) => [g, (l || []).map(clean).filter(Boolean)]).filter(([, l]) => l.length) : [];

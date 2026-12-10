@@ -37,6 +37,7 @@ window.ZT_INVENTORY = {
   // L · from each showroom site's header and footer, read 10 Dec 2026
   dealers: {
     'mclaren-charlotte': {
+      terms: ['Competitive lease and finance options', 'Extended warranty available'],   // every listing of the showroom ends with these two lines (read 10 Dec 2026)
       name: 'McLaren Charlotte', city: 'Charlotte, NC', street: '6010 Kenley Lane', zip: 'Charlotte, NC 28217',
       phone: '(704) 248-0009', tel: '+17042480009',
       hours: [['Mon–Sat', '10 am – 7 pm'], ['Sun', 'Closed']], hoursRead: '10 Dec 2026',
@@ -46,6 +47,7 @@ window.ZT_INVENTORY = {
       inventory: 'https://www.charlottemclaren.com/all-inventory/'
     },
     'rolls-royce-charlotte': {
+      terms: ['Competitive lease and finance options', 'Extended warranty available'],   // every listing of the showroom ends with these two lines (read 10 Dec 2026)
       name: 'Rolls-Royce Motor Cars Charlotte', short: 'Rolls-Royce Charlotte', city: 'Charlotte, NC', street: '1316 South Tryon Street', zip: 'Charlotte, NC 28203',
       phone: '(704) 248-7766', tel: '+17042487766', servicePhone: '(704) 248-7766', serviceTel: '+17042487766',
       hours: null,   // the listing pages state none
@@ -90,8 +92,11 @@ window.ZT_INVENTORY = {
       ],
       // D · the dealer's own walk-around order is kept. Frames 1 (empty on the server), "main" and 2 (logo and text overlays)
       // are not used; 12 and 16 were dropped at the 1:1 check (CREATIVE_MEDIA_PLAN.md, SRP/VDP section).
-      // the listing's own description, verbatim (charlottemclaren.com c-5340, read 10 Dec 2026)
-      description: ['Competitive lease and finance options.', 'Extended warranty available.'],
+      // About the model (Alex, 10 Dec 2026: "nuzhen realnyj redakcionnyj kontent"; approved draft). Facts only, each confirmed by
+      // independent reputable sources (the official McLaren Senna page now returns 404): Motor1 https://www.motor1.com/news/224027/mclaren-senna-revealed/ ,
+      // Autocar https://www.autocar.co.uk/node/84451 , Autoblog https://www.autoblog.com/news/mclaren-senna-p15-reveal ; power and torque also match the listing.
+      // The listing's own two lines (lease and finance, extended warranty) are the dealer's terms, now shown by the price card.
+      description: ['The McLaren Senna is the road car McLaren built around the racetrack. It is named for Ayrton Senna, who won his three Formula 1 World Championships with McLaren, and was revealed in December 2017 as a limited series of 500 cars, each assembled by hand in Woking, England. A 4.0-liter twin-turbocharged V8 produces 789 hp and 590 lb-ft, driving the rear wheels through a seven-speed dual-clutch gearbox.'],
       gallery: {
         path: 'assets/stock/real/senna/senna-',
         chapters: [
