@@ -1,0 +1,99 @@
+/* ZT · dropdowns and listboxes (listbox.js), 10 Dec 2026. For inventory.html, vehicle.html and vehicle-concept.html.
+   Every native select list on these pages is replaced (Alex: text never touches its container; no OS lists). Rebuilt the same
+   night after Alex rejected a From/To picker ("eto polnaja huinja"): one short list per filter, the page's own ground
+   (on ink: an ink panel one step lifted, ivory words), no inner scrollbar drawn, no option that returns nothing, no wrapped
+   option, the count right-aligned in quiet tabular figures, the chosen one marked by a tick and weight 500 (never color
+   alone). A single choice applies and closes; a multi-choice list stays open and keeps one quiet word at its foot, Clear.
+   Tone instead of frames; straight keys; no new colors. */
+
+.dd { position: relative; }
+.dd__native { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; opacity: 0; pointer-events: none; }
+.dd__key { position: relative; isolation: isolate; text-align: left; cursor: pointer; }
+.dd__chev { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+.dd.is-open .dd__chev { transform: rotate(180deg); }
+.dd__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dd__key:focus { outline: none; }
+.dd__key:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+
+/* ---------- a filter key, on ink: the second tier under the keyword field. Label small, value larger; "Any" quieter.
+   Chosen: the tile lifts, the value turns ivory 500, an ivory bar stands at its foot. Open: it lifts to the panel's tone and
+   joins it, so key and list read as one piece ---------- */
+.dd--filter .dd__key { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: var(--s3); width: 100%; min-height: 76px;
+  padding: var(--s3) var(--s4) var(--s3) var(--s5); overflow: hidden; color: var(--ivory); background-color: rgba(239, 237, 232, .055); transition: background-color .35s var(--ease); }
+.dd--filter .dd__key::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ivory); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+.dd--filter .dd__label { grid-column: 1; font-size: 14px; line-height: 1.3; color: var(--ivory-3); }
+.dd--filter .dd__value { grid-column: 1; margin-top: 2px; font: 400 max(16px, calc(18 * var(--u))) / 1.35 var(--text); color: var(--ivory-2); }
+.dd--filter .dd__chev { grid-column: 2; grid-row: 1 / span 2; color: var(--ivory-2); }
+.dd--filter .dd__key:hover { background-color: rgba(239, 237, 232, .1); }
+.dd--filter.is-set .dd__key { background-color: rgba(239, 237, 232, .13); }
+.dd--filter.is-set .dd__key::before { transform: none; }
+.dd--filter.is-set .dd__label { color: var(--ivory-2); }
+.dd--filter.is-set .dd__value { font-weight: 500; color: var(--ivory); }
+.dd--filter.is-open .dd__key { background-color: rgba(239, 237, 232, .14); }
+
+/* ---------- the panel, on ink: one tone above the band; as wide as its longest option, never wider than the window ---------- */
+.dd__pop { position: absolute; z-index: 45; top: 100%; left: 0; width: max-content; min-width: 100%; max-width: calc(100vw - 32px); padding: var(--s2) 0;
+  background: linear-gradient(rgba(239, 237, 232, .14), rgba(239, 237, 232, .14)), var(--ink); color: var(--ivory); box-shadow: 0 28px 56px -24px rgba(0, 0, 0, .75); }
+.dd__pop[hidden] { display: none; }
+.dd.is-end .dd__pop { left: auto; right: 0; }
+/* a long list scrolls with the wheel and the finger inside its panel, no scrollbar drawn; a fade at the edge that has more */
+.dd__scroll { max-height: min(440px, 56vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.dd__scroll::-webkit-scrollbar { display: none; }
+.dd__scroll.is-more-below { -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
+.dd__scroll.is-more-above { -webkit-mask-image: linear-gradient(transparent, #000 56px); mask-image: linear-gradient(transparent, #000 56px); }
+.dd__scroll.is-more-above.is-more-below { -webkit-mask-image: linear-gradient(transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+.dd__list { list-style: none; margin: 0; padding: 0; outline: none; }
+.dd__list [role="option"] { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; column-gap: var(--s3); min-height: 44px; padding: var(--s3) var(--s5); cursor: pointer;
+  font: 400 16px/1.35 var(--text); transition: background-color .2s var(--ease); }
+.opt__tick { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.dd__list [aria-selected="true"] { font-weight: 500; }
+.dd__list [aria-selected="true"] .opt__tick { opacity: 1; }
+.opt__label { white-space: nowrap; }
+.opt__n { min-width: 2ch; padding-left: var(--s5); text-align: right; font-size: 14px; font-weight: 400; color: var(--ivory-3); font-variant-numeric: tabular-nums; }
+.dd__list [role="option"].is-active { background-color: rgba(239, 237, 232, .09); }
+.dd__list:focus-visible [role="option"].is-active { box-shadow: inset 0 0 0 1px rgba(239, 237, 232, .72); }
+.dd__pop[data-pointer] .dd__list:focus-visible [role="option"].is-active { box-shadow: none; }
+.opt__group { padding: var(--s4) var(--s5) var(--s1) calc(var(--s5) + 18px + var(--s3)); font-size: 14px; line-height: 1.3; color: var(--ivory-3); white-space: nowrap; }
+.opt__group:first-child { padding-top: var(--s2); }
+.opt__rule { height: 1px; margin: var(--s2) var(--s5); background: var(--rule); }
+
+/* the foot: a multi-choice list's Clear, or one quiet line about what the list leaves out */
+.dd__foot { margin-top: var(--s1); padding: var(--s1) var(--s5) 0; border-top: 1px solid var(--rule); }
+.dd__clear { min-height: 44px; margin-left: calc(var(--s3) * -1); padding: 0 var(--s3); font: 500 15px/1.25 var(--text); color: var(--ivory-2); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.dd__clear:hover { color: var(--ivory); }
+.dd__clear:disabled { display: none; }
+.dd__foot:has(.dd__clear:disabled) { display: none; }
+.dd__clear:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
+.dd__note { max-width: 34ch; margin-top: var(--s1); padding: var(--s3) var(--s5) var(--s1); border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.45; color: var(--ivory-2); }
+.dd__note[hidden] { display: none; }
+
+/* ---------- sort: one line, the word and the value, on the line of the tags ---------- */
+.sortby { display: flex; align-items: center; gap: var(--s1); }
+.sortby > span { font-size: 14px; color: var(--ivory-3); }
+.dd--sort .dd__key { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 var(--s3); color: var(--ivory); font: 500 16px/1.25 var(--text); transition: background-color .3s var(--ease); }
+.dd--sort .dd__key:hover, .dd--sort.is-open .dd__key { background-color: rgba(239, 237, 232, .1); }
+.dd--sort .dd__pop { left: auto; right: 0; }
+
+/* ---------- a form field on paper (the Inquire panel's Brand): drawn like the panel's own inputs; its list lifts in the
+   paper's own system, ivory one step above the paper, ink words ---------- */
+.dd--field .dd__key { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); width: 100%; min-height: 46px; padding: 10px 2px 10px 0;
+  border-bottom: 1px solid rgba(11, 12, 13, .35); color: var(--ink); font: 400 17px/1.4 var(--text); }
+.dd--field .dd__key:hover, .dd--field.is-open .dd__key { border-bottom-color: var(--ink); }
+.dd--field .dd__key:focus-visible { outline: none; border-bottom: 2px solid var(--ink); }
+.dd--field.is-empty .dd__value { color: var(--ink-soft); }
+.dd--field .dd__pop { width: 100%; background: var(--ivory); color: var(--ink); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .35); }
+.dd--field .dd__list [role="option"].is-active { background-color: rgba(11, 12, 13, .07); }
+.dd--field .dd__list:focus-visible [role="option"].is-active { box-shadow: inset 0 0 0 1px rgba(11, 12, 13, .7); }
+.ask__form label:has(.dd--field) { position: relative; }
+
+/* ---------- inside the phone sheet: the lists open in place under their key ---------- */
+.ask--refine .dd--filter .dd__key { min-height: 72px; }
+.ask--refine .dd__pop { position: static; width: auto; min-width: 0; max-width: none; box-shadow: none; }
+.ask--refine .dd__scroll { max-height: none; }
+.ask--refine .opt__label { white-space: normal; }
+.ask--refine .sortby { display: grid; gap: 6px; }
+.ask--refine .dd--sort .dd__key { width: 100%; justify-content: space-between; min-height: 56px; padding: 0 var(--s4) 0 var(--s5); background-color: rgba(239, 237, 232, .055); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dd__key, .dd__key::before, .dd__chev, .dd__list [role="option"] { transition: none !important; }
+}

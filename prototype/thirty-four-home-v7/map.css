@@ -1,62 +1,33 @@
-/* ZT homepage v7 · the showroom map.
-   Round 7, 9 Dec 2026 (Alex: "davaj i navernoje mozhem zazoom in sdelatj vse taki esli paneli ne budet i vse budet na karte samoj"):
-   no block beside the map; the map takes the whole width, and everything is on it: the heading and the way back at its top left,
-   a city's name at its dot as a button, and in the chosen state one card with the showrooms, their phones and links.
-   Round 6 (Alex's sketch "MAP"): the lower 48 as one flat mass, two levels. Round 5's block beside the map is in git history.
-   The list (.atlas__side) is the page without the map (no script, no data) and the source of the cards; with the map it is not shown. */
+/* ZT homepage v7 · the showroom map, "Where to Find Us".
+   Two parts. The list (.atlas): the page without the map (no script, or the map's module failed to load) and the source of every word the map shows.
+   The map (.globe): the night earth drawn by map-globe.js, with the chosen city's dealerships beside it. Alex, 9 Dec 2026, the compact split ("davaj poprobujem");
+   the only map from 10 Dec 2026 (the flat map, the panel over the globe and the glass-card trials are in git history before that date).
+   One header row: the heading, and the cities as words. Under it the night earth at the left and the places at the right, halves, both from one top line.
+   No panel over the earth, no photographs, no coordinates; the dealerships are tiles of one calm tone (10 Dec 2026). The canvas lies under the whole section and dissolves into the ground on all sides. */
 
+/* ---------- the list ---------- */
 .rooms #network { display: block; max-width: none; margin: calc(110 * var(--u)) 0 0; padding: 0; scroll-margin-top: 0; }
-.atlas { --top: clamp(104px, 12vh, 128px); position: relative; }
-.atlas .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.atlas { position: relative; min-height: 100svh; }   /* holds the map's room until map-globe.js mounts it (the module is fetched well before the block is on screen) */
 .atlas ul { list-style: none; }
-
-/* ---------- the heading and the way back, over the map's top left; one line of reserved height, so swapping them moves nothing ---------- */
-.atlas__head { position: absolute; z-index: 3; left: var(--pad); top: var(--top); pointer-events: none; }
-.atlas__head::before { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--pad)); top: -64px; width: calc(100% + 2 * var(--pad) + 120px); height: calc(100% + 140px);
-  background: radial-gradient(closest-side, rgba(11, 12, 13, .62), rgba(11, 12, 13, 0)); }
-.atlas__head > * { pointer-events: auto; }
-.atlas__side { display: none; padding: var(--s5) var(--pad) var(--s7); }
-.no-atlas .atlas__side { display: block; }
-.no-atlas .atlas__head { position: static; padding: var(--s7) var(--pad) 0; }
-.no-atlas .atlas__head::before, .no-atlas .atlas__hint, .no-atlas .atlas__stage { display: none; }
-.no-atlas .atlas__states { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.no-atlas .atlas__state { cursor: default; }
+.atlas__head { padding: var(--s7) var(--pad) 0; }
 .atlas .atlas__title { max-width: none; font-family: var(--display); font-weight: 500; font-size: clamp(28px, calc(38 * var(--u)), 44px); line-height: 1.05; letter-spacing: -.03em; color: var(--ivory); }
-/* the hint and the way back share one line of reserved height: swapping them moves nothing */
-.atlas__how { position: relative; min-height: 44px; margin-top: var(--s2); display: flex; align-items: center; }
-.atlas__hint { font-size: 15px; line-height: 1.4; color: var(--ivory-2); }
-.atlas__back { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 15px; color: var(--ivory-2); transition: color .3s var(--ease); }
-.atlas__back .ico { width: 18px; height: 18px; transition: transform .45s var(--ease); }
-.atlas__back:hover, .atlas__back:focus-visible { color: var(--ivory); }
-.atlas__back:hover .ico { transform: translateX(-4px); }
-.atlas__hint[hidden], .atlas__back[hidden] { display: none; }
-
-/* ---------- a city: its key line (city, state), then each address with its brands. Every city is always open; the chosen one is marked by its line ---------- */
-.atlas__states { margin-top: var(--s5); display: grid; gap: var(--s6); }
-.atlas__states > li { transition: opacity .5s var(--ease); }
-.atlas__state { position: relative; width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); min-height: 44px; padding: var(--s3) 0 var(--s2); border-top: 1px solid var(--rule); color: var(--ivory); }
-.atlas__state::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--ivory); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
+.atlas__side { display: none; padding: var(--s5) var(--pad) var(--s7); }
+.no-atlas .atlas { min-height: 0; }
+.no-atlas .atlas__side { display: block; }
+/* a city: its line (city, state), then each address with its dealerships */
+.atlas__states { margin-top: var(--s5); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s6); }
+.atlas__state { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); min-height: 44px; padding: var(--s3) 0 var(--s2); border-top: 1px solid var(--rule); color: var(--ivory); }
 .atlas__state b { font-family: var(--display); font-weight: 500; font-size: clamp(21px, calc(26 * var(--u)), 30px); line-height: 1.15; letter-spacing: -.02em; }
-.atlas__state span { font-size: 14px; line-height: 1.3; color: var(--ivory-2); white-space: nowrap; transition: color .3s var(--ease); }
-.atlas__state:hover::before, .atlas__state:focus-visible::before, .is-hover > .atlas__state::before { transform: scaleX(.18); }
-.is-open > .atlas__state::before, .is-open > .atlas__state:hover::before { transform: scaleX(1); }
-.is-open > .atlas__state span { color: var(--ivory); }
-.atlas__state:focus-visible { outline-offset: 2px; }
-/* the other city steps back but stays readable and live */
-.atlas__states > li.is-dim { opacity: .7; }
-.atlas__states > li.is-dim:hover, .atlas__states > li.is-dim:focus-within { opacity: .9; }
-
+.atlas__state span { font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--ivory-2); white-space: nowrap; }
 .atlas__group { margin-top: var(--s4); }
 .atlas__group + .atlas__group { margin-top: var(--s5); }
-.atlas__addr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s3); font-size: 14px; line-height: 1.35; color: var(--ivory-2); transition: color .3s var(--ease); }
-.atlas__addr span { color: inherit; }
+.atlas__addr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s3); font-size: 14px; line-height: 1.35; color: var(--ivory-2); }
 .atlas__addr a { display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 32px; color: var(--ivory-2); transition: color .3s var(--ease); }
 .atlas__addr a .ico { width: 14px; height: 14px; }
 .atlas__addr a:hover, .atlas__addr a:focus-visible { color: var(--ivory); }
-.atlas__group.is-hot .atlas__addr { color: var(--ivory); }
 .atlas__group ul { margin-top: var(--s1); }
 .atlas__group li { display: flex; flex-direction: column; padding: 2px 0; }
-.atlas__group li > a:first-child { display: block; min-height: 32px; padding: 5px 0 3px; color: var(--ivory); transition: color .3s var(--ease); }
+.atlas__group li > a:first-child { display: block; min-height: 32px; padding: 5px 0 3px; color: var(--ivory); }
 .atlas__group li em { display: inline; font-style: normal; font-weight: 500; font-size: 16px; line-height: 1.25; letter-spacing: -.005em; text-wrap: balance; }
 .atlas__nw { white-space: nowrap; }
 .atlas__group li .ico { display: inline-block; vertical-align: -2px; margin-left: 6px; width: 15px; height: 15px; color: var(--ivory-3); transition: transform .45s var(--ease), color .3s var(--ease); }
@@ -64,250 +35,165 @@
 .atlas__tel { align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; margin-top: -4px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ivory-2); transition: color .3s var(--ease); }
 .atlas__tel:hover, .atlas__tel:focus-visible { color: var(--ivory); }
 
-/* ---------- the map: the lower 48 drawn flat by map.js, the whole width of the page ---------- */
-.atlas__stage { position: relative; height: 100vh; height: 100svh; min-height: 640px; max-height: 1100px; overflow: clip;
-  background: radial-gradient(90% 80% at 60% 50%, #0f2a31 0, #0c1d23 50%, #0b1317 100%); }   /* the sea, slightly turquoise (Alex, 28 Nov 2026) */
-.atlas__view { position: absolute; inset: 0; }
-/* the frame crops the land; its top and foot dissolve briefly into the page (Alex, 28 Nov 2026) */
-.atlas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; opacity: 0; transition: opacity .8s var(--ease);
-  -webkit-mask-image: linear-gradient(transparent 0, #000 9%, #000 88%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 9%, #000 88%, transparent 100%); }
-.has-atlas canvas { opacity: 1; }
+/* ---------- the map: the section around it ---------- */
+.has-globe > .atlas { display: none; }
+.rooms:has(.globe) { padding-bottom: 0; }
+/* no seams (Alex, 9 Dec 2026: "i sverhu i snizu bez shvov"): the foot ends on --ink-2 and News and Events stands on that same flat colour; the rooftop photograph above dissolves into the --ink it stands on */
+.rooms:has(.globe) + .journal { background: var(--ink-2); }
+.rooms:has(.globe) .skyline .clipbox { -webkit-mask-image: linear-gradient(#000 70%, rgba(0,0,0,.84) 77%, rgba(0,0,0,.5) 86%, rgba(0,0,0,.16) 94%, transparent); mask-image: linear-gradient(#000 70%, rgba(0,0,0,.84) 77%, rgba(0,0,0,.5) 86%, rgba(0,0,0,.16) 94%, transparent); }
 
-/* ---------- a city: a button at its dot (the dot and the name), and in its state the short straight leader ---------- */
-.atlas__tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.atlas__at { position: absolute; left: 0; top: 0; width: 0; height: 0; }
-.atlas__pick { position: absolute; left: -22px; top: -22px; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px 0 0; pointer-events: auto; color: var(--ivory); }
-.atlas__dot { position: relative; flex: none; width: 44px; height: 44px; }
-.atlas__dot::before, .atlas__dot::after { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); }
-.atlas__dot::before { width: 10px; height: 10px; background: var(--ivory); box-shadow: 0 0 0 3px rgba(11, 12, 13, .55); }
-.atlas__dot::after { width: 24px; height: 24px; border: 1px solid rgba(239, 237, 232, .45); transform: translate(-50%, -50%) scale(.5); opacity: 0; transition: transform .6s var(--ease), opacity .4s var(--ease); }
-.atlas__pick:hover .atlas__dot::after, .is-hot .atlas__dot::after, .is-chosen .atlas__dot::after { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-.atlas__name { margin-left: -10px; white-space: nowrap; font-family: var(--display); font-weight: 500; font-size: clamp(17px, calc(21 * var(--u)), 23px); letter-spacing: -.015em;
-  text-shadow: 0 0 3px #0b0c0d, 0 0 10px #0b0c0d; transition: opacity .35s var(--ease); }
-.atlas__pick:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
-.is-left .atlas__pick { left: auto; right: -22px; flex-direction: row-reverse; padding: 0 0 0 8px; }
-.is-left .atlas__name { margin: 0 -10px 0 0; }
-/* in its state the name gives way to the card; the button stays (it returns) and keeps the dot */
-.is-state .atlas__name { opacity: 0; }
-.is-state .atlas__pick { padding: 0; }
-.is-away { visibility: hidden; opacity: 0; transition: opacity .3s var(--ease), visibility 0s .3s; }
-.atlas__lead { position: absolute; left: 0; top: 0; width: 64px; height: 1px; background: var(--ivory); transform-origin: 0 50%; transform: rotate(-56deg) scaleX(0); transition: transform .45s cubic-bezier(.65, 0, .35, 1); pointer-events: none; }
-.is-chosen .atlas__lead { transform: rotate(-56deg) scaleX(1); }
+.globe { --bar: 72px; position: relative; overflow: clip; isolation: isolate; color: var(--ivory); background: linear-gradient(var(--ink) 40%, var(--ink-2));
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; align-items: start; row-gap: clamp(36px, 5vh, 56px); padding: calc(var(--bar) + 40px) 0 clamp(96px, 12vh, 140px); }
+/* the earth runs the full width; the words stand on the page's grid, which stops growing at --wide like every other section (beyond 2304 px the heading had stood on --pad from the window's edge, off the grid of the sections around it) */
+.rooms #network.has-globe { container-type: inline-size; }
+.globe { padding-inline: max(0px, (100cqw - var(--wide)) / 2); }
+@media (min-width: 1025px) { .globe { min-height: min(100svh, 1000px); align-content: start; } }   /* the earth keeps a screen's room under the compact panel, the same for both cities */
+.globe :focus-visible { outline-offset: 4px; }
+.globe ul { list-style: none; }
+.globe__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rooms .globe__title { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* the section's name for the outline and the links (Showrooms, Group, #network), not shown: the earth is the only thing at the left (Alex, 10 Dec 2026). The list without the map keeps its visible .atlas__title */
 
-/* ---------- the card: solid, the marks first, then each address with its showrooms, phones and links (all read from the list) ---------- */
-.atlas__card { position: absolute; left: 0; top: 0; z-index: 2; width: 380px; padding: var(--s5) var(--s5) var(--s4); background: var(--ivory); color: var(--ink); pointer-events: auto;
-  transform: translate3d(var(--x, 0), var(--y, 0), 0); opacity: 0; visibility: hidden; translate: 0 8px;
-  transition: opacity .3s var(--ease), translate .5s cubic-bezier(.16, 1, .3, 1), visibility 0s .3s; }
-.atlas__card.is-on { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .45s var(--ease) .2s, translate .6s cubic-bezier(.16, 1, .3, 1) .2s, visibility 0s; }
-.atlas__ct { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding-bottom: var(--s3); border-bottom: 1px solid rgba(11, 12, 13, .14);
-  font-family: var(--display); font-weight: 500; font-size: 21px; line-height: 1.15; letter-spacing: -.02em; }
-.atlas__ct span { font-family: var(--text); font-weight: 400; font-size: 14px; letter-spacing: 0; color: rgba(11, 12, 13, .66); }
-.atlas__shops { display: grid; gap: 0 var(--s6); }
-.atlas__shop { padding: var(--s4) 0 var(--s1); }
-.atlas__shop + .atlas__shop { border-top: 1px solid rgba(11, 12, 13, .14); }
-.atlas__marks { display: flex; align-items: center; gap: 20px; min-height: 26px; }
-.atlas__marks .mark { flex: none; color: var(--ink); }
-.atlas__marks .mark--mclaren { width: 88px; }
-.atlas__marks .mark--koenigsegg { width: 92px; }
-.atlas__marks .mark--rr { width: 21px; }
-.atlas__marks .mark--czinger { width: 56px; }
-.atlas__marks .mark--ferrari { width: 18px; }
-.atlas__where { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s3); margin-top: var(--s2); font-size: 15px; line-height: 1.35; }
-.atlas__card a { display: inline-flex; align-items: center; gap: 4px; min-height: 30px; color: var(--ink); transition: color .25s var(--ease); }
-.atlas__card a .ico { width: 14px; height: 14px; flex: none; color: rgba(11, 12, 13, .5); transition: transform .4s var(--ease), color .25s var(--ease); }
-.atlas__card a:hover .ico, .atlas__card a:focus-visible .ico { color: var(--ink); transform: translate(2px, -2px); }
-.atlas__card a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.atlas__where a { font-size: 14px; color: rgba(11, 12, 13, .72); }
-.atlas__where a:hover { color: var(--ink); }
-.atlas__rows { margin-top: var(--s1); }
-.atlas__rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 var(--s4); }
-.atlas__rows li > a:first-child { display: inline; padding: 5px 0; line-height: 1.3; }
-.atlas__rows li > a:first-child .ico { display: inline-block; vertical-align: -2px; margin-left: 4px; }
-.atlas__rows li > a:first-child { font-weight: 500; font-size: 15px; letter-spacing: -.005em; }
-.atlas__rows .atlas__tel { font-size: 14px; font-variant-numeric: tabular-nums; color: rgba(11, 12, 13, .72); }
-.atlas__rows .atlas__tel:hover { color: var(--ink); }
+/* ---------- the cities: the section's main control (Alex, 10 Dec 2026: "nado kak-to sdelatj Charlotte i Minneapolis ... ponjatnimi chto eto glavnije CTA, knopki perekljuchateli").
+   Two equal keys joined into one switch, in the site's own CTA language: the hero key's height and type, straight corners, the chosen one filled ivory from its foot
+   like Inquire, the other an ivory hairline whose word rolls over to itself under the pointer like the main navigation. Both keys keep one weight, so nothing moves when they flip. ---------- */
+.split__cities { grid-area: 1 / 2; position: relative; z-index: 2; justify-self: start; align-self: center; display: inline-grid; grid-template-columns: 1fr 1fr; margin-left: clamp(24px, 2.8vw, 56px); }
+.split__city { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 30px 1px;
+  border: 1px solid var(--ivory); font-weight: 500; font-size: max(15px, calc(17 * var(--u))); line-height: 1.25; white-space: nowrap; color: var(--ivory); transition: color .4s var(--ease); }
+.split__city + .split__city { margin-left: -1px; }   /* one hairline between the two keys, not two */
+.split__city::before { content: ""; position: absolute; inset: 0; z-index: -2; background: rgba(239, 237, 232, .1); opacity: 0; transition: opacity .4s var(--ease); }
+.split__city::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ivory); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .55s cubic-bezier(.16, 1, .3, 1); }
+.split__code { font-weight: 400; letter-spacing: .04em; opacity: .62; }
+.split__city:hover::before { opacity: 1; }
+.split__city:not([aria-pressed="true"]):hover .roll > span { transform: translateY(-1.25em); }
+.split__city[aria-pressed="true"] { color: var(--ink); cursor: default; }
+.split__city[aria-pressed="true"]::after { transform: none; }
+/* the chosen key also carries the fill as its own background, under its border, so no seam can open between frame and fill at any zoom; the fill rises first, the background follows */
+.split__city { background-color: transparent; transition: color .4s var(--ease), background-color 0s; }
+.split__city[aria-pressed="true"] { background-color: var(--ivory); transition: color .4s var(--ease), background-color 0s .5s; }
+/* keyboard focus only, drawn inside the key so the chosen one is never framed twice */
+.split__city:focus { outline: none; }
+.split__city:focus-visible { outline: 2px solid var(--ivory); outline-offset: -6px; }
+.split__city[aria-pressed="true"]:focus-visible { outline-color: var(--ink); }
+/* chosen with the pointer: no ring, even when Chrome turns :focus-visible on at a later key press (a lone Shift); map-globe.js clears the mark when the keyboard moves or acts */
+.split__city.is-pointed:focus-visible, .globe__dot.is-pointed:focus-visible { outline: none; }
 
-/* ---------- the glass card, on trial (Alex, 9 Dec 2026: "cards polnaja huinja ... smotri pinterest, glassy cards"). ?card=a | b | c; without it the ivory card above stands.
-   One content for all three: the city large and the state small; per address the street and one Directions; per showroom its mark (the link to its site) and its phone.
-   a: frosted dark glass, the corner cut at the leader's 56 degrees. b: clear glass, the map visibly through. c: a glass head over a quiet ink body.
-   Every text pair is measured on the composited render over the brightest map behind the card; without backdrop-filter each takes a denser ink (bottom of this block). ---------- */
-.atlas__card.gc { --gc-pad: 22px; --gc-line: rgba(239, 237, 232, .14); width: 320px; padding: 0; background: none; color: var(--ivory); }
-.gc__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding: 18px var(--gc-pad) 14px; }
-.gc__city { font-family: var(--display); font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -.025em; color: var(--ivory); }
-.gc__state { font-size: 14px; line-height: 1.3; color: var(--ivory-2); white-space: nowrap; }
-.gc__body { padding: 0 var(--gc-pad) 16px; }
-.gc__addr { padding-top: 14px; border-top: 1px solid var(--gc-line); }
-.gc__addr + .gc__addr { margin-top: 14px; }
-.gc__street { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); font-size: 15px; line-height: 1.35; color: var(--ivory); }
-.atlas__card.gc a { color: var(--ivory-2); min-height: 0; }
-.atlas__card.gc a:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
-.atlas__card.gc a .ico { width: 13px; height: 13px; color: currentColor; opacity: .7; transition: transform .4s var(--ease), opacity .25s var(--ease); }
-.atlas__card.gc a:hover, .atlas__card.gc a:focus-visible { color: var(--ivory); }
-.atlas__card.gc a:hover .ico, .atlas__card.gc a:focus-visible .ico { opacity: 1; transform: translate(2px, -2px); }
-.gc__dir { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 24px; font-size: 14px; }
-.gc__shops { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s4); margin-top: 10px; }
-.gc__shops.is-one { grid-template-columns: 1fr; }
-.gc__shop { display: flex; flex-direction: column; align-items: flex-start; }
-.atlas__card.gc .gc__site { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; color: var(--ivory); }
-.gc__site .mark { flex: none; color: var(--ivory); }
-.gc__site .mark--mclaren { width: 84px; }
-.gc__site .mark--koenigsegg { width: 88px; }
-.gc__site .mark--rr { width: 20px; }
-.gc__site .mark--czinger { width: 54px; }
-.gc__site .mark--ferrari { width: 17px; }
-.gc__name { font-size: 15px; line-height: 1.3; color: var(--ivory); }
-.atlas__card.gc .gc__tel { display: inline-flex; align-items: center; min-height: 24px; font-size: 14px; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+/* ---------- the places. Both cities stand in the same cell, so the longer one keeps the room and nothing moves when they change.
+   Two layers, told apart by light and rank, never by a rule (Alex, 10 Dec 2026: "otdeljalosj NE POLOSKAMI a vizualjno ponjatno"):
+   WHERE, in full light and the display voice: the city, and tight under it its addresses (each the directions link), one column each.
+   WHO, the dealerships as tiles, each under its own address's column, so the columns say which showroom stands where. ---------- */
+.split__details { grid-area: 2 / 2; position: relative; z-index: 1; padding: 0 var(--pad) 0 clamp(24px, 2.8vw, 56px); }
+.globe__swap { --gut: var(--s4); display: grid; max-width: 640px; }   /* one measure for the whole column; one gutter for the addresses and the tiles, across and down (Alex, 10 Dec 2026: "chto za dyrka ne proporcionaljnaja") */
+.globe__swap > * { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transition: opacity .28s var(--ease), visibility 0s .28s; }
+.globe__swap > .is-on { opacity: 1; visibility: visible; transition: opacity .6s var(--ease) .34s, visibility 0s .34s; }
+.split__details h4 { margin: -.12em 0 0 -.03em; font-family: var(--display); font-weight: 500; font-size: 56px; line-height: 1.05; letter-spacing: -.035em; color: var(--ivory); }
+.split__addrs, .split__who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gut); }
+.split__addrs { margin-top: 6px; }
+.split__addrs > :only-child { grid-column: 1 / -1; }   /* one address (Minneapolis): the full measure, so it never wraps for want of a second column */
+.split__addrs a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-family: var(--display); font-weight: 500; font-size: clamp(19px, calc(22 * var(--u)), 24px); line-height: 1.2; letter-spacing: -.015em; color: var(--ivory-2); transition: color .3s var(--ease); }
+.split__addrs a span { padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease); }
+.split__addrs .ico { flex: none; width: 16px; height: 16px; transition: transform .45s var(--ease); }
+.split__addrs a:hover, .split__addrs a:focus-visible { color: var(--ivory); }
+.split__addrs a:hover span { background-size: 100% 1px; }
+.split__addrs a:hover .ico { transform: translate(3px, -3px); }
 
-/* a: frosted dark glass. Ink at 60% under a 24 px blur; the light enters at the top edge and the cut, as on a real slab; the cut is parallel to the leader */
-.atlas__card.gc--a { background: rgba(9, 10, 11, .6); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(239, 237, 232, .24), inset 1px 0 0 rgba(239, 237, 232, .1), inset 0 -1px 0 rgba(239, 237, 232, .04), inset -1px 0 0 rgba(239, 237, 232, .04);
-  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 30px, 100% 100%, 0 100%); }
-.gc--a::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(160deg, rgba(239, 237, 232, .07), rgba(239, 237, 232, 0) 45%); }
-.gc--a::after { content: ""; position: absolute; right: 0; top: 30px; width: 36px; height: 1px; background: rgba(239, 237, 232, .24); transform-origin: 100% 50%; transform: rotate(56deg); pointer-events: none; }
-.gc--a .gc__head { padding-right: calc(var(--gc-pad) + 14px); }
-
-/* b: clear glass. Ivory at 9% under a light blur, so the land, its lines and the sea read through; a hairline edge */
-.atlas__card.gc--b { background: rgba(239, 237, 232, .09); -webkit-backdrop-filter: blur(5px) saturate(125%); backdrop-filter: blur(5px) saturate(125%); box-shadow: inset 0 0 0 1px rgba(239, 237, 232, .24); }
-.gc--b { --gc-line: rgba(239, 237, 232, .2); }
-
-/* c: the slanted key (Alex, 9 Dec 2026: "surprise me"). The leader does not stop at the plate: it runs on as the plate's left edge, so one line
-   rises from the dot at 56 degrees (the slanted keys' angle) to the plate's top; the plate is the key's shape grown large, and every line of type
-   starts the same gap off that edge, so the copy climbs with it. The ground under the plate is lifted (brighter, sharper relief) rather than
-   frosted, with an ink veil over it for the type: it reads as glass laid on the map, not a box over it. The edge and the veil are separate layers,
-   so the clip never cuts the line. */
-.atlas__card.gc--c { width: 452px; isolation: isolate; }
-.gc--c::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  clip-path: polygon(calc(var(--h, 300px) * .6745) 0, 100% 0, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, rgba(9, 10, 11, .5), rgba(9, 10, 11, .62));
-  -webkit-backdrop-filter: blur(3px) brightness(1.55) contrast(1.12) saturate(1.3); backdrop-filter: blur(3px) brightness(1.55) contrast(1.12) saturate(1.3);
-  box-shadow: inset 0 1px 0 rgba(239, 237, 232, .2), inset -1px 0 0 rgba(239, 237, 232, .08), inset 0 -1px 0 rgba(239, 237, 232, .08); }
-.gc--c .gc__head { display: block; padding: 18px var(--gc-pad) 0; }
-.gc--c .gc__city { font-size: 40px; line-height: 1; letter-spacing: -.035em; }
-.gc--c .gc__state { margin-top: 6px; }
-.gc--c .gc__body { padding-bottom: 18px; }
-.gc--c .gc__addr { padding-top: 12px; margin-top: 14px; }
-.gc--c .gc__addr + .gc__addr { margin-top: 12px; }
-.gc--c .gc__addr, .gc--c .gc__addr:first-child { border-top: 0; }
-.gc--c .gc__street { justify-content: flex-start; gap: var(--s4); }
-.gc--c [data-slant] { white-space: nowrap; }   /* a row never wraps, so setting it along the edge never changes the plate's height */
-.gc--c .gc__shops { display: block; margin-top: 2px; }
-.gc--c .gc__shop { display: grid; grid-template-columns: 112px auto; align-items: center; column-gap: var(--s3); }
-.gc--c .gc__shops.is-one .gc__shop { grid-template-columns: auto auto; justify-content: start; }
-.gc--c .gc__shops.is-one .gc__tel { grid-column: 2; }
-.gc--c .gc__shop > * { justify-self: start; }
-/* the leader becomes the edge */
-[data-card="c"] .atlas__lead { width: var(--lead, 64px); }
-[data-card="c"] .atlas__tags { z-index: 3; }   /* the edge line over the plate; the layer takes no pointer, only its buttons do */
-
-/* d: the wide editorial card, after Alex's reference "News & Events" (9 Dec 2026: "kak takoj tip, no bolee rasshirennaja versija"), in a's smoked glass.
-   Top: the showroom's photograph and the city large; under a hairline, one cell per address between vertical hairlines. A longer leader (200 px)
-   and a smaller state (x .72) put the card beside the state rather than on it. */
-.atlas__card.gc--d { width: 600px; background: rgba(9, 10, 11, .64); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(239, 237, 232, .24), inset 1px 0 0 rgba(239, 237, 232, .1), inset -1px 0 0 rgba(239, 237, 232, .05), inset 0 -1px 0 rgba(239, 237, 232, .05); }
-.gd__top { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: var(--s5); padding: 20px var(--gc-pad); }
-.gd__ph { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #16191b; }
-.gd__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.gc--d .gc__city { font-size: 40px; line-height: 1; letter-spacing: -.035em; }
-.gc--d .gc__state { margin-top: 8px; }
-.gd__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); border-top: 1px solid var(--gc-line); }
-.gd__cell { padding: 16px var(--gc-pad) 20px; }
-.gd__cell + .gd__cell { border-left: 1px solid var(--gc-line); }
-.gd__line { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); font-size: 14px; line-height: 1.35; color: var(--ivory-2); }
-.gd__shop { display: flex; flex-direction: column; align-items: flex-start; margin-top: 14px; }
-.gd__shop .mark { color: var(--ivory); margin-bottom: 6px; }
-.gd__shop .mark--mclaren { width: 76px; }
-.gd__shop .mark--koenigsegg { width: 80px; }
-.gd__shop .mark--rr { width: 18px; }
-.gd__shop .mark--czinger { width: 48px; }
-.gd__shop .mark--ferrari { width: 16px; }
-.atlas__card.gc--d .gd__site { display: inline-block; min-height: 24px; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: -.005em; color: var(--ivory); }
-.atlas__card.gc--d .gd__site .ico { vertical-align: -1px; margin-left: 2px; }
-.gd__row.is-one .gd__shop { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: var(--s3); }
-.gd__row.is-one .gd__shop .mark { grid-row: span 2; margin: 0; }
-[data-card="d"] .atlas__lead { width: 200px; }
-
-/* no backdrop-filter: the same cards in a denser ink, so the type keeps its contrast with nothing blurred behind it */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .atlas__card.gc--a { background: rgba(16, 18, 19, .92); }
-  .atlas__card.gc--b { background: rgba(43, 46, 48, .94); }
-  .gc--c::before { background: rgba(14, 15, 16, .93); }
-  .atlas__card.gc--d { background: rgba(14, 15, 16, .94); }
+/* ---------- the dealerships as tiles (Alex, 10 Dec 2026: "a chto esli sdelatj cards dlja etih brands?", then over the list without tiles: "kartochki da, variant mne nravitsja boljshe").
+   Each tile is told from the ground by tone alone: no border, no shadow, no blur, no radius (the site's keys are straight), no photograph.
+   The brand's mark is the tile's subject, large and at its top; the name and the number are its caption at the foot. The whole tile opens the dealer's site
+   (the name's link stretched over it); the number stays its own tel: link, raised above that. ---------- */
+@property --tile-lift { syntax: "<color>"; inherits: false; initial-value: rgba(239, 237, 232, .055); }   /* registered, so the tile's lift fades rather than jumps */
+.split__who { margin-top: var(--s6); grid-template-rows: 1fr 1fr; row-gap: var(--gut); }   /* close under the addresses, which they belong to; both rows as tall as the tallest tile */
+.split__col { grid-row: span 2; display: grid; grid-template-rows: subgrid; }   /* tiles side by side share one height; the subgrid takes the gutter from .split__who. Minneapolis: one tile, the same size, in the first column */
+.split__unit { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; justify-items: start; padding: var(--s5) var(--s5) var(--s3);
+  background: linear-gradient(var(--tile-lift, rgba(239, 237, 232, .055)), var(--tile-lift, rgba(239, 237, 232, .055))), var(--ink); transition: --tile-lift .45s var(--ease); }   /* the lift sits on solid ink, so neither the earth nor the switch arc shows through and the tile is one calm tone, never glass */
+.split__slot { display: flex; align-items: center; height: 56px; }
+.split__logo { width: calc(var(--lw) * var(--s, 1) * 1px); background: var(--ivory); opacity: .6; transition: opacity .45s var(--ease); }   /* quieter than the name at rest, full under the pointer or focus (Alex, 10 Dec 2026: "logos mozhno chutj menjshe i priglushitj") */
+/* one optical weight, not one width: sized between equal box area and equal ink area (ink measured on the artwork: McLaren .38, Koenigsegg .19, RR .45, Czinger .29, Ferrari .32) */
+.split__logo.mark--mclaren { --lw: 126; } .split__logo.mark--koenigsegg { --lw: 118; } .split__logo.mark--rr { --lw: 38; } .split__logo.mark--czinger { --lw: 78; } .split__logo.mark--ferrari { --lw: 35; }   /* the balance of 152 / 142 / 46 / 94 / 42, all at .83 */
+@media (min-width: 1600px) { .split__logo { --s: 1.12; } .split__slot { height: 64px; } }
+/* names and numbers 16px (Alex, 9 Dec 2026: "make 16. not 20") */
+.split__unit a { font-size: 16px; font-weight: 500; line-height: 24px; color: var(--ivory); text-wrap: balance; }
+.split__unit > a:not([href^="tel"]) { grid-row: 3; padding-top: var(--s4); }
+.split__unit > a:not([href^="tel"])::after { content: ""; position: absolute; inset: 0; z-index: 0; }   /* the whole tile is the link */
+.split__unit > a[href^="tel"] { grid-row: 4; position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 40px; font-weight: 400; color: var(--ivory-2); font-variant-numeric: tabular-nums; white-space: nowrap; transition: color .3s var(--ease); }
+.split__unit > a[href^="tel"]:hover, .split__unit > a[href^="tel"]:focus-visible { color: var(--ivory); }
+.split__unit .ico { display: inline-block; width: 17px; height: 17px; margin-left: 6px; vertical-align: -3px; transition: transform .45s var(--ease); }
+.split__unit > a:not([href^="tel"]):hover .ico, .split__unit > a:not([href^="tel"]):focus-visible .ico { transform: translate(3px, -3px); }
+.split__unit:has(> a:not([href^="tel"]):hover), .split__unit:has(> a:not([href^="tel"]):focus-visible) { --tile-lift: rgba(239, 237, 232, .085); }
+.split__unit:has(> a:not([href^="tel"]):hover) .split__logo, .split__unit:has(> a:not([href^="tel"]):focus-visible) .split__logo { opacity: 1; }
+.split__unit > a:not([href^="tel"]):focus-visible { outline: none; }
+.split__unit > a:not([href^="tel"]):focus-visible::after { outline: 2px solid var(--ivory); outline-offset: 3px; }
+/* desktop, where the earth runs under the words: a misted window (Alex, 10 Dec 2026: "mozhno ih sdelatj nemnogo zapotevshoje okno tipa?"). The earth and its lights come through
+   as soft glow, nothing readable; a few percent of ivory keeps the pane an object. A cold night window, not a bright card: no white fill, no edge, the colour taken down a little.
+   Without backdrop-filter, and on tablet and phone (the earth has its own band there, so there is nothing behind the pane), the solid tone above. */
+@media (min-width: 1025px) {
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .split__unit { --tile-lift: rgba(239, 237, 232, .045); background: var(--tile-lift); -webkit-backdrop-filter: blur(22px) saturate(.7) brightness(.82); backdrop-filter: blur(22px) saturate(.7) brightness(.82); }
+    .split__unit:has(> a:not([href^="tel"]):hover), .split__unit:has(> a:not([href^="tel"]):focus-visible) { --tile-lift: rgba(239, 237, 232, .075); }
+    /* the switch fades the words and each pane, never their wrapper: an ancestor below full opacity is a backdrop root, and the panes would go flat grey for the fade and then pop their glow back */
+    .globe__swap > * { opacity: 1; }
+    .globe__swap .split__where, .globe__swap .split__unit { opacity: 0; transition: opacity .28s var(--ease), --tile-lift .45s var(--ease); }
+    .globe__swap > .is-on .split__where, .globe__swap > .is-on .split__unit { opacity: 1; transition: opacity .6s var(--ease) .34s, --tile-lift .45s var(--ease); }
+  }
 }
 
-/* ---------- ?map=p, on trial (Alex, 9 Dec 2026: "variant eshe odnoj karti po tomu chto ti nashel na pinterest"). One idea from the Pinterest finds:
-   the map as a grey contour sheet (the "Amsterdam" isolines, a fine coordinate grid), the chosen state a lighter plate with its lines brought up
-   ("Interzone"), and the chosen city's name set very large straight on the map with its coordinates under it ("NYC 01"). The drawing is map.js drawP(). ---------- */
-[data-map="p"] .atlas__stage { background: radial-gradient(90% 80% at 60% 50%, #141516 0, #0f1011 55%, #0b0c0d 100%); }
-/* the city stands on the map, so the card does not say it again (the card keeps its name for assistive technology: aria-label); d keeps its title beside the photograph */
-[data-map="p"] .gc:not(.gc--d) > .gc__head, [data-map="p"] .atlas__card:not(.gc) > .atlas__ct { display: none; }
-[data-map="p"] .gc:not(.gc--d) .gc__addr:first-child { border-top: 0; }
-[data-map="p"] .atlas__card:not(.gc) .atlas__shop:first-child { padding-top: 0; }
-.atlas__big { position: absolute; left: 0; top: 0; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; text-align: right; pointer-events: none;
-  opacity: 0; transition: opacity .35s var(--ease); }
-.atlas__big.is-on { opacity: 1; transition: opacity .8s var(--ease) .15s; }
-.atlas__big b { font-family: var(--display); font-weight: 500; font-size: clamp(72px, calc(150 * var(--u)), 168px); line-height: .9; letter-spacing: -.045em; color: rgba(239, 237, 232, .92); white-space: nowrap; }
-.atlas__big span { margin-top: var(--s4); font-size: 14px; letter-spacing: .02em; font-variant-numeric: tabular-nums; color: var(--ivory-2); white-space: pre; }
-/* the small line crosses the sheet's lines: the same dark halo the city names already carry */
-.atlas__big span { text-shadow: 0 0 2px #0b0c0d, 0 0 4px #0b0c0d, 0 0 8px #0b0c0d, 0 0 14px #0b0c0d; }
-/* d already sets the city large beside its photograph: never twice on one screen */
-[data-map="p"][data-card="d"] .atlas__big { display: none; }
-.atlas__big.is-top { left: var(--pad); top: calc(var(--top) + 112px); align-items: flex-start; text-align: left; }
-.atlas__big.is-top b { font-size: 52px; }
-.atlas__big.is-top span { margin-top: var(--s2); }
+/* ---------- the entrance (map-globe.js, "the entrance"): until the earth has settled its markers wait; while the places fly in, the tiles' own fade transition is off,
+   so the script's per-frame opacity is not chased by the CSS one (the tile itself fades, never a wrapper, so the misted glass blurs throughout) ---------- */
+.globe.is-turning .globe__dot { opacity: 0; visibility: hidden; }
+.globe.is-entering .split__unit { transition: none; }
 
-/* ---------- tablet and phone: the map the whole width; the card slides up from the foot of the map, the chosen dot stays clear above it ---------- */
+/* ---------- the earth ---------- */
+.globe__stage { position: absolute; inset: 0; z-index: 0; }
+.globe__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; transition: opacity .9s var(--ease); }
+.globe.is-drawn canvas { opacity: 1; }
+/* no WebGL: a still of the same earth */
+.globe__still { position: absolute; display: none; max-width: none; }
+.globe.is-still canvas { display: none; }
+.globe.is-still .globe__still { display: block; -webkit-mask-image: linear-gradient(#000 50%, transparent 92%); mask-image: linear-gradient(#000 50%, transparent 92%); }
+.globe.is-still .globe__stage { -webkit-mask-image: linear-gradient(#000 78%, transparent 98%); mask-image: linear-gradient(#000 78%, transparent 98%); }
+@media (min-width: 1025px) {
+  /* the still runs under the words the same way; the mask is on the picture's own box, so the markers keep their strength */
+  .globe.is-still .globe__stage { -webkit-mask: none; mask: none; }
+  .globe.is-still .globe__still { -webkit-mask-image: linear-gradient(90deg, #000 33%, rgba(0,0,0,.9) 43%, rgba(0,0,0,.68) 51%, rgba(0,0,0,.4) 58%, rgba(0,0,0,.16) 66%, rgba(0,0,0,.04) 72%, transparent 76%), linear-gradient(#000 calc(var(--cut) * .5), rgba(0,0,0,.85) calc(var(--cut) * .64), rgba(0,0,0,.5) calc(var(--cut) * .78), rgba(0,0,0,.15) calc(var(--cut) * .9), transparent var(--cut)), linear-gradient(transparent, #000 2.6%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #000 33%, rgba(0,0,0,.9) 43%, rgba(0,0,0,.68) 51%, rgba(0,0,0,.4) 58%, rgba(0,0,0,.16) 66%, rgba(0,0,0,.04) 72%, transparent 76%), linear-gradient(#000 calc(var(--cut) * .5), rgba(0,0,0,.85) calc(var(--cut) * .64), rgba(0,0,0,.5) calc(var(--cut) * .78), rgba(0,0,0,.15) calc(var(--cut) * .9), transparent var(--cut)), linear-gradient(transparent, #000 2.6%); mask-composite: intersect; }
+}
+
+/* ---------- the markers: a point and its word. The chosen one has a hairline ring and the brighter word; the lights under both sink in the shader (quiet), so there is no plate ---------- */
+.globe__dot { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; color: #fff; transition: opacity .3s var(--ease), visibility .3s; }
+.globe__dot.is-off { opacity: 0; visibility: hidden; }   /* out of the frame, or on its way under the words */
+.globe__dot i { position: relative; z-index: 1; width: 5px; height: 5px; border-radius: 50%; background: #f3e9d8; transition: transform .45s var(--ease); }
+.globe__dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 23px; height: 23px; margin: -11.5px 0 0 -11.5px; border: 1px solid rgba(243, 233, 216, .85); border-radius: 50%; opacity: 0; transform: scale(.4); transition: transform .6s var(--ease), opacity .6s var(--ease); }
+.globe__dot:hover::after { opacity: .6; transform: scale(.7); }
+.globe__dot[aria-pressed="true"] i { background: #fff6e6; transform: scale(1.5); }
+.globe__dot[aria-pressed="true"]::after { opacity: 1; transform: none; }
+.globe__dot b { position: absolute; left: 43px; top: 50%; margin-top: -1px; transform: translateY(-50%); font: 400 15px/1.2 var(--text); letter-spacing: .01em; white-space: nowrap; color: var(--ivory-2); transition: color .45s var(--ease); }
+.globe__dot:hover b, .globe__dot[aria-pressed="true"] b, .globe__dot:focus-visible b { color: var(--ivory); }
+.globe__dot:focus-visible { outline: 1px solid var(--ivory); outline-offset: -4px; border-radius: 50%; }
+/* no WebGL: no shader to sink the lights, so a soft patch does it */
+.globe.is-still .globe__dot b { z-index: 0; }
+.globe.is-still .globe__dot b::before { content: ""; position: absolute; z-index: -1; inset: -20px -30px -20px -56px; background: radial-gradient(closest-side, rgba(17, 18, 19, .88) 35%, rgba(17, 18, 19, 0)); }
+
+/* ---------- tablet and phone: heading, cities, places, then the earth in its own band ---------- */
 @media (max-width: 1024px) {
-  .rooms #network { margin-top: var(--s8); }
-  .atlas { --top: 88px; }
-  .atlas__stage { height: clamp(640px, 92svh, 900px); min-height: 0; }
-  .atlas canvas { -webkit-mask-image: linear-gradient(transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 7%, #000 93%, transparent 100%); }
-  .atlas__lead { display: none; }
-  .atlas__card { left: calc(var(--pad) / 2); right: calc(var(--pad) / 2); top: auto; bottom: var(--s4); width: auto; transform: none; translate: 0 calc(100% + 32px); }
-  .atlas__card.is-on { translate: 0 0; }
-  .atlas__shops { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  .atlas__shops .atlas__shop + .atlas__shop { border-top: 0; }
-  /* the glass card as a bottom sheet in the same material: two addresses side by side above 640 px */
-  .atlas__card.gc { width: auto; }
-  .gc__body { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 var(--s6); }
-  .gc__addr + .gc__addr { margin-top: 0; }
-  .atlas__card.gc--c { width: auto; }
-  .gc--c::before { clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 27px); }   /* the key's tip: the plate's corner cut at 56 degrees */
-  [data-card="c"] .atlas__lead { width: 64px; }
-  .atlas__card.gc--d { width: auto; }
-  .gc--d .gd__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+  .globe { display: block; padding: calc(var(--bar) + 16px) 0 0; background: var(--ink); }
+  .split__cities { position: sticky; top: calc(var(--bar) - 8px); z-index: 3; display: grid; justify-self: stretch; grid-template-columns: repeat(2, minmax(0, 320px)); margin: 12px 0 0; padding: 10px var(--pad) 18px; background: linear-gradient(var(--ink) 70%, rgba(11, 12, 13, 0)); }
+  .split__details { padding: 20px var(--pad) 0; }
+  .globe__stage { position: relative; inset: auto; height: 62vw; margin-top: 24px; }
 }
 @media (max-width: 640px) {
-  .atlas__shops { grid-template-columns: 1fr; }
-  .atlas__shops .atlas__shop + .atlas__shop { border-top: 1px solid rgba(11, 12, 13, .14); }
-  .atlas__card { padding: var(--s4) var(--s4) var(--s2); }
-  .atlas__shop { padding-top: var(--s3); }
-  .atlas__ct { font-size: 19px; padding-bottom: var(--s2); }
-  .atlas__marks { gap: 16px; min-height: 22px; }
-  .atlas__marks .mark--mclaren { width: 76px; }
-  .atlas__marks .mark--koenigsegg { width: 80px; }
-  .atlas__marks .mark--rr { width: 19px; }
-  .atlas__marks .mark--czinger { width: 48px; }
-  .atlas__marks .mark--ferrari { width: 16px; }
-  .atlas__name { font-size: 17px; }
-  .atlas__card.gc { --gc-pad: 18px; }
-  .gc__body { grid-template-columns: 1fr; }
-  .gc__addr + .gc__addr { margin-top: 12px; }
-  .gc--c .gc__city { font-size: 32px; }
-  .gd__top { grid-template-columns: 120px minmax(0, 1fr); gap: var(--s4); padding: 14px var(--gc-pad); }
-  .gc--d .gc__city { font-size: 30px; }
-  .gc--d .gc__state { margin-top: 4px; }
-  .gc--d .gd__row { grid-template-columns: 1fr; }
-  .gd__cell { padding: 12px var(--gc-pad) 14px; }
-  .gd__cell + .gd__cell { border-left: 0; border-top: 1px solid var(--gc-line); }
-  .gd__shop { margin-top: 10px; }
-  .gd__shops { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s4); }
-  .gc--c .gc__addr { margin-top: 8px; }
-  .gc__head { padding: 14px var(--gc-pad) 10px; }
-  .gc__city { font-size: 23px; }
-  .gc__addr { padding-top: 12px; }
-  .gc__site .mark--mclaren { width: 76px; }
-  .gc__site .mark--koenigsegg { width: 80px; }
+  .split__city { padding-inline: 12px; gap: 8px; }
+  .split__details h4 { font-size: 44px; }
+  .split__addrs a { display: block; padding: 10px 0; font-size: 18px; }   /* a long street wraps and its arrow follows the last word */
+  .split__addrs .ico { display: inline-block; margin-left: 6px; vertical-align: -2px; }
+  .globe__stage { height: 100vw; margin-top: 16px; }
+  /* one column (Alex, 10 Dec 2026): each address directly over its own dealerships, then the next; two columns here broke the names and let the rows drift apart.
+     The same markup as the desktop's columns, reordered: the address rows and the dealership columns join one grid. */
+  .globe__swap > [data-k] { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .split__where, .split__addrs, .split__who { display: contents; }
+  .split__addrs > li:nth-child(1) { order: 1; margin-top: 6px; } .split__who > :nth-child(1) { order: 2; }
+  .split__addrs > li:nth-child(2) { order: 3; margin-top: var(--s7); } .split__who > :nth-child(2) { order: 4; }   /* the step to the next address is the larger one */
+  .split__col { grid-row: auto; grid-template-rows: none; row-gap: var(--gut); margin-top: var(--s2); }
+  .split__unit { padding: var(--s4) var(--s5) var(--s2); }
+  .split__logo { --s: .86; }
+  .split__slot { height: 48px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .atlas__state::before, .atlas__states > li, .atlas__lead, .atlas__card, .atlas__card.is-on, .atlas__name, .is-away, .atlas canvas, .atlas__dot::after, .atlas__big, .atlas__big.is-on { transition: none !important; }
-}
+@media (prefers-reduced-motion: reduce) { .globe * { transition: none !important; } .split__city:not([aria-pressed="true"]):hover .roll > span { transform: none; } }
+.rm .globe * { transition: none !important; }

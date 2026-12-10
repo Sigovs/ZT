@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A car in the Collection · ZT Automotive Collection</title>
+<meta name="description" content="Vehicle page prototype for ZT Automotive Collection, Charlotte. Internal exploration; listing photographs and data belong to the showrooms that publish them.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/zt-monogram-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<!--CSS-->
+<link rel="stylesheet" href="srp.css?v=7">
+<link rel="stylesheet" href="listbox.css?v=5">
+<link rel="stylesheet" href="panels.css?v=4">
+<link rel="stylesheet" href="vdp.css?v=10">
+<script src="inventory-data.js?v=3"></script>
+<script src="inventory-test.js?v=1"></script><!-- adds its TEST cars only for a car id that starts with "test-" -->
+<script>
+  /* the first photograph is the page's largest paint: ask for it before the body is read */
+  (() => { const id = new URLSearchParams(location.search).get('car'), c = window.ZT_INVENTORY && ZT_INVENTORY.cars.find(x => x.id === id); if (!c) return;
+    const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high'; l.imageSizes = '(max-width: 900px) 100vw, 64vw';
+    const pad = n => String(n).padStart(2, '0');
+    if (c.photos) { const f = pad(c.photos.frames[0]); l.href = `${c.photos.path}${f}-1600.webp`; l.imageSrcset = `${c.photos.path}${f}-800.webp 800w, ${c.photos.path}${f}-1600.webp 1600w`; }
+    else if (c.gallery) { const f = pad(c.photoFrame || 3); l.href = `${c.gallery.path}${f}-1920.webp`; l.imageSrcset = `${c.gallery.path}${f}-800.webp 800w, ${c.gallery.path}${f}-1280.webp 1280w, ${c.gallery.path}${f}-1920.webp 1920w`; }
+    else { l.href = c.cardPhoto + '.webp?v=2'; l.imageSrcset = `${c.cardPhoto}-800.webp?v=2 800w, ${c.cardPhoto}.webp?v=2 1600w`; }
+    document.head.appendChild(l); })();
+</script>
+</head>
+<body class="page-vdp page-vdp-classic">
+
+<!-- deslop-ignore 15: the © sign is a legal mark, not an emoji. deslop-ignore 33: Inter and Inter Tight are the faces set by the project brief (Foundations v1.2). -->
+<a class="skip" href="#top">Skip to the car</a>
+
+<!--CHROME-->
+
+<main id="top" class="vdp vdp--classic" data-ground="dark">
+  <!-- The classic vehicle page (Alex, 10 Dec 2026: "delal bi stranicu VDP otdeljno, bolee klassicheskuju"); the walk-around is
+       vehicle-concept.html. A template for any listing: studio or lot photographs, 1 or 40 of them, 0 or 70 equipment lines,
+       a price, a price with the dealer's fee lines, or "Price on request". Written by vdp.js from inventory-data.js; a field the
+       listing does not give is left out, never filled. -->
+  <div class="vdp__car" data-car></div>
+
+  <!-- an unknown or removed car: honest, never "sold" (we cannot know that) -->
+  <section class="gone" data-gone hidden aria-labelledby="gone-title">
+    <div class="srp__head"><h1 class="srp__say" id="gone-title" tabindex="-1">This car is no longer listed.</h1>
+      </div>
+    <div class="stock is-strip related__floor"><ol class="lots" role="list" aria-label="Cars in the Collection" data-gone-lots></ol></div>
+    <p class="where__go gone__all"><a href="inventory.html" data-all-cars><span>All 11 cars</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+  </section>
+  <noscript><section class="gone"><div class="srp__head"><p class="srp__say">Each car’s page is drawn from the inventory with JavaScript.</p>
+    <p class="where__go"><a href="inventory.html"><span>The inventory lists every car</span></a></p></div></section></noscript>
+</main>
+
+<!-- no car bar: on phones the stuck navigation already carries Inquire, which opens prefilled with this car; one persistent layer (U10) -->
+
+<!-- the full-screen viewer: one photograph at a time, arrows, swipe, the count; Escape and Close return to the photograph that opened it -->
+<div class="viewer viewer--one" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden data-lenis-prevent>
+  <div class="viewer__head"><h2 id="viewer-title" data-viewer-title>Photographs</h2><p class="viewer__n" data-viewer-n aria-live="polite"></p><button class="viewer__zoom" type="button" data-viewer-zoom aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg><span>Zoom</span></button><button class="viewer__close" type="button" data-viewer-close><span>Close</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="viewer__stage" data-viewer-stage>
+    <img alt="" decoding="async" data-viewer-img>
+    <button class="viewer__arrow viewer__arrow--prev" type="button" data-viewer-step="-1" aria-label="Previous photograph"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+    <button class="viewer__arrow viewer__arrow--next" type="button" data-viewer-step="1" aria-label="Next photograph"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <!-- every photograph small, the one on show marked; the arrow keys move along it -->
+  <div class="viewer__rail" data-viewer-rail></div>
+</div>
+
+<!--FOOT-->
+
+<script src="cards.js?v=2"></script>
+<script defer src="chrome.js?v=1"></script>
+<!--ASK-->
+<script src="listbox.js?v=3"></script>
+<script src="panels.js?v=4"></script>
+<script src="vdp.js?v=8"></script>
+</body>
+</html>

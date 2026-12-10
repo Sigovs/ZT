@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory · ZT Automotive Collection</title>
+<meta name="description" content="Inventory prototype for ZT Automotive Collection, Charlotte. Internal exploration; listing photographs and data belong to the showrooms that publish them.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/zt-monogram-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<!--CSS-->
+<link rel="stylesheet" href="srp.css?v=8">
+<link rel="preload" as="image" href="assets/stock/real/koenigsegg-regera.webp?v=2" imagesrcset="assets/stock/real/koenigsegg-regera-800.webp?v=2 800w, assets/stock/real/koenigsegg-regera.webp?v=2 1600w" imagesizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" fetchpriority="high">
+<noscript><style>.srp__controls, .srp__refine-key { display: none; }</style></noscript>
+<link rel="stylesheet" href="listbox.css?v=5">
+<link rel="stylesheet" href="panels.css?v=4">
+</head>
+<body class="page-srp">
+
+<!-- deslop-ignore 15: the © sign is a legal mark, not an emoji. deslop-ignore 33: Inter and Inter Tight are the faces set by the project brief (Foundations v1.2). -->
+<a class="skip" href="#floor">Skip to the cars</a>
+
+<!--CHROME-->
+
+<main id="top" class="srp" data-ground="dark">
+  <!-- SRP_VDP_DIRECTION.md §3. One floor of real cars: the Collection's cars were photographed in one studio from one corner, so they stand
+       side by side at one scale with one set of facts, and the page says plainly that these are 11 of 240.
+       Every figure comes from inventory-data.js (listings read 10 Dec 2026; the 240 and the per-brand counts are the FACETS feed of 24 Nov 2026, always shown with that date). -->
+  <header class="srp__head">
+    <!-- Alex, 10 Dec 2026: a real heading, and the count on its own quieter line under it (it rewrites itself with every filter) -->
+    <h1 class="srp__title" id="srp-title" tabindex="-1">Current Inventory</h1>
+    <p class="srp__count" data-say>Showing 11 of 240</p>
+    <a class="srp__back" href="inventory.html" data-back hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span data-back-label>Back to 11 cars</span></a>
+  </header>
+
+  <!-- the search (Alex, 10 Dec 2026: "search bar kak s drop downs tak i key word"). One band in the homepage finder's language:
+       a keyword field over a row of dropdowns, every list built from the stock with its counts (listbox.js, srp.js).
+       Practical structure after Prestige Imports and Vegas Auto Gallery (keyword, Year/Make/Model, the rest, sort, tags, Clear all);
+       none of their look. Without script the band is hidden and the page is the default list below. -->
+  <div class="srp__controls" data-controls>
+    <p class="srp__testband" data-testband hidden><b>Test data.</b> This view adds about 60 invented listings to check the layout and the filters at scale. Names, figures and photographs do not belong together, and nothing here is for sale. <a href="inventory.html">Leave the test view</a></p>
+    <!-- the condition tabs (Alex, 10 Dec 2026: "tabs perekljuchateli All, New, Certified, Pre-Owned"): the page's primary switch -->
+    <div class="ctabs" role="group" aria-label="Condition" data-ctabs>
+      <button class="ctab" type="button" data-ctab="" aria-pressed="true"><span class="roll"><span>All</span></span><sup></sup></button><button class="ctab" type="button" data-ctab="new" aria-pressed="false"><span class="roll"><span>New</span></span><sup></sup></button><button class="ctab" type="button" data-ctab="certified" aria-pressed="false"><span class="roll"><span>Certified</span></span><sup></sup></button><button class="ctab" type="button" data-ctab="pre-owned" aria-pressed="false"><span class="roll"><span>Pre-Owned</span></span><sup></sup></button>
+    </div>
+    <div class="search" data-band>
+      <form class="search__q" role="search" action="inventory.html" method="get" data-q>
+        <button class="search__go" type="submit" aria-label="Search"><svg class="ico search__glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+        <input id="q" name="q" type="search" aria-label="Search the inventory" placeholder="Make, model, year, color or stock number" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="80">
+        <button class="search__clear" type="button" data-q-clear hidden aria-label="Clear the search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M7 7l10 10"/></svg></button>
+      </form>
+      <div class="search__filters" data-filters role="group" aria-label="Filters"><div class="search__dds" data-dds></div><div class="search__sliders" data-sliders></div></div>
+    </div>
+    <!-- phones: the dropdowns and the sort open in the Inquire panel's frame; this key stays under the search field -->
+    <button class="srp__refine-inline" type="button" data-refine-open aria-haspopup="dialog" aria-controls="refine"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Filter and sort</span><span class="srp__refine-n" data-refine-count hidden></span></button>
+    <div class="srp__bar">
+      <ul class="chips" role="list" aria-label="Active filters" data-chips hidden></ul>
+      <div class="srp__sorthome"><label class="sortby" data-sortbox><span>Sort</span><select name="sort" data-sort>
+        <option value="price-desc">Price, high to low</option>
+        <option value="price-asc">Price, low to high</option>
+        <option value="year-desc">Year, newest first</option>
+        <option value="year-asc">Year, oldest first</option>
+        <option value="miles-asc">Miles, lowest first</option>
+      </select></label></div>
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-status></p>
+
+  <!-- the floor: the homepage Collection card, unchanged (v4.css styles it inside .stock.is-strip); this block only lays the cards on one grid -->
+  <div class="srp__floor stock is-strip" id="floor" tabindex="-1" data-floor>
+    <ol class="lots" role="list" aria-labelledby="srp-title" data-lots><!--CARDS--></ol>
+
+    <!-- long results: 24 at a time, never an endless scroll (the footer and the route stay reachable); ?page= keeps the place -->
+    <div class="srp__more-cars" data-more-cars hidden>
+      <p data-more-say></p>
+      <button class="btn btn--line" type="button" data-more-key><span class="roll"><span>Show 24 more</span></span></button>
+    </div>
+
+    <!-- Compare replaces the grid in place (?compare=), never an overlay. Filled by srp.js -->
+    <section class="cmp" aria-label="Comparison" data-cmp hidden></section>
+
+    <!-- Empty: a designed state. Certified is defined nowhere yet (it could mean McLaren Qualified, Rolls-Royce Provenance or Ferrari Approved): PLACEHOLDER until ZT says. -->
+    <section class="srp__empty" data-empty hidden>
+      <p class="srp__empty-line" data-empty-line></p>
+      <div class="srp__empty-keys">
+        <a class="btn btn--ink" href="index.html#enquire" data-open="inquire" aria-haspopup="dialog" data-topic data-empty-ask><span class="roll"><span data-empty-ask-label>Ask about certified cars</span></span></a>
+        <a class="btn btn--line" href="inventory.html" data-reset><span class="roll"><span>Show all 11</span></span></a>
+      </div>
+      <div class="srp__empty-route" data-empty-route></div>
+    </section>
+
+    <!-- if inventory-data.js fails: a sentence and the showrooms' own inventories, never "0 cars" -->
+    <section class="srp__error" data-error hidden>
+      <p>The inventory could not be loaded just now. Both showrooms list every car on their own sites.</p>
+      <p class="where__go"><a href="https://www.charlottemclaren.com/all-inventory/" rel="noopener"><span>All inventory at McLaren Charlotte</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="https://www.rollsroycemotorcarscharlotte.com/all-inventory/" rel="noopener"><span>All inventory at Rolls-Royce Motor Cars Charlotte</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></p>
+    </section>
+  </div>
+</main>
+
+<!-- phones: the filters and the sort in the Inquire panel's frame; the result count sits on its key. The foot key appears once the
+     key under the search field has left the screen (one bottom layer at a time: this key, or the Compare band) -->
+<button class="srp__refine-key" type="button" data-refine-open aria-haspopup="dialog" aria-controls="refine"><span>Filter and sort</span><span class="srp__refine-n" data-refine-count hidden></span></button>
+<div class="ask-veil ask-veil--refine" data-refine-close hidden></div>
+<aside class="ask ask--refine" id="refine" role="dialog" aria-modal="true" aria-labelledby="refine-title" hidden data-lenis-prevent>
+  <div class="ask__head">
+    <h2 id="refine-title">Filter and sort</h2>
+    <button class="ask__close" type="button" data-refine-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="refine__body" data-refine-body></div>
+  <div class="refine__foot">
+    <button class="refine__clear" type="button" data-refine-clear>Clear all</button>
+    <button class="ask__send" type="button" data-refine-close><span data-refine-show>Show 11 cars</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  </div>
+</aside>
+
+<!-- Compare: a straight ink band at the foot, raised by the cards' Compare tool -->
+<div class="cmpbar" data-cmpbar hidden>
+  <p class="cmpbar__say" aria-live="polite" data-cmpbar-say></p>
+  <div class="cmpbar__keys">
+    <button class="cmpbar__go" type="button" data-cmp-go><span class="roll"><span>Compare</span></span></button>
+    <button class="cmpbar__clear" type="button" data-cmp-clear><span class="roll"><span>Clear</span></span></button>
+  </div>
+</div>
+
+<!--FOOT-->
+
+<script src="inventory-data.js?v=3"></script>
+<script src="inventory-test.js?v=1"></script><!-- adds its TEST cars only under ?test=scale -->
+<script src="cards.js?v=2"></script>
+<script defer src="chrome.js?v=1"></script>
+<script defer src="listbox.js?v=3"></script>
+<script defer src="panels.js?v=4"></script>
+<script defer src="srp.js?v=8"></script>
+<!--ASK-->
+</body>
+</html>

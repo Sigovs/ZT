@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory · ZT Automotive Collection</title>
+<meta name="description" content="Inventory prototype for ZT Automotive Collection, Charlotte. Internal exploration; listing photographs and data belong to the showrooms that publish them.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/zt-monogram-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=56">
+<link rel="stylesheet" href="home.css?v=56">
+<link rel="stylesheet" href="v2.css?v=57">
+<link rel="stylesheet" href="v3.css?v=57">
+<link rel="stylesheet" href="v4.css?v=228">
+<link rel="stylesheet" href="srp.css?v=8">
+<link rel="preload" as="image" href="assets/stock/real/koenigsegg-regera.webp?v=2" imagesrcset="assets/stock/real/koenigsegg-regera-800.webp?v=2 800w, assets/stock/real/koenigsegg-regera.webp?v=2 1600w" imagesizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" fetchpriority="high">
+<noscript><style>.srp__controls, .srp__refine-key { display: none; }</style></noscript>
+<link rel="stylesheet" href="listbox.css?v=5">
+<link rel="stylesheet" href="panels.css?v=4">
+</head>
+<body class="page-srp">
+
+<!-- deslop-ignore 15: the © sign is a legal mark, not an emoji. deslop-ignore 33: Inter and Inter Tight are the faces set by the project brief (Foundations v1.2). -->
+<a class="skip" href="#floor">Skip to the cars</a>
+
+<header class="nav is-stuck" id="nav">
+  <a class="nav__brand" href="index.html" aria-label="ZT Automotive Collection, home">
+    <img class="nav__wordmark" src="assets/zt-collection-wordmark.svg" alt="" width="1791" height="341">
+    <img class="nav__short" src="assets/zt-short-a.svg" alt="" width="489" height="180">
+    <span class="sr-only">ZT Automotive Collection</span>
+  </a>
+  <!-- v7, 8 Dec 2026 · client: "In the header next to logo, put all their brands". Each opens its own column, like the Brands menu. 10 Dec 2026: in the hero's order (McLaren, Rolls-Royce, Ferrari, Koenigsegg, Czinger). -->
+  <nav class="nav__marks" aria-label="Our brands">
+    <a href="inventory.html?brand=mclaren"><span class="mark mark--mclaren" aria-hidden="true"></span><span class="sr-only">McLaren</span></a>
+    <a href="inventory.html?brand=rolls-royce"><span class="mark mark--rr" aria-hidden="true"></span><span class="sr-only">Rolls-Royce</span></a>
+    <a href="inventory.html?brand=ferrari"><span class="mark mark--ferrari" aria-hidden="true"></span><span class="sr-only">Ferrari</span></a>
+    <a href="inventory.html?brand=koenigsegg"><span class="mark mark--koenigsegg" aria-hidden="true"></span><span class="sr-only">Koenigsegg</span></a>
+    <a href="inventory.html?brand=czinger"><span class="mark mark--czinger" aria-hidden="true"></span><span class="sr-only">Czinger</span></a>
+  </nav>
+  <nav class="nav__links" aria-label="Primary">
+    <!-- v7 · client, 8 Dec 2026: "Inventory should be first with a drop down for All inventory, new inventory, pre-owned inventory, certified inventory".
+         Inventory and Brands open ONE panel, the mega menu, each with its own contents (Alex, 9 Dec 2026: "dolzhno bitj iz odnoj sistemi", "mne nado odinakovij"). -->
+    <a href="inventory.html" data-menu="inventory" data-mega="inventory" aria-haspopup="true" aria-expanded="false" aria-controls="mega"><span class="roll"><span>Inventory</span></span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <a href="index.html#marques" data-menu="marques" data-mega="brands" aria-haspopup="true" aria-expanded="false" aria-controls="mega"><span class="roll"><span>Brands</span></span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <a href="index.html#house" data-menu="site"><span class="roll"><span>The house</span></span></a>
+    <a href="index.html#service" data-menu="site"><span class="roll"><span>Service</span></span></a>
+    <a href="index.html#showrooms" data-menu="site"><span class="roll"><span>Showrooms</span></span></a>
+    <a href="index.html#network" data-menu="group"><span class="roll"><span>Group</span></span></a>
+  </nav>
+  <a class="nav__cta" href="index.html#enquire" data-open="inquire" aria-haspopup="dialog"><span class="roll"><span>Inquire</span></span></a>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega">
+    <span class="nav__toggle-label">Menu</span>
+    <svg class="ico ico--open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <svg class="ico ico--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+</header>
+
+<!-- ===== Mega menu — the five luxury brands only (client, 8 Dec 2026: "brand section - only show/list the luxury brands"); the group's other dealerships are no longer listed ===== -->
+<div class="mega" id="mega" aria-label="Site menu" data-lenis-prevent>
+  <div class="mega__inner">
+    <!-- Inventory and Brands, one viewfinder (Alex, 9 Dec 2026: "mne nado odinakovij"; the framed-card grid was "1/10"). The word you point at is the picture you see.
+         The photographs are mood, not the cars behind the links. The four rows land on inventory.html (All, ?condition=new, pre-owned, certified; 10 Dec 2026). -->
+
+    <figure class="mega__frame" aria-hidden="true">
+      <!-- The five Brands photographs are one series: a dark neutral studio or low-key night, the car the only light mass (Alex, 9 Dec 2026: "vse po odnoj priblizitelno cvetovoj palitre").
+           Official sources only; a light global grade (saturation, black point) unifies them, the cars are not retouched. Downloaded 9 Dec 2026.
+           The official Inventory photographs used before (Corvette ZR1X, Mercedes-Maybach S 680; still on disk as menu-inv-new/preowned/certified.jpg) are replaced by the synthetic sequence below.
+           The earlier generated parking-deck set is kept on disk, unwired: assets/img/menu-inv-*.gen.jpg, provenance in assets/img/menu-inv.provenance.json.
+           Brands:
+           Czinger 21C V Max: https://www.czinger.com/model-21c-v-max (vmax-hero-canon.jpg)
+           Ferrari 12Cilindri Spider: https://www.ferrari.com/en-EN/auto/ferrari-12cilindri-spider (design intro close)
+           Koenigsegg CC GT: https://news.cision.com/koenigsegg/r/the-new-koenigsegg-ccgt1,c4382728 (Koenigsegg press release)
+           McLaren 750S Le Mans: https://cars.mclaren.press/models/mclaren-750s/photos (17530-mclaren-750s-le-mans-01.jpeg)
+           Rolls-Royce Black Badge Spectre Series II: https://www.rolls-roycemotorcars.com/en_US/showroom/black-badge-spectre.html -->
+      <!-- Inventory rows 1-4 are ONE SYNTHETIC SEQUENCE: one moment on a salt flat that the camera walks into (fal, google/nano-banana-3/edit, 9 Dec 2026), made from official photographs of each car as references, at Alex's request; disclosed mood images, not a real event or cars for sale.
+           1 inv-all: the five-brand group (seed 5103). 2 inv-new: walked into the group, low, off the front right (seed 7201). 3 inv-pre: the Ferrari's nose. 4 inv-cert: from the Ferrari's driver's seat (seed 7402).
+           Earlier versions of rows 2 and 4 stay on disk, unwired: gen-menu-inv-2-zoom.jpg (a crop), gen-menu-inv-4-inside.jpg (passenger seat).
+           Provenance: assets/img/menu-inv.provenance.json -->
+      <img data-shot="inv-all" src="assets/img/menu-inv-all-brands.jpg?v=1" alt="" loading="lazy" decoding="async" style="--pos:50% 60%">
+      <img data-shot="inv-new" src="assets/img/gen-menu-inv-2-walk.jpg?v=1" alt="" loading="lazy" decoding="async" style="--pos:45% 55%">
+      <img data-shot="inv-pre" src="assets/img/gen-menu-inv-3-detail.jpg?v=1" alt="" loading="lazy" decoding="async" style="--pos:60% 50%">
+      <img data-shot="inv-cert" src="assets/img/gen-menu-inv-4-driver.jpg?v=1" alt="" loading="lazy" decoding="async" style="--pos:55% 50%">
+      <img data-shot="br-czinger" src="assets/img/menu-czinger.jpg?v=2" alt="" loading="lazy" decoding="async" style="--pos:52% 56%">
+      <img data-shot="br-ferrari" src="assets/img/menu-ferrari.jpg?v=2" alt="" loading="lazy" decoding="async" style="--pos:50% 55%">
+      <img data-shot="br-koenigsegg" src="assets/img/menu-koenigsegg.jpg?v=2" alt="" loading="lazy" decoding="async" style="--pos:50% 50%">
+      <img data-shot="br-mclaren" src="assets/img/menu-mclaren.jpg?v=2" alt="" loading="lazy" decoding="async" style="--pos:50% 52%">
+      <img data-shot="br-rr" src="assets/img/menu-rolls-royce.jpg?v=2" alt="" loading="lazy" decoding="async" style="--pos:50% 53%">
+    </figure>
+    <div class="mega__lists">
+      <div class="mega__list" data-panel="inventory" hidden>
+        <p class="mega__label">Inventory</p>
+        <ul role="list" data-group="inventory" aria-label="Inventory">
+          <li class="mrow" data-shot="inv-all"><a class="mrow__main" href="inventory.html"><span class="mrow__word">All inventory</span></a><span class="mrow__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></li>
+          <li class="mrow" data-shot="inv-new"><a class="mrow__main" href="inventory.html?condition=new"><span class="mrow__word">New inventory</span></a><span class="mrow__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></li>
+          <li class="mrow" data-shot="inv-pre"><a class="mrow__main" href="inventory.html?condition=pre-owned"><span class="mrow__word">Pre-owned inventory</span></a><span class="mrow__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></li>
+          <li class="mrow" data-shot="inv-cert"><a class="mrow__main" href="inventory.html?condition=certified"><span class="mrow__word">Certified inventory</span></a><span class="mrow__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></li>
+        </ul>
+      </div>
+      <div class="mega__list" data-panel="brands">
+        <p class="mega__label">Brands</p>
+        <ul role="list" data-group="marques" aria-label="Our brands">
+          <li class="mrow" data-shot="br-mclaren"><a class="mrow__main" href="inventory.html?brand=mclaren"><span class="mark mark--mclaren" aria-hidden="true"></span><span class="sr-only">McLaren inventory</span></a><span class="mrow__meta">Charlotte</span><span class="mrow__ctas"><a class="mrow__cta" href="https://www.charlottemclaren.com/" rel="noopener" aria-label="McLaren showroom website">Showroom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><span class="mrow__go" aria-hidden="true">Inventory</span></span><span class="mrow__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></li>
+          <li class="mrow" data-shot="br-rr"><a class="mrow__main" href="inventory.html?brand=rolls-royce"><span class="mark mark--rr" aria-hidden="true"></span><span class="sr-only">Rolls-Royce inventory</span></a><span class="mrow__meta">Charlotte</span><span class="mrow__ctas"><a class="mrow__cta" href="https://www.rollsroycemotorcarscharlotte.com/" rel="noopener" aria-label="Rolls-Royce showroom website">Showroom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><span class="mrow__go" aria-hidden="true">Inventory</span></span><span class="mrow__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></li>
+          <!-- Twin Cities Performance Ferrari: ownership per client, 8 Dec 2026; not in ZT public releases -->
+          <li class="mrow" data-shot="br-ferrari"><a class="mrow__main" href="inventory.html?brand=ferrari"><span class="mark mark--ferrari" aria-hidden="true"></span><span class="sr-only">Ferrari inventory</span></a><span class="mrow__meta">Minneapolis</span><span class="mrow__ctas"><a class="mrow__cta" href="https://www.twincitiesperformance.com/" rel="noopener" aria-label="Ferrari showroom website">Showroom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><span class="mrow__go" aria-hidden="true">Inventory</span></span><span class="mrow__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></li>
+          <li class="mrow" data-shot="br-koenigsegg"><a class="mrow__main" href="inventory.html?brand=koenigsegg"><span class="mark mark--koenigsegg" aria-hidden="true"></span><span class="sr-only">Koenigsegg inventory</span></a><span class="mrow__meta">Charlotte</span><span class="mrow__ctas"><a class="mrow__cta" href="https://www.koenigseggnc.com/" rel="noopener" aria-label="Koenigsegg showroom website">Showroom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><span class="mrow__go" aria-hidden="true">Inventory</span></span><span class="mrow__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></li>
+          <li class="mrow" data-shot="br-czinger"><a class="mrow__main" href="inventory.html?brand=czinger"><span class="mark mark--czinger" aria-hidden="true"></span><span class="sr-only">Czinger inventory</span></a><span class="mrow__meta">Charlotte</span><span class="mrow__ctas"><a class="mrow__cta" href="https://www.czingerclt.com/" rel="noopener" aria-label="Czinger showroom website">Showroom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><span class="mrow__go" aria-hidden="true">Inventory</span></span><span class="mrow__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <nav class="mega__site" data-group="site" aria-label="Sections">
+      <a href="inventory.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5h14l2 5v5H3zM3 13h18M7 18v2M17 18v2"/></svg> Inventory</a>
+      <a href="index.html#house"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg> The house</a>
+      <a href="index.html#service"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg> Service</a>
+      <a href="index.html#trade"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg> Buy, sell, trade</a>
+      <a href="index.html#showrooms"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg> Showrooms</a>
+      <a href="index.html#journal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg> News and Events</a>
+      <a class="mega__enquire" href="index.html#enquire" data-open="inquire" aria-haspopup="dialog">Inquire <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</div>
+<div class="mega-veil" aria-hidden="true"></div>
+
+<main id="top" class="srp" data-ground="dark">
+  <!-- SRP_VDP_DIRECTION.md §3. One floor of real cars: the Collection's cars were photographed in one studio from one corner, so they stand
+       side by side at one scale with one set of facts, and the page says plainly that these are 11 of 240.
+       Every figure comes from inventory-data.js (listings read 10 Dec 2026; the 240 and the per-brand counts are the FACETS feed of 24 Nov 2026, always shown with that date). -->
+  <header class="srp__head">
+    <!-- Alex, 10 Dec 2026: a real heading, and the count on its own quieter line under it (it rewrites itself with every filter) -->
+    <h1 class="srp__title" id="srp-title" tabindex="-1">Current Inventory</h1>
+    <p class="srp__count" data-say>Showing 11 of 240</p>
+    <a class="srp__back" href="inventory.html" data-back hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span data-back-label>Back to 11 cars</span></a>
+  </header>
+
+  <!-- the search (Alex, 10 Dec 2026: "search bar kak s drop downs tak i key word"). One band in the homepage finder's language:
+       a keyword field over a row of dropdowns, every list built from the stock with its counts (listbox.js, srp.js).
+       Practical structure after Prestige Imports and Vegas Auto Gallery (keyword, Year/Make/Model, the rest, sort, tags, Clear all);
+       none of their look. Without script the band is hidden and the page is the default list below. -->
+  <div class="srp__controls" data-controls>
+    <p class="srp__testband" data-testband hidden><b>Test data.</b> This view adds about 60 invented listings to check the layout and the filters at scale. Names, figures and photographs do not belong together, and nothing here is for sale. <a href="inventory.html">Leave the test view</a></p>
+    <!-- the condition tabs (Alex, 10 Dec 2026: "tabs perekljuchateli All, New, Certified, Pre-Owned"): the page's primary switch -->
+    <div class="ctabs" role="group" aria-label="Condition" data-ctabs>
+      <button class="ctab" type="button" data-ctab="" aria-pressed="true"><span class="roll"><span>All</span></span><sup></sup></button><button class="ctab" type="button" data-ctab="new" aria-pressed="false"><span class="roll"><span>New</span></span><sup></sup></button><button class="ctab" type="button" data-ctab="certified" aria-pressed="false"><span class="roll"><span>Certified</span></span><sup></sup></button><button class="ctab" type="button" data-ctab="pre-owned" aria-pressed="false"><span class="roll"><span>Pre-Owned</span></span><sup></sup></button>
+    </div>
+    <div class="search" data-band>
+      <form class="search__q" role="search" action="inventory.html" method="get" data-q>
+        <button class="search__go" type="submit" aria-label="Search"><svg class="ico search__glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+        <input id="q" name="q" type="search" aria-label="Search the inventory" placeholder="Make, model, year, color or stock number" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="80">
+        <button class="search__clear" type="button" data-q-clear hidden aria-label="Clear the search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M7 7l10 10"/></svg></button>
+      </form>
+      <div class="search__filters" data-filters role="group" aria-label="Filters"><div class="search__dds" data-dds></div><div class="search__sliders" data-sliders></div></div>
+    </div>
+    <!-- phones: the dropdowns and the sort open in the Inquire panel's frame; this key stays under the search field -->
+    <button class="srp__refine-inline" type="button" data-refine-open aria-haspopup="dialog" aria-controls="refine"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Filter and sort</span><span class="srp__refine-n" data-refine-count hidden></span></button>
+    <div class="srp__bar">
+      <ul class="chips" role="list" aria-label="Active filters" data-chips hidden></ul>
+      <div class="srp__sorthome"><label class="sortby" data-sortbox><span>Sort</span><select name="sort" data-sort>
+        <option value="price-desc">Price, high to low</option>
+        <option value="price-asc">Price, low to high</option>
+        <option value="year-desc">Year, newest first</option>
+        <option value="year-asc">Year, oldest first</option>
+        <option value="miles-asc">Miles, lowest first</option>
+      </select></label></div>
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-status></p>
+
+  <!-- the floor: the homepage Collection card, unchanged (v4.css styles it inside .stock.is-strip); this block only lays the cards on one grid -->
+  <div class="srp__floor stock is-strip" id="floor" tabindex="-1" data-floor>
+    <ol class="lots" role="list" aria-labelledby="srp-title" data-lots>
+        <li class="lot" data-marque="koenigsegg" data-id="2020-koenigsegg-regera-4608"><a href="vehicle.html?car=2020-koenigsegg-regera-4608" aria-label="Pre-owned 2020 Koenigsegg Regera, 4,188 miles, $3,399,996. View details">
+          <span class="lot__car lot__car--photo"><img src="assets/stock/real/koenigsegg-regera.webp?v=2" srcset="assets/stock/real/koenigsegg-regera-800.webp?v=2 800w, assets/stock/real/koenigsegg-regera.webp?v=2 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" width="1600" height="1067" alt="" fetchpriority="high" decoding="async"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--koenigsegg" aria-hidden="true"></span><b>Regera</b></span>
+          <span class="lot__facts"><span>Pre-owned 2020</span><span>4,188 mi</span><span class="lot__price">$3,399,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2020 Koenigsegg Regera" data-url="vehicle.html?car=2020-koenigsegg-regera-4608" data-id="2020-koenigsegg-regera-4608">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2020 Koenigsegg Regera" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2020 Koenigsegg Regera" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2020 Koenigsegg Regera to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a><button type="button" data-tool="compare" aria-pressed="false" aria-label="Compare 2020 Koenigsegg Regera" data-tip="Compare"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7v9h-7zM13.5 6.5h7v9h-7zM3 19h18"/></svg></button>
+        </div></li>
+        <li class="lot" data-marque="mclaren" data-id="2019-mclaren-senna-5340"><a href="vehicle.html?car=2019-mclaren-senna-5340" aria-label="Pre-owned 2019 McLaren Senna, 7,826 miles, $2,999,996. View details">
+          <span class="lot__car lot__car--photo"><img src="assets/stock/real/mclaren-senna.webp?v=2" srcset="assets/stock/real/mclaren-senna-800.webp?v=2 800w, assets/stock/real/mclaren-senna.webp?v=2 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" width="1600" height="1067" alt="" fetchpriority="high" decoding="async"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--mclaren" aria-hidden="true"></span><b>Senna</b></span>
+          <span class="lot__facts"><span>Pre-owned 2019</span><span>7,826 mi</span><span class="lot__price">$2,999,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2019 McLaren Senna" data-url="vehicle.html?car=2019-mclaren-senna-5340" data-id="2019-mclaren-senna-5340">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2019 McLaren Senna" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2019 McLaren Senna" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2019 McLaren Senna to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a><button type="button" data-tool="compare" aria-pressed="false" aria-label="Compare 2019 McLaren Senna" data-tip="Compare"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7v9h-7zM13.5 6.5h7v9h-7zM3 19h18"/></svg></button>
+        </div></li>
+        <li class="lot" data-marque="mclaren" data-id="2021-mclaren-elva-2193"><a href="vehicle.html?car=2021-mclaren-elva-2193" aria-label="Pre-owned 2021 McLaren Elva, 292 miles, $1,499,996. View details">
+          <span class="lot__car lot__car--photo"><img src="assets/stock/real/mclaren-elva.webp?v=2" srcset="assets/stock/real/mclaren-elva-800.webp?v=2 800w, assets/stock/real/mclaren-elva.webp?v=2 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" width="1600" height="1067" alt="" fetchpriority="high" decoding="async"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--mclaren" aria-hidden="true"></span><b>Elva</b></span>
+          <span class="lot__facts"><span>Pre-owned 2021</span><span>292 mi</span><span class="lot__price">$1,499,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2021 McLaren Elva" data-url="vehicle.html?car=2021-mclaren-elva-2193" data-id="2021-mclaren-elva-2193">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2021 McLaren Elva" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2021 McLaren Elva" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2021 McLaren Elva to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a><button type="button" data-tool="compare" aria-pressed="false" aria-label="Compare 2021 McLaren Elva" data-tip="Compare"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7v9h-7zM13.5 6.5h7v9h-7zM3 19h18"/></svg></button>
+        </div></li>
+        <li class="lot" data-marque="ferrari" data-id="2020-ferrari-488-pista-spider-4775"><a href="vehicle.html?car=2020-ferrari-488-pista-spider-4775" aria-label="Pre-owned 2020 Ferrari 488 Pista Spider, 4,750 miles, $1,387,996. View details">
+          <span class="lot__car lot__car--photo"><img src="assets/stock/real/ferrari-488-pista-spider.webp?v=2" srcset="assets/stock/real/ferrari-488-pista-spider-800.webp?v=2 800w, assets/stock/real/ferrari-488-pista-spider.webp?v=2 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--ferrari" aria-hidden="true"></span><b>488 Pista Spider</b></span>
+          <span class="lot__facts"><span>Pre-owned 2020</span><span>4,750 mi</span><span class="lot__price">$1,387,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2020 Ferrari 488 Pista Spider" data-url="vehicle.html?car=2020-ferrari-488-pista-spider-4775" data-id="2020-ferrari-488-pista-spider-4775">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2020 Ferrari 488 Pista Spider" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2020 Ferrari 488 Pista Spider" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2020 Ferrari 488 Pista Spider to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a><button type="button" data-tool="compare" aria-pressed="false" aria-label="Compare 2020 Ferrari 488 Pista Spider" data-tip="Compare"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7v9h-7zM13.5 6.5h7v9h-7zM3 19h18"/></svg></button>
+        </div></li>
+        <li class="lot" data-marque="ferrari" data-id="2023-ferrari-812-gts-5049"><a href="vehicle.html?car=2023-ferrari-812-gts-5049" aria-label="Pre-owned 2023 Ferrari 812 GTS, 2,049 miles, $799,996. View details">
+          <span class="lot__car lot__car--photo"><img src="assets/stock/real/ferrari-812-gts.webp?v=2" srcset="assets/stock/real/ferrari-812-gts-800.webp?v=2 800w, assets/stock/real/ferrari-812-gts.webp?v=2 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--ferrari" aria-hidden="true"></span><b>812 GTS</b></span>
+          <span class="lot__facts"><span>Pre-owned 2023</span><span>2,049 mi</span><span class="lot__price">$799,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2023 Ferrari 812 GTS" data-url="vehicle.html?car=2023-ferrari-812-gts-5049" data-id="2023-ferrari-812-gts-5049">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2023 Ferrari 812 GTS" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2023 Ferrari 812 GTS" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2023 Ferrari 812 GTS to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a><button type="button" data-tool="compare" aria-pressed="false" aria-label="Compare 2023 Ferrari 812 GTS" data-tip="Compare"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7v9h-7zM13.5 6.5h7v9h-7zM3 19h18"/></svg></button>
+        </div></li>
+        <li class="lot" data-marque="ferrari" data-id="2024-ferrari-sf90-spider-5283"><a href="vehicle.html?car=2024-ferrari-sf90-spider-5283" aria-label="Pre-owned 2024 Ferrari SF90 Spider, 2,141 miles, $699,996. View details">
+          <span class="lot__car lot__car--photo"><img src="assets/stock/real/ferrari-sf90-spider.webp?v=2" srcset="assets/stock/real/ferrari-sf90-spider-800.webp?v=2 800w, assets/stock/real/ferrari-sf90-spider.webp?v=2 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--ferrari" aria-hidden="true"></span><b>SF90 Spider</b></span>
+          <span class="lot__facts"><span>Pre-owned 2024</span><span>2,141 mi</span><span class="lot__price">$699,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2024 Ferrari SF90 Spider" data-url="vehicle.html?car=2024-ferrari-sf90-spider-5283" data-id="2024-ferrari-sf90-spider-5283">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2024 Ferrari SF90 Spider" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2024 Ferrari SF90 Spider" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2024 Ferrari SF90 Spider to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a><button type="button" data-tool="compare" aria-pressed="false" aria-label="Compare 2024 Ferrari SF90 Spider" data-tip="Compare"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7v9h-7zM13.5 6.5h7v9h-7zM3 19h18"/></svg></button>
+        </div></li>
+        <li class="lot" data-marque="rolls-royce" data-id="2027-rolls-royce-phantom-5252"><a href="vehicle.html?car=2027-rolls-royce-phantom-5252" aria-label="New 2027 Rolls-Royce Phantom, 55 miles, $619,150. View details">
+          <span class="lot__car lot__car--photo"><img src="assets/stock/real/rollsroyce-phantom.webp?v=2" srcset="assets/stock/real/rollsroyce-phantom-800.webp?v=2 800w, assets/stock/real/rollsroyce-phantom.webp?v=2 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--rolls-royce" aria-hidden="true"></span><b>Phantom</b></span>
+          <span class="lot__facts"><span>New 2027</span><span>55 mi</span><span class="lot__price">$619,150</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2027 Rolls-Royce Phantom" data-url="vehicle.html?car=2027-rolls-royce-phantom-5252" data-id="2027-rolls-royce-phantom-5252">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2027 Rolls-Royce Phantom" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2027 Rolls-Royce Phantom" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2027 Rolls-Royce Phantom to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a><button type="button" data-tool="compare" aria-pressed="false" aria-label="Compare 2027 Rolls-Royce Phantom" data-tip="Compare"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7v9h-7zM13.5 6.5h7v9h-7zM3 19h18"/></svg></button>
+        </div></li>
+        <li class="lot" data-marque="rolls-royce" data-id="2027-rolls-royce-black-badge-cullinan-5245"><a href="vehicle.html?car=2027-rolls-royce-black-badge-cullinan-5245" aria-label="New 2027 Rolls-Royce Black Badge Cullinan, 28 miles, $548,250. View details">
+          <span class="lot__car lot__car--photo"><img src="assets/stock/real/rollsroyce-bb-cullinan.webp?v=2" srcset="assets/stock/real/rollsroyce-bb-cullinan-800.webp?v=2 800w, assets/stock/real/rollsroyce-bb-cullinan.webp?v=2 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--rolls-royce" aria-hidden="true"></span><b>Black Badge Cullinan</b></span>
+          <span class="lot__facts"><span>New 2027</span><span>28 mi</span><span class="lot__price">$548,250</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2027 Rolls-Royce Black Badge Cullinan" data-url="vehicle.html?car=2027-rolls-royce-black-badge-cullinan-5245" data-id="2027-rolls-royce-black-badge-cullinan-5245">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2027 Rolls-Royce Black Badge Cullinan" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2027 Rolls-Royce Black Badge Cullinan" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2027 Rolls-Royce Black Badge Cullinan to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a><button type="button" data-tool="compare" aria-pressed="false" aria-label="Compare 2027 Rolls-Royce Black Badge Cullinan" data-tip="Compare"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7v9h-7zM13.5 6.5h7v9h-7zM3 19h18"/></svg></button>
+        </div></li>
+        <li class="lot" data-marque="mclaren" data-id="2027-mclaren-750s-spider-5312"><a href="vehicle.html?car=2027-mclaren-750s-spider-5312" aria-label="New 2027 McLaren 750S Spider, 30 miles, $448,996. View details">
+          <span class="lot__car lot__car--photo"><img src="assets/stock/real/mclaren-750s-spider.webp?v=2" srcset="assets/stock/real/mclaren-750s-spider-800.webp?v=2 800w, assets/stock/real/mclaren-750s-spider.webp?v=2 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--mclaren" aria-hidden="true"></span><b>750S Spider</b></span>
+          <span class="lot__facts"><span>New 2027</span><span>30 mi</span><span class="lot__price">$448,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2027 McLaren 750S Spider" data-url="vehicle.html?car=2027-mclaren-750s-spider-5312" data-id="2027-mclaren-750s-spider-5312">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2027 McLaren 750S Spider" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2027 McLaren 750S Spider" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2027 McLaren 750S Spider to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a><button type="button" data-tool="compare" aria-pressed="false" aria-label="Compare 2027 McLaren 750S Spider" data-tip="Compare"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7v9h-7zM13.5 6.5h7v9h-7zM3 19h18"/></svg></button>
+        </div></li>
+        <li class="lot" data-marque="rolls-royce" data-id="2025-rolls-royce-black-badge-ghost-4623"><a href="vehicle.html?car=2025-rolls-royce-black-badge-ghost-4623" aria-label="Pre-owned 2025 Rolls-Royce Black Badge Ghost, 10,654 miles, $419,996. View details">
+          <span class="lot__car lot__car--photo"><img src="assets/stock/real/rollsroyce-bb-ghost.webp?v=2" srcset="assets/stock/real/rollsroyce-bb-ghost-800.webp?v=2 800w, assets/stock/real/rollsroyce-bb-ghost.webp?v=2 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--rolls-royce" aria-hidden="true"></span><b>Black Badge Ghost</b></span>
+          <span class="lot__facts"><span>Pre-owned 2025</span><span>10,654 mi</span><span class="lot__price">$419,996</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2025 Rolls-Royce Black Badge Ghost" data-url="vehicle.html?car=2025-rolls-royce-black-badge-ghost-4623" data-id="2025-rolls-royce-black-badge-ghost-4623">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2025 Rolls-Royce Black Badge Ghost" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2025 Rolls-Royce Black Badge Ghost" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2025 Rolls-Royce Black Badge Ghost to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a><button type="button" data-tool="compare" aria-pressed="false" aria-label="Compare 2025 Rolls-Royce Black Badge Ghost" data-tip="Compare"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7v9h-7zM13.5 6.5h7v9h-7zM3 19h18"/></svg></button>
+        </div></li>
+        <li class="lot" data-marque="czinger" data-id="2026-czinger-21c-4609"><a href="vehicle.html?car=2026-czinger-21c-4609" aria-label="New 2026 Czinger 21C, 15 miles, Price on request. View details">
+          <span class="lot__car lot__car--photo"><img src="assets/stock/real/czinger-21c.webp?v=2" srcset="assets/stock/real/czinger-21c-800.webp?v=2 800w, assets/stock/real/czinger-21c.webp?v=2 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></span>
+          <span class="lot__body"><span class="lot__id"><span class="mark mark--czinger" aria-hidden="true"></span><b>21C</b></span>
+          <span class="lot__facts"><span>New 2026</span><span>15 mi</span><span class="lot__price">Price on request</span></span></span>
+          <span class="lot__go" aria-hidden="true"><b>View Details</b><svg viewBox="0 0 20 20"><path d="M5.8 5.8h8.3v8.3M14.1 5.8 5.8 14.1"/></svg></span>
+        </a><div class="lot__tools" data-name="2026 Czinger 21C" data-url="vehicle.html?car=2026-czinger-21c-4609" data-id="2026-czinger-21c-4609">
+          <button type="button" data-tool="save" aria-pressed="false" aria-label="Save 2026 Czinger 21C" data-tip="Save"><svg viewBox="0 0 24 24"><path d="M7 4.5h10V20l-5-4-5 4z"/></svg></button><button type="button" data-tool="share" aria-label="Share 2026 Czinger 21C" data-tip="Share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/></svg></button><a data-tool="text" href="sms:?&amp;body=" aria-label="Text 2026 Czinger 21C to a phone" data-tip="Text"><svg viewBox="0 0 24 24"><path d="M4 5h16v11.5h-9L7 20v-3.5H4zM8 9.3h8M8 12.5h5"/></svg></a><button type="button" data-tool="compare" aria-pressed="false" aria-label="Compare 2026 Czinger 21C" data-tip="Compare"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h7v9h-7zM13.5 6.5h7v9h-7zM3 19h18"/></svg></button>
+        </div></li>
+    </ol>
+
+    <!-- long results: 24 at a time, never an endless scroll (the footer and the route stay reachable); ?page= keeps the place -->
+    <div class="srp__more-cars" data-more-cars hidden>
+      <p data-more-say></p>
+      <button class="btn btn--line" type="button" data-more-key><span class="roll"><span>Show 24 more</span></span></button>
+    </div>
+
+    <!-- Compare replaces the grid in place (?compare=), never an overlay. Filled by srp.js -->
+    <section class="cmp" aria-label="Comparison" data-cmp hidden></section>
+
+    <!-- Empty: a designed state. Certified is defined nowhere yet (it could mean McLaren Qualified, Rolls-Royce Provenance or Ferrari Approved): PLACEHOLDER until ZT says. -->
+    <section class="srp__empty" data-empty hidden>
+      <p class="srp__empty-line" data-empty-line></p>
+      <div class="srp__empty-keys">
+        <a class="btn btn--ink" href="index.html#enquire" data-open="inquire" aria-haspopup="dialog" data-topic data-empty-ask><span class="roll"><span data-empty-ask-label>Ask about certified cars</span></span></a>
+        <a class="btn btn--line" href="inventory.html" data-reset><span class="roll"><span>Show all 11</span></span></a>
+      </div>
+      <div class="srp__empty-route" data-empty-route></div>
+    </section>
+
+    <!-- if inventory-data.js fails: a sentence and the showrooms' own inventories, never "0 cars" -->
+    <section class="srp__error" data-error hidden>
+      <p>The inventory could not be loaded just now. Both showrooms list every car on their own sites.</p>
+      <p class="where__go"><a href="https://www.charlottemclaren.com/all-inventory/" rel="noopener"><span>All inventory at McLaren Charlotte</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a><a href="https://www.rollsroycemotorcarscharlotte.com/all-inventory/" rel="noopener"><span>All inventory at Rolls-Royce Motor Cars Charlotte</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></p>
+    </section>
+  </div>
+</main>
+
+<!-- phones: the filters and the sort in the Inquire panel's frame; the result count sits on its key. The foot key appears once the
+     key under the search field has left the screen (one bottom layer at a time: this key, or the Compare band) -->
+<button class="srp__refine-key" type="button" data-refine-open aria-haspopup="dialog" aria-controls="refine"><span>Filter and sort</span><span class="srp__refine-n" data-refine-count hidden></span></button>
+<div class="ask-veil ask-veil--refine" data-refine-close hidden></div>
+<aside class="ask ask--refine" id="refine" role="dialog" aria-modal="true" aria-labelledby="refine-title" hidden data-lenis-prevent>
+  <div class="ask__head">
+    <h2 id="refine-title">Filter and sort</h2>
+    <button class="ask__close" type="button" data-refine-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="refine__body" data-refine-body></div>
+  <div class="refine__foot">
+    <button class="refine__clear" type="button" data-refine-clear>Clear all</button>
+    <button class="ask__send" type="button" data-refine-close><span data-refine-show>Show 11 cars</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  </div>
+</aside>
+
+<!-- Compare: a straight ink band at the foot, raised by the cards' Compare tool -->
+<div class="cmpbar" data-cmpbar hidden>
+  <p class="cmpbar__say" aria-live="polite" data-cmpbar-say></p>
+  <div class="cmpbar__keys">
+    <button class="cmpbar__go" type="button" data-cmp-go><span class="roll"><span>Compare</span></span></button>
+    <button class="cmpbar__clear" type="button" data-cmp-clear><span class="roll"><span>Clear</span></span></button>
+  </div>
+</div>
+
+<footer class="foot" id="foot">
+  <div class="foot__top">
+    <a class="foot__brand" href="index.html" aria-label="ZT Automotive Collection, home"><img class="foot__wordmark" src="assets/zt-collection-wordmark.svg" alt="" width="1791" height="341" loading="lazy"><span class="sr-only">ZT Automotive Collection</span></a>
+    <nav class="foot__nav" aria-label="Footer">
+      <div><h2>Brands</h2><a href="inventory.html?brand=mclaren">McLaren</a><a href="inventory.html?brand=rolls-royce">Rolls-Royce</a><a href="inventory.html?brand=ferrari">Ferrari</a><a href="inventory.html?brand=koenigsegg">Koenigsegg</a><a href="inventory.html?brand=czinger">Czinger</a></div>
+      <div><h2>The Collection</h2><a href="index.html#house">The house</a><a href="inventory.html">Inventory</a><a href="index.html#service">Service</a><a href="index.html#trade">Buy, sell, trade</a><a href="index.html#showrooms">Showrooms</a><a href="index.html#journal">News and Events</a></div>
+      <div><h2>ZT Automotive</h2><a href="index.html#network">Group dealerships</a><a href="https://www.ztautogroup.com/" rel="noopener">ztautogroup.com</a><a href="https://www.ztautogroup.com/careers/" rel="noopener">Careers</a><a href="https://www.ztautogroup.com/zt-automotive-foundation/" rel="noopener">Foundation</a><a href="https://investor.ztcorporate.com/" rel="noopener">Investors</a></div>
+      <div><h2>Follow</h2><a href="https://www.instagram.com/ztautogroup/" rel="noopener">Instagram</a><a href="https://www.facebook.com/ZTAutomotive/" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/ztautomotive/" rel="noopener">LinkedIn</a><a href="index.html#enquire" data-open="inquire" aria-haspopup="dialog">Inquire</a></div>
+    </nav>
+  </div>
+  <div class="foot__base">
+    <p>© 2026 ZT Automotive</p>
+    <p><a href="https://www.ztautogroup.com/privacy-policy/" rel="noopener">Privacy policy</a></p>
+    <p class="foot__credits">Powered by All Auto Network</p>
+  </div>
+</footer>
+
+<script src="inventory-data.js?v=3"></script>
+<script src="inventory-test.js?v=1"></script><!-- adds its TEST cars only under ?test=scale -->
+<script src="cards.js?v=2"></script>
+<script defer src="chrome.js?v=1"></script>
+<script defer src="listbox.js?v=3"></script>
+<script defer src="panels.js?v=4"></script>
+<script defer src="srp.js?v=8"></script>
+<div class="ask-veil" data-ask-close hidden></div>
+<aside class="ask" id="inquire" role="dialog" aria-modal="true" aria-labelledby="ask-title" hidden data-lenis-prevent data-placeholder="form not connected">
+  <div class="ask__head">
+    <h2 id="ask-title">Inquire</h2>
+    <button class="ask__close" type="button" data-ask-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <p class="ask__lede">Tell us which car or brand you are interested in, and the Collection team in Charlotte will reply.</p>
+  <form class="ask__form" data-ask-form novalidate>
+    <div class="ask__row">
+      <label><span>First name</span><input name="first" autocomplete="given-name" required></label>
+      <label><span>Last name</span><input name="last" autocomplete="family-name" required></label>
+    </div>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+    <label><span>Brand</span><select name="brand"><option value="">Any brand</option><option>Czinger</option><option>Ferrari</option><option>Koenigsegg</option><option>McLaren</option><option>Rolls-Royce</option></select></label>
+    <label><span>Message</span><textarea name="message" rows="4" placeholder="The car, a question, a time to call"></textarea></label>
+    <button class="ask__send" type="submit"><span>Send inquiry</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    <p class="ask__note" data-ask-note aria-live="polite"></p>
+  </form>
+  <p class="ask__call">Or call <a href="tel:+17042480009">(704) 248-0009</a></p>
+</aside>
+<script defer src="inquire.js?v=2"></script>
+</body>
+</html>

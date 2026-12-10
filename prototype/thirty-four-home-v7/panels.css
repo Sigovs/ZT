@@ -1,0 +1,76 @@
+/* ZT · Share and Text to phone (panels.js), 10 Dec 2026. The Inquire panel's frame (v4.css .ask: paper, ink words, the same
+   slide from the right), with the few parts it does not have: the phone field with its +1, the two immediate share keys,
+   a drawn checkbox. Words keep their padding from every edge (spacing I6). */
+.ask--panel.is-open { transform: none; }
+.ask-veil--panel.is-open { opacity: 1; }
+.ask--panel .ask__close:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.ask--panel .ask__lede { color: var(--ink); font-size: 17px; }
+
+/* ---------- Text to phone: a compact centered dialog on the ink scrim (Cauley's form, Alex's reference), in the Inquire panel's
+   colors, field and key: paper, ink words, the underline field, the ink key. On phones it rises from the foot as a sheet ---------- */
+.dlg { position: fixed; z-index: 97; left: 50%; top: 50%; width: min(600px, calc(100vw - 2 * var(--s5))); max-height: calc(100vh - 2 * var(--s5)); overflow-y: auto;
+  padding: var(--s8) var(--s8) var(--s6); background: var(--paper); color: var(--ink); text-align: center; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .7);
+  opacity: 0; transform: translate(-50%, -46%); transition: opacity .35s var(--ease), transform .55s cubic-bezier(.16, 1, .3, 1); }
+.dlg[hidden] { display: none; }
+.dlg.is-open { opacity: 1; transform: translate(-50%, -50%); }
+.dlg__close { position: absolute; top: var(--s2); right: var(--s2); display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink); transition: background-color .3s var(--ease); }
+.dlg__close .ico { width: 22px; height: 22px; transition: transform .35s var(--ease); }
+.dlg__close:hover { background: rgba(11, 12, 13, .08); }
+.dlg__close:hover .ico, .dlg__close:focus-visible .ico { transform: rotate(90deg); }
+.dlg__close:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.dlg__title { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 2.6vw, 40px); line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+.dlg__lede { max-width: 38ch; margin: var(--s3) auto 0; font-size: 17px; line-height: 1.5; color: var(--ink); text-wrap: balance; }
+.dlg__form { margin-top: var(--s6); text-align: left; gap: var(--s5); }
+.dlg__form .phone__field { justify-content: center; }
+.dlg__form .phone input { width: 14.5ch; flex: none; text-align: left; }
+.dlg__form .ask__send { min-height: 60px; font-size: 17px; }
+.dlg__form .ask__note { text-align: center; }
+.ask-veil--panel { background: rgba(11, 12, 13, .62); }
+@media (max-width: 600px) {
+  .dlg { left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 92vh; padding: var(--s8) var(--s5) calc(var(--s6) + env(safe-area-inset-bottom)); transform: translateY(100%); opacity: 1; }
+  .dlg.is-open { transform: none; }
+  .dlg__title { font-size: 30px; }
+}
+
+/* the phone field: the panel's underline field, larger, its country code set before the number */
+.phone__field { display: flex; align-items: baseline; gap: var(--s2); border-bottom: 1px solid rgba(11, 12, 13, .35); transition: border-color .3s var(--ease); }
+.phone__field:focus-within { border-bottom: 2px solid var(--ink); }
+.phone__cc { font: 500 22px/1.3 var(--display); color: var(--ink-soft); }
+.ask__form .phone input { border-bottom: 0; min-height: 56px; padding: 10px 0; font: 500 22px/1.3 var(--display); letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.ask__form .phone input::placeholder { color: var(--ink-soft); opacity: 1; }
+.ask__form label.phone.is-bad .phone__field { border-bottom-color: var(--rosso); }
+/* Share's foot: the required note at the left, quiet; Send at the right, as Cauley sets it */
+.share__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); margin-top: var(--s2); }
+.share__req { font-size: 14px; color: var(--ink-soft); }
+.share__foot .ask__send { margin-top: 0; min-width: 200px; gap: var(--s5); }
+
+/* Share: the two immediate ways first, as straight hairline keys; then the email form under a quiet heading */
+.share__now { display: grid; gap: var(--s2); }
+.share__key { display: flex; align-items: center; gap: var(--s3); min-height: 56px; padding: 0 var(--s5); border: 1px solid var(--ink); color: var(--ink); font: 500 16px/1.25 var(--text); text-align: left;
+  position: relative; isolation: isolate; overflow: hidden; transition: color .4s var(--ease); }
+.share__key::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .55s cubic-bezier(.16, 1, .3, 1); }
+.share__key:hover, .share__key:focus-visible { color: var(--ivory); }
+.share__key:hover::after, .share__key:focus-visible::after { transform: none; }
+.share__key:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.share__key[hidden] { display: none; }
+.share__key .ico { width: 20px; height: 20px; flex: none; }
+.share__or { margin-top: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--rule-ink); font: 500 16px/1.3 var(--text); }
+
+/* a drawn checkbox: the real one stays in the form for the keyboard and the value, the square and its tick are drawn */
+.ask__form label.check { display: flex; align-items: center; gap: var(--s3); min-height: 44px; cursor: pointer; }
+.check input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.check__box { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1.5px solid var(--ink); transition: background-color .25s var(--ease); }
+.check__box svg { width: 18px; height: 18px; fill: none; stroke: var(--ivory); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.check input:checked + .check__box { background: var(--ink); }
+.check input:checked + .check__box svg { opacity: 1; }
+.check input:focus-visible + .check__box { outline: 2px solid var(--ink); outline-offset: 3px; }
+.ask__form label.check .check__text { font-size: 16px; color: var(--ink); }
+
+/* the Save · Share · Text row on dark grounds and on the cards: the two keys that now open these panels */
+.panel-open .carbar, .panel-open .cmpbar, .panel-open .srp__refine-key { transform: translateY(110%); }
+@media (prefers-reduced-motion: reduce) {
+  .ask--panel, .ask-veil--panel, .dlg, .share__key, .share__key::after, .check__box { transition: none !important; }
+}
+
+/* the platform forms: the car pinned under the heading as one line, as Inquire pins it */
+.ask--form .ask__car--fixed { padding: var(--s3) var(--s4); background: rgba(11, 12, 13, .06); font: 500 16px/1.4 var(--text); }

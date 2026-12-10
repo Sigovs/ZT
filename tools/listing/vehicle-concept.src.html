@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A car in the Collection (concept) · ZT Automotive Collection</title>
+<meta name="description" content="Vehicle page prototype for ZT Automotive Collection, Charlotte. Internal exploration; listing photographs and data belong to the showrooms that publish them.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/zt-monogram-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<!--CSS-->
+<link rel="stylesheet" href="srp.css?v=7">
+<link rel="stylesheet" href="listbox.css?v=5">
+<script src="inventory-data.js?v=3"></script>
+<script>
+  /* the arrival frame is the page's largest paint: ask for it before the body is read */
+  (() => { const id = new URLSearchParams(location.search).get('car') || decodeURIComponent(location.search.slice(1)), c = window.ZT_INVENTORY && ZT_INVENTORY.cars.find(x => x.id === id); if (!c) return;
+    const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
+    if (c.gallery) { l.href = c.gallery.path + '03-1920.webp'; l.imageSrcset = `${c.gallery.path}03-1280.webp 1280w, ${c.gallery.path}03-1920.webp 1920w`; l.imageSizes = '(max-width: 900px) 100vw, 75vw'; }
+    else { l.href = c.cardPhoto + '.webp?v=2'; l.imageSrcset = `${c.cardPhoto}-800.webp?v=2 800w, ${c.cardPhoto}.webp?v=2 1600w`; l.imageSizes = '(max-width: 900px) 100vw, 75vw'; }
+    document.head.appendChild(l); })();
+</script>
+</head>
+<body class="page-vdp page-vdp-concept">
+<!-- vehicle-concept.html: the walk-around, kept as a concept (Alex, 10 Dec 2026). Not linked from anywhere; vehicle.html is the classic vehicle page. -->
+
+<!-- deslop-ignore 15: the © sign is a legal mark, not an emoji. deslop-ignore 33: Inter and Inter Tight are the faces set by the project brief (Foundations v1.2). -->
+<a class="skip" href="#top">Skip to the car</a>
+
+<!--CHROME-->
+
+<main id="top" class="vdp" data-ground="light">
+  <!-- SRP_VDP_DIRECTION.md §4. The walk-around: the buyer circles this one car through the showroom's own photographs, and every feature
+       the listing names is shown on the car, not listed beside it. Everything here is written by vdp.js from inventory-data.js
+       (each car's listing, read 10 Dec 2026). -->
+  <div class="vdp__car" data-car></div>
+
+  <!-- an unknown or removed car: honest, never "sold" (we cannot know that) -->
+  <section class="gone" data-gone hidden aria-labelledby="gone-title">
+    <div class="srp__head"><h1 class="srp__say" id="gone-title" tabindex="-1">This car is no longer listed.</h1>
+</div>
+    <div class="stock is-strip related__floor"><ol class="lots" role="list" aria-label="Cars in the Collection" data-gone-lots></ol></div>
+    <p class="where__go gone__all"><a href="inventory.html" data-all-cars><span>All 11 cars</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+  </section>
+
+  <noscript><section class="gone"><div class="srp__head"><p class="srp__say">Each car’s page is drawn from the inventory with JavaScript.</p>
+    <p class="where__go"><a href="inventory.html"><span>The inventory lists every car</span></a></p></div></section></noscript>
+</main>
+
+<!-- the car bar: one straight ink band at the foot, from the moment the arrival band has left the screen -->
+<div class="carbar" data-carbar role="region" aria-label="This car"></div>
+
+<!-- every photograph, large and stacked, with the chapters as headings; Escape and the close key return to the stage -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden data-lenis-prevent>
+  <div class="viewer__head"><h2 id="viewer-title" data-viewer-title>Photographs</h2><button class="viewer__close" type="button" data-viewer-close><span>Close</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="viewer__body" data-viewer-body></div>
+</div>
+
+<!--FOOT-->
+
+<script src="cards.js?v=2"></script>
+<script defer src="chrome.js?v=1"></script>
+<!--ASK-->
+<script src="listbox.js?v=3"></script>
+<script src="vdp-concept.js?v=2"></script>
+</body>
+</html>

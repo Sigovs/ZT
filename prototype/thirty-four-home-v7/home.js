@@ -139,7 +139,10 @@
   const films = {};
   let worldOpen = false;
   $$('video[data-film]').forEach(v => { films[v.dataset.film] = { el: v, wanted: motion && !mobile, inView: false }; });
-  if (mobile && films.hero) films.hero.el.poster = 'assets/video/hero-poster-phone.jpg';
+  // 10 Dec 2026: the hero opens on McLaren's film. A phone held upright gets its first frame cropped for portrait; a phone on its side keeps the wide frame
+  const portrait = window.matchMedia('(orientation: portrait)').matches;
+  const HERO_STILL = mobile && portrait ? 'assets/video/hero-poster-mclaren-phone.jpg?v=2' : 'assets/video/hero-poster-mclaren.jpg?v=2';
+  if (mobile && portrait && films.hero) films.hero.el.poster = HERO_STILL;
   let syncFilm = function (name) {
     const f = films[name]; if (!f) return;
     const play = f.wanted && f.inView && !document.hidden && !worldOpen;
@@ -160,13 +163,15 @@
 
   /* hero: each marque brings its own footage into the bar. A marque film is fetched the first time its mark is
      chosen and shown once it is actually playing; until then, and for marques without film, the still holds.
-     Only one film plays at a time: choosing a marque pauses the Collection film. */
+     Only one film plays at a time: choosing another marque pauses the opening (McLaren) film. */
   const marqueFilms = {};
   $$('video[data-marque-film]').forEach(v => {
     marqueFilms[v.dataset.marqueFilm] = v;
     v.addEventListener('playing', () => v.classList.add('is-playing'));
   });
-  let heroKey = 'collection';
+  // the slide whose plate holds the page's own hero film (McLaren since 10 Dec 2026); every other slide has a marque film
+  const HERO_KEY = films.hero && films.hero.el.closest('[data-plate]') ? films.hero.el.closest('[data-plate]').dataset.plate : 'collection';
+  let heroKey = HERO_KEY;
   const heroAllowed = () => !root.classList.contains('rm') && (mobile || films.hero.wanted) && films.hero.inView && !document.hidden;
   function syncHero() {
     const mf = marqueFilms[heroKey];
@@ -176,7 +181,7 @@
       const pr = mf.play(); if (pr && pr.catch) pr.catch(() => {});
     } else if (mf) mf.pause();
     const hero = films.hero.el;
-    if (heroKey === 'collection' && films.hero.wanted && films.hero.inView && !document.hidden) { const pr = hero.play(); if (pr && pr.catch) pr.catch(() => {}); }
+    if (heroKey === HERO_KEY && films.hero.wanted && films.hero.inView && !document.hidden) { const pr = hero.play(); if (pr && pr.catch) pr.catch(() => {}); }
     else hero.pause();
   }
   document.addEventListener('zt:marque', e => { heroKey = e.detail.key; syncHero(); });
@@ -186,7 +191,7 @@
   // whichever film is in the bar, reduced to a 64×36 field of light, sits behind the word
   const amb = $('.hero__ambient');
   if (amb && !(motion && !mobile)) {
-    const still = new Image(); still.src = mobile ? 'assets/video/hero-poster-phone.jpg' : 'assets/video/hero-poster.jpg?v=3';
+    const still = new Image(); still.src = HERO_STILL;
     still.decode().then(() => { amb.getContext('2d').drawImage(still, 0, 0, amb.width, amb.height); amb.classList.add('is-on'); }).catch(() => {});
   }
   if (amb && films.hero && motion && !mobile) {
@@ -397,7 +402,8 @@
     mk.addEventListener('change', fill);
     md.addEventListener('change', say);
     fill();
-    find.addEventListener('submit', e => { e.preventDefault(); window.location.href = liveURL(mk.value, md.value); });
+    // "Browse all 240" with no make chosen lands on the Collection's own listing page (10 Dec 2026); a make goes to the live feed as before
+    find.addEventListener('submit', e => { e.preventDefault(); window.location.href = mk.value ? liveURL(mk.value, md.value) : 'inventory.html'; });
   }
 
   const rowTls = [];
@@ -646,14 +652,14 @@
     update();
   }
 
-  /* =========================== the atlas: the lower 48 drawn flat (map.js), fetched when its block comes near =========================== */
+  /* =========================== the map: the night earth (map-globe.js), fetched when its block comes near; without it, the list in the page =========================== */
   {
     const atlas = $('[data-atlas]');
     if (atlas && hasGSAP && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => {
         if (!es.some(e => e.isIntersecting)) return;
         io.disconnect();
-        import(/[?&]map=(globe|night)\b/.test(location.search) ? './map-globe.js?v=32' : './map.js?v=92').then(m => m.mountAtlas(atlas, { gsap, ScrollTrigger, motion, fine })).then(a => { if (a && motion) ScrollTrigger.refresh(); }).catch(() => atlas.closest('.group').classList.add('no-atlas'));   // no map: the list
+        import('./map-globe.js?v=39').then(m => m.mountAtlas(atlas, { gsap, ScrollTrigger, motion, fine })).then(a => { if (a && motion) ScrollTrigger.refresh(); }).catch(() => atlas.closest('.group').classList.add('no-atlas'));   // no map: the list
       }, { rootMargin: '1400px 0px' });
       io.observe(atlas.closest('.group'));
     } else if (atlas) atlas.closest('.group').classList.add('no-atlas');

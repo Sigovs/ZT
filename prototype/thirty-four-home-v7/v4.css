@@ -217,7 +217,7 @@
 .display { z-index: 4; }
 .bar::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, rgba(11, 12, 13, .62) 12%, rgba(11, 12, 13, .42) 42%, rgba(11, 12, 13, 0) 66%); transition: opacity .9s var(--ease); }   /* holds the slogan while the film is full */
 .hero.is-set .bar::after { opacity: 0; }
-.hero__ambient { background: url(assets/video/hero-poster.jpg?v=2) 50% 58% / cover; opacity: 1; }
+.hero__ambient { background: url(assets/video/hero-poster-mclaren.jpg?v=2) 46% 62% / cover; opacity: 1; }   /* 10 Dec 2026: the opening film is McLaren's */
 .plate.is-active .film { background: none; }
 .hero__what { position: absolute; z-index: 4; left: var(--pad); top: calc(118 * var(--u) + 206 * var(--u) * 1.88 + 44 * var(--u)); width: max(230px, calc(400 * var(--u))); }
 .hero__what p { font-size: max(16px, calc(22 * var(--u))); line-height: 1.4; color: var(--ivory); }
@@ -299,8 +299,7 @@
   .past.is-enhanced .past__nav { grid-area: 6 / 1; margin-top: 0; }
 }
 
-/* ---------- the map runs into the journal without a step: no empty band under it, and the journal's ground rises out of the map's (Alex, 26 Nov 2026) ---------- */
-.rooms:has(.has-atlas) { padding-bottom: 0; }
+/* ---------- the journal's ground rises out of the map's, without a step (Alex, 26 Nov 2026; the map's own side is in map.css) ---------- */
 .journal { background: linear-gradient(var(--ink) 0, var(--ink-2) calc(var(--sec) * 1.4)); }
 
 /* ---------- hero: the title stands lower and passes behind the film bar where the two meet (Alex, 26 Nov 2026) ---------- */
@@ -609,8 +608,7 @@
 @media (max-width: 900px) { .nav__brand .nav__wordmark { width: 150px; } }
 
 
-/* ---------- the hero pill shows the five brands only; the ZT mark is gone from it (Alex, 30 Nov 2026). The Collection film still opens the hero and stays in the rotation ---------- */
-.hero .index li:has([data-key="collection"]) { display: none; }
+/* ---------- the hero pill shows the five brands only; the ZT mark is gone from it (Alex, 30 Nov 2026). Since 10 Dec 2026 there is no Collection slide at all: the hero opens on McLaren ---------- */
 
 /* v6, 30 Nov 2026: no hero diagonal for now. The film is full screen; the scrim stays under the line so it can be read, and the glass edge is gone. */
 .hero__edge { display: none; }
@@ -680,7 +678,7 @@
 /* v6, 1 Dec 2026: a slide with a film shows the film only, never the photograph under it (stills stay for reduced motion) */
 html:not(.rm) .plate:has(.plate__film) > img { visibility: hidden; }
 html:not(.rm) .plate .plate__film { transition: none; }
-@media (prefers-reduced-motion: reduce) { html .plate:has(.plate__film) > img { visibility: visible; } }
+@media (prefers-reduced-motion: reduce) { html .plate:has(.plate__film) > img { visibility: inherit; } }   /* inherit, not visible: a visible child of a hidden plate showed every brand's still at once, Rolls-Royce's on top (10 Dec 2026) */
 
 /* 1 Dec 2026: the Rolls-Royce slide is the Black Badge film from rolls-roycemotorcars.com; it needs no brightening */
 .plate__film[data-marque-film="rolls-royce"], .plate[data-plate="rolls-royce"] img { filter: none; }
@@ -692,8 +690,6 @@ html:not(.rm) .plate .plate__film { transition: none; }
 .hero[data-hero="none"] .index__item:hover, .hero[data-hero="none"] .index__item:focus-visible { opacity: .75; }
 .hero[data-hero="none"] .index__item.is-active { opacity: 1; }
 .hero[data-hero="none"] .index__item:last-child, .hero[data-hero="none"] .index li:last-child .index__item { padding-right: 0; }
-/* the first slide plays Czinger's film, so Czinger's mark is the lit one (Alex, 1 Dec 2026) */
-.hero[data-hero="none"] .index:has([data-key="collection"].is-active) [data-key="czinger"] { opacity: 1; }
 /* v6, 1 Dec 2026: the drawn word sits a little lower behind the cards and quieter (Alex: "opusti chutj nizhe i sdelaj menee jarkim") */
 .stock.is-strip .stock__hand { transform: translateY(12%); opacity: .42; }
 /* v6, 1 Dec 2026: the navigation is a sticky bar from the end of the hero (Alex: "nav bar sticky delajem"); while the inventory's tabs stand in its row the bar takes the inventory's own ground */
@@ -900,7 +896,7 @@ html:not(.rm) .plate .plate__film { transition: none; }
 .nav.is-stuck .nav__brand .nav__wordmark { width: 84px; }   /* the room the short logo needs, so the brand marks beside it keep clear */
 
 /* ---------- the small red slanted tick is gone everywhere (Alex, 9 Dec 2026: "mi dolzhni bili davno uzhe izbavitsja ot etih elementov"): beside eyebrows and headings, in the map panel, under the hero's marks. Nothing takes its place ---------- */
-.mega__eyebrow::after, .past.is-enhanced h3::after, .hero[data-hero="none"] .index__item::after, .atlas__help span::before, .atlas__place::before { content: none !important; display: none !important; }
+.mega__eyebrow::after, .past.is-enhanced h3::after, .hero[data-hero="none"] .index__item::after { content: none !important; display: none !important; }
 /* history's chosen year: a taller ivory stroke instead of the red slanted tick */
 .past.is-enhanced .past__nav button.is-active::before { width: 2px; height: 21px; margin: -10.5px 0 0 -1px; background: var(--ivory); transform: none; }
 
@@ -925,11 +921,15 @@ html:not(.rm) .plate .plate__film { transition: none; }
 [data-panel="inventory"] .mrow__main { grid-column: 1 / 4; }
 .mrow__word { font-family: var(--display); font-weight: 500; font-size: max(32px, calc(56 * var(--u))); line-height: 1; letter-spacing: -.03em; }
 .mrow .mark { flex: none; }
-.mrow .mark--czinger { width: calc(108 * var(--u)); }
-.mrow .mark--ferrari { width: calc(37 * var(--u)); }
-.mrow .mark--koenigsegg { width: calc(152 * var(--u)); }
-.mrow .mark--mclaren { width: calc(176 * var(--u)); }
-.mrow .mark--rr { width: calc(38 * var(--u)); }
+/* one visual weight per mark (Alex, 10 Dec 2026: "Czinger slishkom boljshoje, ne proporcionaljnoje. McLaren tozhe nemnogo menjshe"),
+   balanced by measured ink, not by width: the square root of ink area (box area x ink coverage; McLaren .375, Koenigsegg .192,
+   RR .449, Czinger .291, Ferrari .316) is 26-31 for all five; the horse sits at the low end because a tall figure reads larger
+   than its ink. Was 176 / 152 / 38 / 108 / 37. */
+.mrow .mark--mclaren { width: calc(160 * var(--u)); }
+.mrow .mark--rr { width: calc(40 * var(--u)); }
+.mrow .mark--ferrari { width: calc(38 * var(--u)); }
+.mrow .mark--koenigsegg { width: calc(142 * var(--u)); }
+.mrow .mark--czinger { width: calc(84 * var(--u)); }
 .mrow__meta { grid-column: 2; grid-row: 1; padding-left: calc(32 * var(--u)); white-space: nowrap; font-family: var(--text); font-weight: 400; font-size: var(--t); line-height: 1.2; color: var(--ivory-3); transition: color .3s var(--ease); }
 .mrow.is-active .mrow__meta { color: var(--ivory-2); }
 /* a brand row's two actions (Alex, 9 Dec 2026: "toljko pokazivatj kogda hover kak dve cta, odna primary drugaja net, blizhe k strelke obe").
@@ -1000,7 +1000,7 @@ html:not(.rm) .plate .plate__film { transition: none; }
   .mrow__arrow { width: 20px; height: 20px; }
   .mrow.is-active .mrow__arrow { transform: none; }
   .mrow__word { font-size: 30px; }
-  .mrow .mark--czinger { width: 66px; } .mrow .mark--ferrari { width: 21px; } .mrow .mark--koenigsegg { width: 94px; } .mrow .mark--mclaren { width: 108px; } .mrow .mark--rr { width: 23px; }
+  .mrow .mark--mclaren { width: 98px; } .mrow .mark--rr { width: 24px; } .mrow .mark--ferrari { width: 23px; } .mrow .mark--koenigsegg { width: 88px; } .mrow .mark--czinger { width: 52px; }   /* same balance; was 108 / 23 / 21 / 94 / 66 */
 }
 @media (min-width: 901px) and (max-width: 1100px) { .mega__inner { padding-top: calc(var(--navh, 88px) + 24px); } .mega__site { display: flex; flex-direction: row; flex-wrap: wrap; margin-top: var(--s6); } }
 @media (prefers-reduced-motion: reduce) {
@@ -1059,7 +1059,7 @@ html.lenis.lenis-stopped { overflow: hidden; }
   .mrow__meta { grid-column: 2; grid-row: 1; align-self: end; }
   .mrow__ctas { grid-column: 2; grid-row: 2; align-self: start; justify-self: start; margin: 0; padding-left: 16px; }
   .mrow__cta::before { height: 28px; }
-  .mrow .mark--mclaren { width: 92px; } .mrow .mark--koenigsegg { width: 88px; }
+  .mrow .mark--mclaren { width: 88px; } .mrow .mark--koenigsegg { width: 82px; }   /* was 92 / 88 */
   .mrow__arrow { grid-column: 3; grid-row: 1 / 3; }
 }
 @media (min-width: 901px) and (max-width: 1100px) { .doorway__title { font-size: 21px; } }   /* a closed door is 222px at 904: the street keeps its whole name (measured 2px short at 24px) */
@@ -1130,7 +1130,12 @@ a[href^="tel:"]:not(.enquire__cta), .tel { white-space: nowrap; letter-spacing: 
 
 /* the hero's footage needs 3% of overscan for its drift, not 12% (the brand films are 1280-1920px wide) */
 .bar__plates { inset: -1.5%; }
-@media (max-width: 900px) { .plate[data-plate="collection"] .film { --pos: 50% 52% !important; } }
+/* 10 Dec 2026: on a phone held upright the opening still is its own portrait crop of the McLaren frame (assets/video/hero-poster-mclaren-phone.jpg, centred on the side intake).
+   The wide frame (the blur, and the wide poster for the moment before script swaps in the portrait one) is placed at 56% so the same intake stands in the middle; at 56% the portrait crop moves by 5px, so all three line up */
+@media (max-width: 900px) and (orientation: portrait) {
+  .plate .film[data-film="hero"] { --pos: 56% 50% !important; }
+  .plate:has(> .film[data-film="hero"]) { background-position: 56% 50% !important; }
+}
 
 /* the social rail ends on the grid's right edge: the last tile is not cut */
 @media (min-width: 901px) { .reelstrip { margin-right: var(--pad); } .reelstrip__track { padding-right: 0; } }   /* the rail is cut by the grid's edge, not by the window: a deliberate edge, as the hairlines above it */
@@ -1275,3 +1280,34 @@ a[href^="tel:"]:not(.enquire__cta), .tel { white-space: nowrap; letter-spacing: 
 
 /* Showroom doors: no brand marks (Alex, 9 Dec 2026); the names start on the street's left edge */
 @media (min-width: 901px) { .doorway__body li { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* footer links (Alex, 10 Dec 2026: "add chevron malenjkij na hover", then "chevron pered textom, a ne v konce"): on hover or
+   keyboard focus a small chevron appears BEFORE the word, at the column's own left edge, and the word steps right by the
+   chevron's width plus an 11px gap (--fc; Alex, same day: "rasstojanije boljshe, pritushi, menjshe chutj"). Transform only: the link box keeps its size and nothing around it reflows.
+   The chevron rides inside the link, so it counter-moves by exactly the link's shift on the same duration and easing; its
+   place on screen therefore never leaves the column edge, and it fades in as the word uncovers it.
+   It is a mask, so any page that copies the footer markup gets it with no SVG: the .ico arrows' chevron (path m9 6 6 6-6 6,
+   cropped to its own box), drawn 82% of cap height and in --ivory-3, quieter than the word; at that size the stroke is 1.8
+   units so it still renders about 1.25px, the weight of the site's other icons. */
+.foot__nav a { --fc: calc(.4em + .7em); position: relative; transition: color .3s var(--ease), transform .5s var(--ease); }
+.foot__nav a:hover, .foot__nav a:focus-visible { transform: none; }
+.foot__nav a::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: .4em; height: .7em; margin-top: -.4em;
+  background: var(--ivory-3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 5 8 14' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 5 8 14' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s var(--ease), transform .5s var(--ease);
+}
+.foot__nav a:focus-visible { transform: translateX(var(--fc)); }
+.foot__nav a:focus-visible::before { opacity: 1; transform: translateX(calc(-1 * var(--fc))); }
+@media (hover: hover) {
+  .foot__nav a:hover { transform: translateX(var(--fc)); }
+  .foot__nav a:hover::before { opacity: 1; transform: translateX(calc(-1 * var(--fc))); }
+}
+/* the focus ring (base.css: 2px ivory, 4px off) stays on the link's resting box instead of travelling with the word: it is drawn by
+   ::after and counter-moves like the chevron */
+.foot__nav a:focus-visible { outline: none; }
+.foot__nav a::after { content: ""; position: absolute; inset: -6px; border: 2px solid var(--ivory); opacity: 0; pointer-events: none; transition: transform .5s var(--ease); }
+.foot__nav a:focus-visible::after { opacity: 1; transform: translateX(calc(-1 * var(--fc))); }
+@media (prefers-reduced-motion: reduce) { .foot__nav a, .foot__nav a::before, .foot__nav a::after { transition: none; } }

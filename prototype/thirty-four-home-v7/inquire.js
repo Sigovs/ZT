@@ -9,6 +9,8 @@
     opener = from || document.activeElement;
     clearTimeout(t);
     panel.hidden = false; veil.hidden = false;
+    // 10 Dec 2026: the listing and vehicle pages prefill the form from the key that opened it (vdp.js, srp.js); the homepage ignores it
+    document.dispatchEvent(new CustomEvent('zt:inquire', { detail: { opener } }));
     requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.classList.add('ask-open'); }));
     if (window.ztLenis) window.ztLenis.stop();
     setTimeout(() => { const f = panel.querySelector('input'); if (f) f.focus({ preventScroll: true }); }, 350);

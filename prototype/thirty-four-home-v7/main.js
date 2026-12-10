@@ -23,34 +23,32 @@
   const bar = $('.bar');
   const plates = $('.bar__plates'), glassEdge = $('.hero__edge');
   const wordEl = $('[data-display]');
-  // ?slogan=2|3|4 shows the other lines that were written; the one in the markup is the one chosen
-  const SLOGANS = { 2: ['Five brands.', 'One house.'], 3: ['Extraordinary,', 'by name.'], 4: ['Driven by', 'excellence.'] };
-  const alt = SLOGANS[new URLSearchParams(location.search).get('slogan')];
-  if (alt) $$('.line', wordEl).forEach((l, i) => { l.textContent = alt[i]; });
   const cols = $$('.col');
   const monolith = $('.monolith');
+  // 10 Dec 2026: the hero opens on McLaren and runs in the brands' order, McLaren, Rolls-Royce, Ferrari, Koenigsegg, Czinger, then again
+  // (Alex: "na hero sliders nachinajutsja s McLaren itd, ne s Czinger"). The Collection slide, which played Czinger's film, is gone, so every slide is a brand.
   const items = $$('.index__item');
+  const ORDER = items, N = items.length;
+  const FIRST = items.find(b => b.classList.contains('is-active')) || items[0];
   const creditEl = $('[data-readout-credit]');
-  const HOME = creditEl.textContent;
   const nowMark = $('[data-now-mark]'), nowName = $('[data-now-name]'), stepN = $('[data-step-n]');
-  const ORDER = [null, ...items];
   // ?hero=reel|strokes|type|none switches between the compositions that were explored; none is the one chosen (Alex, 24 Nov 2026)
   heroEl.dataset.hero = (new URLSearchParams(location.search).get('hero') || 'none');
-  const name = btn => { nowMark.className = 'mark' + (btn ? ' mark--' + btn.dataset.key : ''); nowName.textContent = btn ? btn.getAttribute('aria-label') : 'ZT Automotive Collection'; stepN.textContent = ORDER.indexOf(btn || null) + ' / 5'; };
+  const name = btn => { nowMark.className = 'mark mark--' + btn.dataset.key; nowName.textContent = btn.getAttribute('aria-label'); stepN.textContent = (ORDER.indexOf(btn) + 1) + ' / ' + N; };
+  const stepFrom = (btn, d) => ORDER[(ORDER.indexOf(btn) + d + N) % N];
   const announce = key => document.dispatchEvent(new CustomEvent('zt:marque', { detail: { key } }));
   // the large line is about the company on every slide; under it the brand's name alone, with two buttons: Current range and Inventory (Alex, 28 Nov 2026)
   const pager = heroEl.dataset.hero === 'none';
   const whatEl = $('.hero__what'), whatP = $('p', whatEl), whatA = $('a', whatEl), moreA = $('.hero__more', whatEl);
   const WORDS = {
-    // the large line changes with every slide (Alex, 28 Nov 2026) and stays about the company. Lines 2 to 4 are the slogans written earlier (SLOGANS above); the last two are new copy, to be approved.
-    collection: { lines: [...$$('.line', wordEl)].map(l => l.textContent), sub: whatP.textContent, cta: whatA.firstChild.textContent.trim(), filter: 'all' },
+    // the large line changes with every slide (Alex, 28 Nov 2026) and stays about the company. Czinger's, Ferrari's and Koenigsegg's are the slogans written earlier; McLaren's and Rolls-Royce's are new copy, to be approved.
     czinger: { lines: ['Five brands.', 'One house.'], sub: 'Czinger', cta: 'Current range', filter: 'czinger' },
     ferrari: { lines: ['Extraordinary,', 'by name.'], sub: 'Ferrari', cta: 'Current range', filter: 'ferrari' },
     koenigsegg: { lines: ['Driven by', 'excellence.'], sub: 'Koenigsegg', cta: 'Current range', filter: 'koenigsegg' },
     mclaren: { lines: ['Built to be', 'collected.'], sub: 'McLaren', cta: 'Current range', filter: 'mclaren' },
     'rolls-royce': { lines: ['Kept for', 'the few.'], sub: 'Rolls-Royce', cta: 'Current range', filter: 'rolls-royce' },
   };
-  const put = key => { const w = WORDS[key]; if (!w) return; const brand = key !== 'collection'; wordEl.innerHTML = w.lines.map(l => `<span class="line">${l}</span>`).join(' '); whatP.textContent = w.sub; whatP.classList.toggle('is-brand', brand); whatA.firstChild.textContent = w.cta + ' '; whatA.dataset.filter = w.filter; if (moreA) moreA.hidden = !brand; };
+  const put = key => { const w = WORDS[key]; if (!w) return; wordEl.innerHTML = w.lines.map(l => `<span class="line">${l}</span>`).join(' '); whatP.textContent = w.sub; whatP.classList.add('is-brand'); whatA.firstChild.textContent = w.cta + ' '; whatA.dataset.filter = w.filter; if (moreA) moreA.hidden = false; };
 
   /* ---------- geometry ---------- */
   const G = { W: 0, H: 0, cx: 0, cy: 0, T: 0, gap: 0 };
@@ -108,21 +106,36 @@
     });
   }
 
+  /* ---------- the brand pill on the line of the hero's buttons (v6, 1 Dec 2026). Set before the reduced-motion branch, so the still page has it too (10 Dec 2026: without it the marks stood over the menu) ---------- */
+  {
+    const what = $('.hero__what'), pill = $('.hero .index');
+    const line = () => {
+      if (mobile || !what || !pill) return;
+      const a = $('a:not([hidden])', what); if (!a) return;
+      const y = what.offsetTop + a.offsetTop + a.offsetHeight / 2;
+      heroEl.style.setProperty('--pill-top', Math.round(y - pill.offsetHeight / 2) + 'px');
+    };
+    line();
+    if (window.ResizeObserver && what) new ResizeObserver(line).observe(what);
+    window.addEventListener('resize', line);
+  }
+
   /* ---------- reduced motion / no GSAP: a designed static page ---------- */
   if (reduce || !hasGSAP) {
     document.documentElement.classList.add('rm');
     heroEl.classList.add('is-set'); measure(); placeReel(); band.t = G.T; drawBar();
     if (!mobile) cols.forEach(c => (c.style.clipPath = 'none'));
-    let cur = null;
+    let cur = FIRST;                                             // the slides never turn by themselves here; a press chooses one
     items.forEach(btn => btn.addEventListener('click', () => {
-      cur = cur === btn ? null : btn;                          // a second press returns to the Collection
-      const key = cur ? cur.dataset.key : 'collection';
+      if (cur === btn) return;
+      cur = btn;
+      const key = cur.dataset.key;
       items.forEach(b => { b.classList.toggle('is-active', b === cur); b.setAttribute('aria-pressed', String(b === cur)); });
       $$('.plate').forEach(p => p.classList.toggle('is-active', p.dataset.plate === key));
-      creditEl.textContent = cur ? cur.dataset.credit : HOME; name(cur); put(WORDS[key] ? key : 'collection');
+      creditEl.textContent = cur.dataset.credit; name(cur); put(key);
       announce(key);
     }));
-    $$('[data-step]').forEach(b => b.addEventListener('click', () => { const nx = ORDER[(ORDER.indexOf(cur) + +b.dataset.step + 6) % 6]; (nx || cur).click(); }));
+    $$('[data-step]').forEach(b => b.addEventListener('click', () => stepFrom(cur, +b.dataset.step).click()));
     window.addEventListener('resize', () => { measure(); placeReel(); drawBar(); });
     return;
   }
@@ -153,7 +166,7 @@
     .to('[data-intro="fade"]', { autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, 0.8);
 
   /* ---------- 2 · marque selector ---------- */
-  let current = 'collection', busy = false, queued;
+  let current = FIRST.dataset.key, busy = false, queued;
   // the words leave and arrive with one sideways cut, like the film
   const said = [wordEl, whatEl];   // the inner word, not the h1: the scroll's own fade lives on the h1
   let sayTl;
@@ -167,7 +180,8 @@
       .fromTo(said, { clipPath: 'inset(-20% 100% -20% -6%)' }, { clipPath: 'inset(-20% -6% -20% -6%)', duration: 0.95, ease: 'expo.out', stagger: 0.08, clearProps: 'clipPath' });
   }
   function setMarque(btn) {
-    const key = btn ? btn.dataset.key : 'collection';
+    btn = btn || FIRST;                                        // "back to the start" is the first brand: there is no Collection slide any more
+    const key = btn.dataset.key;
     if (key === current) return;
     if (busy) { queued = btn; return; }
     busy = true;
@@ -197,12 +211,14 @@
       .fromTo(nowMark, { yPercent: 112 }, { yPercent: 0, duration: 0.9, ease: 'expo.out' }, 0.34);
     // the credit follows
     tl.to(creditEl, { autoAlpha: 0, duration: 0.25 }, 0)
-      .add(() => { creditEl.textContent = btn ? btn.dataset.credit : HOME; }, 0.3)
+      .add(() => { creditEl.textContent = btn.dataset.credit; }, 0.3)
       .to(creditEl, { autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, 0.5);
     // v6, 1 Dec 2026: no photograph between films (Alex: "kartinki photo pri perekljuchenije ne dolzhni pokazivatsja").
     // A slide with a film comes in only once that film is playing; the one before holds until then (at most 4 s).
+    // On phones the opening film (McLaren's) is never played, it stands as its still, so there is nothing to wait for.
     const film = $('.plate__film, video.film', next);
-    if (film && !document.documentElement.classList.contains('rm') && !film.classList.contains('is-playing') && (film.paused || film.readyState < 3)) {
+    const stillOnly = mobile && film && film.matches('[data-film="hero"]');
+    if (film && !stillOnly && !document.documentElement.classList.contains('rm') && !film.classList.contains('is-playing') && (film.paused || film.readyState < 3)) {
       let go = () => { go = () => {}; film.removeEventListener('playing', go); tl.play(); };
       film.addEventListener('playing', () => go(), { once: true });
       setTimeout(() => go(), 4000);
@@ -223,15 +239,16 @@
     items.forEach(btn => {
       if (fine) btn.addEventListener('mouseenter', () => setMarque(btn));
       btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) setMarque(btn); });   // keyboard only: a tap also focuses
-      // touch: a tap selects; a second tap on the same mark returns to the Collection
+      // touch: a tap selects; a second tap on the same mark returns to the first film
       btn.addEventListener('click', () => setMarque(!fine && current === btn.dataset.key ? null : btn));
     });
-    // leaving the selector returns the bar to the Collection film
+    // leaving the selector returns the bar to the first film
     indexEl.addEventListener('mouseleave', () => { homeT = setTimeout(() => { if (!indexEl.contains(document.activeElement)) setMarque(null); }, 700); });
     indexEl.addEventListener('mouseenter', () => clearTimeout(homeT));
   }
-  indexEl.addEventListener('focusout', e => { if (!indexEl.contains(e.relatedTarget) && heroEl.dataset.hero !== 'type') setMarque(null); });
-  $$('[data-step]').forEach(b => b.addEventListener('click', () => { const cur = items.find(x => x.dataset.key === current) || null; setMarque(ORDER[(ORDER.indexOf(cur) + +b.dataset.step + 6) % 6]); }));
+  // the explored variants return to the first film when the selector is left; the chosen pager keeps the brand that was picked
+  if (!pager) indexEl.addEventListener('focusout', e => { if (!indexEl.contains(e.relatedTarget) && heroEl.dataset.hero !== 'type') setMarque(null); });
+  $$('[data-step]').forEach(b => b.addEventListener('click', () => setMarque(stepFrom(items.find(x => x.dataset.key === current) || FIRST, +b.dataset.step))));
 
   /* ---------- 3 · scroll: the bar leaves along its axis, the monolith rises ---------- */
   if (mobile) {
@@ -253,20 +270,6 @@
     // the five brands hold the screen for a moment before the page goes on (Alex, 1 Dec 2026: "s tormozom nemnogo, pin stop")
     const brandstage = $('.brandstage');
     if (brandstage) ScrollTrigger.create({ trigger: brandstage, start: 'top top', end: () => '+=' + Math.round(innerHeight * 0.6), pin: true, anticipatePin: 1, invalidateOnRefresh: true });
-  }
-
-  /* ---------- the brand pill on the line of the hero's buttons (v6, 1 Dec 2026) ---------- */
-  {
-    const what = $('.hero__what'), pill = $('.hero .index');
-    const line = () => {
-      if (mobile || !what || !pill) return;
-      const a = $('a:not([hidden])', what); if (!a) return;
-      const y = what.offsetTop + a.offsetTop + a.offsetHeight / 2;
-      heroEl.style.setProperty('--pill-top', Math.round(y - pill.offsetHeight / 2) + 'px');
-    };
-    line();
-    if (window.ResizeObserver && what) new ResizeObserver(line).observe(what);
-    window.addEventListener('resize', line);
   }
 
   /* ---------- resize ---------- */
