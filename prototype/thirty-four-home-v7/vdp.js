@@ -33,6 +33,8 @@
   };
   const pad = n => String(n).padStart(2, '0');
   const fmt$ = n => '$' + Math.round(n).toLocaleString('en-US');
+  // the price as an object (SRP_VDP_VISUAL §2): the $ raised and smaller, whole dollars, never broken
+  const priceObj = n => n == null ? 'Price on request' : `<span class="cur">$</span>${Math.round(n).toLocaleString('en-US')}`;
 
   const id = new URLSearchParams(location.search).get('car') || '';
   const car = D.cars.find(c => c.id === id);
@@ -83,13 +85,13 @@
       ${car.testData ? '<p class="vh__test">Test listing: invented, not for sale.</p>' : ''}
       <div class="vh__row">
         <div class="vh__id">
-          <h1 class="vh__title" id="car-title" tabindex="-1">${esc(car.year)} ${esc(car.make)} ${esc(car.model)}${car.trim ? ` <span class="vh__trim">${esc(car.trim)}</span>` : ''}</h1>
-          <p class="vh__meta">${metaBits.map(b => `<span>${esc(b)}</span>`).join('')}</p>
+          <h1 class="vh__title" id="car-title" tabindex="-1"><span class="vh__kicker">${esc(car.year)} ${esc(car.make)}${car.trim ? ` · ${esc(car.trim)}` : ''}</span> <span class="vh__name">${esc(car.model)}</span></h1>
         </div>
         <div class="vh__price">
-          ${car.price == null ? '<p class="vh__total is-request">Price on request</p>' : `<p class="vh__total">${money(car.price)}</p><p class="vh__sub">${car.priceLines ? 'Total with listed fees · <a href="#price-card">Breakdown</a>' : 'Price'}</p>`}
+          ${car.price == null ? '<p class="vh__total is-request">Price on request</p>' : `<p class="vh__sub">${car.priceLines ? 'Total with listed fees' : 'Price'}</p><p class="vh__total">${priceObj(car.price)}</p>`}
         </div>
       </div>
+      <p class="vh__meta">${metaBits.map(b => `<span>${esc(b)}</span>`).join('')}</p>
     </header>`;
 
   /* ---------- the gallery (VDP_FIRST_SCREEN.md, with Alex's Vegas NSX reference: title above, full bleed) ----------
@@ -132,9 +134,9 @@
   const total = car.priceLines ? car.priceLines[car.priceLines.length - 1] : null;
   const price = car.priceLines
     ? `<dl class="pc__lines">${car.priceLines.slice(0, -1).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v < 0 ? '−' : ''}$${Math.abs(v).toLocaleString('en-US')}</dd></div>`).join('')}</dl>
-       <p class="pc__label">${esc(total[0])}</p><p class="pc__price">${money(car.price)}</p>
+       <p class="pc__label">${esc(total[0])}</p><p class="pc__price">${priceObj(car.price)}</p>
        ${car.priceNote ? `<p class="pc__note">${esc(car.priceNote.replace(/,? as the listing states\.?$/, '.'))}</p>` : ''}`
-    : car.price == null ? '<p class="pc__price is-request">Price on request</p>' : `<p class="pc__label">Price</p><p class="pc__price">${money(car.price)}</p>`;
+    : car.price == null ? '<p class="pc__price is-request">Price on request</p>' : `<p class="pc__label">Price</p><p class="pc__price">${priceObj(car.price)}</p>`;
   /* CARFAX: CARFAX's own "Show me the CARFAX" artwork, downloaded byte for byte on 10 Dec 2026 from
      https://www.prestigeimports.com/wp-content/themes/aanWordpress/images/carfax_icons/showme.svg (Vegas Auto Gallery serves the
      same file) to assets/carfax/showme.svg; never redrawn. No 1-Owner artwork is served by either site, and no listing here states
@@ -189,14 +191,14 @@
   // equipment: the listing's lines, cleaned the same way every time (doubled quotes, a stray quote, "Label Label value", a bare "Yes")
   const clean = t => String(t).replace(/""/g, '"').replace(/(^|\s)"(?=\s|$)/g, '$1').replace(/^(\w[\w-]*) \1 /i, '$1 ').replace(/\s+Yes$/i, '').replace(/\s{2,}/g, ' ').trim();
   const groups = car.options ? Object.entries(car.options).map(([g, l]) => [g, (l || []).map(clean).filter(Boolean)]).filter(([, l]) => l.length) : [];
-  const lines = groups.reduce((n, [, l]) => n + l.length, 0), FOLD = lines > 32 ? 24 : Infinity;
+  const lines = groups.reduce((n, [, l]) => n + l.length, 0), FOLD = lines > 16 ? 12 : Infinity;
   if (lines) {
     let k = 0;
     S.push(['equipment', 'Options and equipment', `<div class="equip3${lines > FOLD ? ' is-folded' : ''}" id="equip-cols" data-equip>${groups.map(([g, l]) => {
         const items = l.map(x => `<li${k++ >= FOLD ? ' data-more' : ''}>${esc(x)}</li>`).join('');
         return `<div class="equip3__group"${k - l.length >= FOLD ? ' data-more' : ''}>${groups.length > 1 ? `<h3>${esc(g)}</h3>` : ''}<ul role="list">${items}</ul></div>`;
       }).join('')}</div>
-      ${lines > FOLD ? `<button class="btn btn--line equip2__more" type="button" aria-expanded="false" aria-controls="equip-cols" data-equip-more><span class="roll"><span>Show all ${lines}</span></span></button>` : ''}`]);
+      ${lines > FOLD ? `<button class="k3 equip2__more" type="button" aria-expanded="false" aria-controls="equip-cols" data-equip-more><span class="roll"><span>Show all ${lines}</span></span>${I.next}</button>` : ''}`]);
   }
   // Finance: the platform's six fields, all in the browser; nothing is sent. "Price on request": the total stays empty, with a line
   const totalPrice = car.price;
@@ -207,15 +209,18 @@
         <label class="fld"><span>Loan amount ($)</span><input name="loan" inputmode="decimal" autocomplete="off"></label>
         <label class="fld"><span>APR (%)</span><input name="apr" inputmode="decimal" autocomplete="off"></label>
         <label class="fld fld--select"><span>Loan length (months)</span><select name="term"><option value="24">24</option><option value="36">36</option><option value="48">48</option><option value="60" selected>60</option><option value="72">72</option><option value="84">84</option></select></label>
-        <div class="fld fld--out"><span id="pay-label">Monthly payment ($)</span><output class="calc__pay" name="pay" aria-labelledby="pay-label" aria-live="polite" tabindex="-1" data-pay>–</output></div>
+        <div class="fld fld--out"><span id="pay-label">Monthly payment</span><output class="calc__pay" name="pay" aria-labelledby="pay-label" aria-live="polite" tabindex="-1" data-pay>–</output></div>
       </div>
       <p class="calc__msg" aria-live="polite" data-calc-msg>${totalPrice == null ? 'This car is priced on request: enter a price to estimate a payment.' : ''}</p>
       <div class="calc__keys"><button class="btn btn--line" type="button" data-calc-clear><span class="roll"><span>Clear form</span></span></button><button class="btn btn--ink" type="submit"><span class="roll"><span>Calculate payments</span></span>${I.arrow}</button></div>
       <p class="calc__note">Estimate only — not a financing offer. Contact ${esc(d.name)} for current rates and terms.</p>
     </form>`]);
-  S.push(['photos', `Photos (${T})`, `<ul class="pgrid" role="list">${shots.map((s, i) => `<li><button type="button" data-open-at="${i}" aria-haspopup="dialog" aria-label="View photograph ${i + 1} of ${T} full screen"><img src="${s.thumb}" alt="" width="${s.w}" height="${s.h}" loading="lazy" decoding="async" style="object-position:${s.pos}"></button></li>`).join('')}</ul>`]);
+  // the first eight frames, then every one in place (SRP_VDP_VISUAL §5: never a 2,000px wall)
+  // the brief (Alex, VDP refinement §06): a curated first eight; every photograph through the viewer's grid, never a long wall
+  const PF = T > 8 ? 8 : Infinity;
+  S.push(['photos', `Photos (${T})`, `<ul class="pgrid${T > PF ? ' is-folded' : ''}" role="list" id="pgrid" data-pgrid>${shots.map((s, i) => `<li${i >= PF ? ' data-more' : ''}><button type="button" data-open-at="${i}" aria-haspopup="dialog" aria-label="View photograph ${i + 1} of ${T} full screen"><img src="${s.thumb}" alt="" width="${s.w}" height="${s.h}" loading="lazy" decoding="async" style="object-position:${s.pos}"></button></li>`).join('')}</ul>${T > PF ? `<button class="k3 pgrid__all" type="button" data-open-at="0" data-grid aria-haspopup="dialog"><span class="roll"><span>View all ${T} photos</span></span>${I.next}</button>` : ''}`]);
   const opening = `I'm interested in the ${full}${car.stock ? ` (stock ${car.stock})` : ''}.`;
-  S.push(['contact', 'Contact', `<div class="contact">
+  const contactHtml = `<div class="contact">
       <form class="ask__form inline-form" novalidate data-inline data-placeholder="form not connected">
         <div class="ask__row"><label><span>First name*</span><input name="first" autocomplete="given-name" required></label><label><span>Last name*</span><input name="last" autocomplete="family-name" required></label></div>
         <div class="ask__row"><label><span>Email*</span><input name="email" type="email" autocomplete="email" required></label><label><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label></div>
@@ -225,28 +230,40 @@
         <p class="ask__note" data-note aria-live="polite"></p>
       </form>
       <div class="shop">
-        <h3 class="shop__name">${esc(d.name)}</h3>
-        ${d.street ? `<p class="shop__addr">${esc(d.street)}<br>${esc(d.zip || d.city)}</p>` : ''}
-        ${d.directions ? `<p class="where__go"><a href="${esc(d.directions)}" rel="noopener"><span>Get directions</span>${I.out}</a></p>` : ''}
+        <div class="shop__top">
+          ${d.city ? `<p class="shop__city">${esc(d.city)}</p>` : ''}
+          <h3 class="shop__name">${esc(d.name)}</h3>
+          ${d.street ? `<p class="shop__addr">${esc(d.street)}<br>${esc(d.zip || d.city)}</p>` : ''}
+        </div>
+        <div class="shop__foot">
         <dl class="shop__lines">
           ${d.tel ? `<div><dt>Sales</dt><dd><a href="tel:${d.tel}">${esc(d.phone)}</a></dd></div>` : ''}
           ${d.serviceTel ? `<div><dt>Service</dt><dd><a href="tel:${d.serviceTel}">${esc(d.servicePhone)}</a></dd></div>` : ''}
         </dl>
         ${d.hours ? `<div class="shop__hours"><h4>Sales hours</h4><p>${d.hours.map(([x, h]) => `<span>${x}</span><span>${h}</span>`).join('')}</p></div>` : ''}
         ${d.serviceHours ? `<div class="shop__hours"><h4>Service hours</h4><p>${d.serviceHours.map(([x, h]) => `<span>${x}</span><span>${h}</span>`).join('')}</p></div>` : ''}
+        ${d.directions ? `<a class="btn btn--line shop__go" href="${esc(d.directions)}" rel="noopener"><span class="roll"><span>Get directions</span></span>${I.out}</a>` : ''}
+        </div>
       </div>
-    </div>`]);
+    </div>`;
   /* ---------- related vehicles: same make first, then the nearest price; a row of cards with ‹ › ---------- */
   const near = (a, b) => Math.abs((a.price || 0) - (car.price || 0)) - Math.abs((b.price || 0) - (car.price || 0));
   const same = pool.filter(c => c.brand === car.brand).sort(near);
   const more = [...same, ...[...pool].sort(near).filter(c => !same.includes(c))].slice(0, 8);
-  S.push(['related', 'Related vehicles', `<div class="rel__ctl"><button class="rel__arrow" type="button" data-rel="-1" aria-label="Previous cars">${I.prev}</button><button class="rel__arrow" type="button" data-rel="1" aria-label="More cars">${I.next}</button><p class="where__go"><a href="inventory.html"><span>All ${realN} cars</span>${I.arrow}</a></p></div>
-      <div class="stock is-strip related__floor rel__row" data-rel-row><ol class="lots" role="list" aria-label="Related vehicles">${more.map(c => C.card(c, 9)).join('')}</ol></div>`]);
+  const chapter = (k, title, extra, html) => `<section class="vch vch--${k}${k === 'related' ? ' related' : ''}" id="s-${k}" aria-labelledby="s-${k}-t">
+      <div class="vch__head"><h2 class="vch__title" id="s-${k}-t" tabindex="-1">${title}</h2>${extra}</div>
+      ${html}
+    </section>`;
+  const contactCh = chapter('contact', 'Contact', '', contactHtml);
+  const relatedCh = more.length ? chapter('related', 'Related vehicles', `<div class="rel__ctl"><button class="rel__arrow" type="button" data-rel="-1" aria-label="Previous cars">${I.prev}</button><button class="rel__arrow" type="button" data-rel="1" aria-label="More cars">${I.next}</button><a class="k3" href="inventory.html"><span class="roll"><span>All ${realN} cars</span></span>${I.arrow}</a></div>`,
+      `<div class="stock is-strip related__floor rel__row" data-rel-row><ol class="lots" role="list" aria-label="Related vehicles">${more.map(c => C.card(c, 9)).join('')}</ol></div>`) : '';
+  const TABS = [...S.map(([k, label]) => [k, label]), ['contact', 'Contact'], ...(more.length ? [['related', 'Related']] : [])];
   const firstOnly = phone.matches;
-  const nav = `<nav class="anchors" aria-label="On this page" data-snav><ul role="list">${S.map(([k, label]) => `<li><a href="#s-${k}" data-snav-to="${k}">${label.replace(/ \(\d+\)$/, '').replace('About this vehicle', 'Overview').replace('Options and equipment', 'Equipment').replace('Finance calculator', 'Finance').replace('Related vehicles', 'Related')}</a></li>`).join('')}</ul></nav>`;
+  const nav = `<nav class="anchors" aria-label="On this page" data-snav><ul role="list">${TABS.map(([k, label]) => `<li><a href="#s-${k}" data-snav-to="${k}">${label.replace(/ \(\d+\)$/, '').replace('About this vehicle', 'Overview').replace('Options and equipment', 'Equipment').replace('Finance calculator', 'Finance').replace('Related vehicles', 'Related')}</a></li>`).join('')}</ul></nav>`;
   const CHEV = '<svg class="acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg>';
   const sections = S.map(([k, label, html], i) => {
-    const open = !firstOnly || i === 0;
+    // the finance calculator is a tool: closed until asked for (refinement §07)
+    const open = k !== 'finance' && (!firstOnly || i === 0);
     return `<section class="acc vsec vsec--${k}" id="s-${k}">
       <h2 class="acc__h"><button class="acc__btn" type="button" id="s-${k}-t" aria-expanded="${open}" aria-controls="s-${k}-body"><svg class="acc__glyph" viewBox="0 0 24 24" aria-hidden="true">${G[k]}</svg><span class="acc__title">${label}</span><span class="acc__key">${CHEV}</span></button></h2>
       <div class="acc__body" id="s-${k}-body" role="region" aria-labelledby="s-${k}-t"${open ? '' : ' hidden'}>${html}</div>
@@ -259,7 +276,8 @@
     <div class="vdp__grid${MOS ? '' : ' is-band'}">
       <div class="vdp__main">${facts}${nav}${sections}</div>
       ${MOS ? card : ''}
-    </div>`;
+    </div>
+    ${contactCh}${relatedCh}`;
   if (!MOS) $('[data-lane]').innerHTML = card;
   // the foot bar (VDP_FIRST_SCREEN.md §5): price and Inquire, only while the card's own Inquire key is off screen; never with the card
   const bar = document.createElement('div');
@@ -316,7 +334,7 @@
   function openViewer(e) {
     vOpener = e.currentTarget;
     const at = vOpener.dataset.openAt;
-    viewer.classList.toggle('is-grid', !!vOpener.dataset.tile && veilOn(vOpener));
+    viewer.classList.toggle('is-grid', vOpener.dataset.grid != null || (!!vOpener.dataset.tile && veilOn(vOpener)));
     vShow(at === 'main' ? mi : at === 'current' ? cur : +at || 0);
     viewer.hidden = false; root.classList.add('viewer-open');
     if (window.ztLenis) window.ztLenis.stop();
@@ -362,12 +380,20 @@
     if (open) { const first = $('li[data-more]', cols); if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); } }
   });
 
+  const pMore = $('[data-pmore]');
+  if (pMore) pMore.addEventListener('click', () => {
+    const g = $('[data-pgrid]'), open = g.classList.toggle('is-folded') === false;
+    pMore.setAttribute('aria-expanded', String(open));
+    $('.roll > span', pMore).textContent = open ? 'Show fewer' : `Show all ${T}`;
+    if (open) $('li[data-more] button', g).focus({ preventScroll: true });
+  });
+
   /* ---------- the finance calculator: the platform's six fields; the standard amortization formula, live; Calculate also
      moves the focus to the result and announces it. No negatives; the down payment never above the total ---------- */
   {
     const f = $('[data-calc]'), pay = $('[data-pay]'), msg = $('[data-calc-msg]');
     const num = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return isFinite(n) ? n : 0; };
-    const two = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const two = n => Math.round(n).toLocaleString('en-US');   // whole dollars: no .00 (SRP_VDP_VISUAL §2)
     P.enhance(f.term, { className: 'dd--calc' });
     const defaults = () => {
       f.total.value = totalPrice ? two(totalPrice) : '';
@@ -380,7 +406,7 @@
       const total = num(f.total.value), loan = num(f.loan.value), apr = num(f.apr.value), n = +f.term.value, r = apr / 1200;
       if (!total || !loan || !n) { pay.textContent = '–'; return null; }
       const m = r ? (loan * r) / (1 - Math.pow(1 + r, -n)) : loan / n;
-      pay.textContent = two(m);
+      pay.textContent = '$' + two(m);
       return m;
     };
     const fromTotalOrDown = () => {
@@ -416,23 +442,25 @@
     if (RM || now) { body.hidden = !open; body.style.height = ''; return; }
     body.getAnimations().forEach(a => a.cancel());
     if (open) body.hidden = false;
-    const h = body.scrollHeight;
-    const anim = body.animate(open ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }] : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
-      { duration: Math.min(900, 380 + h * 0.25), easing: ease });
-    body.style.overflow = 'hidden';
-    anim.onfinish = () => { body.style.overflow = ''; if (!open) body.hidden = true; };
+    // the panel's padding is part of what it takes up: it is animated with the height, so nothing is left to snap shut at the end
+    const cs = getComputedStyle(body), pt = cs.paddingTop, pb = cs.paddingBottom;
+    const h = body.getBoundingClientRect().height;
+    const full = { height: h + 'px', paddingTop: pt, paddingBottom: pb, opacity: 1 }, none = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 };
+    body.style.overflow = 'hidden'; body.style.boxSizing = 'border-box';
+    const anim = body.animate(open ? [none, full] : [full, none], { duration: Math.min(900, 380 + h * 0.25), easing: ease });
+    anim.onfinish = () => { body.style.overflow = ''; body.style.boxSizing = ''; if (!open) body.hidden = true; };
   }
   $$('.acc__btn').forEach(b => b.addEventListener('click', () => setAcc(b, b.getAttribute('aria-expanded') !== 'true')));
   // the section tabs: open the section, then glide to it; the tab of the section in view is marked
   const navH = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')) || 72) + 24;
   $$('[data-snav-to]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    const k = a.dataset.snavTo, b = $(`#s-${k}-t`), sec = $(`#s-${k}`);
+    const k = a.dataset.snavTo, b = $(`button#s-${k}-t`), sec = $(`#s-${k}`);
     if (b && b.getAttribute('aria-expanded') !== 'true') setAcc(b, true, true);
     const y = sec.getBoundingClientRect().top + scrollY - navH();
     scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
     history.replaceState(null, '', '#s-' + k);
-    b && b.focus({ preventScroll: true });
+    (b || $(`#s-${k}-t`)).focus({ preventScroll: true });
   }));
   {
     const tabs = $$('[data-snav-to]'), secs = tabs.map(t => $(`#s-${t.dataset.snavTo}`)).filter(Boolean);
@@ -458,10 +486,11 @@
   }
 
   /* ---------- related: the row moves a card at a time ---------- */
-  {
+  if ($('[data-rel-row]')) {
     const row = $('[data-rel-row]'), [pv, nx] = $$('[data-rel]');
-    $$('[data-rel]').forEach(b => b.addEventListener('click', () => { const c = $('.lot', row); row.scrollBy({ left: (+b.dataset.rel) * ((c ? c.offsetWidth : 300) + 24), behavior: motion ? 'smooth' : 'auto' }); }));
-    const sync = () => { pv.disabled = row.scrollLeft < 4; nx.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4; };
+    $$('[data-rel]').forEach(b => b.addEventListener('click', () => { const c = $('.lot', row); row.scrollBy({ left: (+b.dataset.rel) * ((c ? c.offsetWidth : 300) + 16), behavior: motion ? 'smooth' : 'auto' }); }));
+    // the keys show only when there are more cars than the row shows at once
+    const sync = () => { pv.disabled = row.scrollLeft < 4; nx.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4; pv.hidden = nx.hidden = row.scrollWidth <= row.clientWidth + 4; };
     row.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); requestAnimationFrame(sync);
   }
 
@@ -495,8 +524,11 @@
   const fit = () => { const nv = $('#nav'), top = (nv ? nv.offsetHeight : 64) + 16; pc.classList.toggle('is-sticky', MOS && innerWidth >= 1280 && pc.offsetHeight < innerHeight - top - 16); pc.style.setProperty('--stick', top + 'px'); };
   fit(); addEventListener('resize', fit);
   if ('IntersectionObserver' in window) {
-    let keyOut = true, footIn = false;
-    const sync = () => bar.classList.toggle('is-up', keyOut && !footIn);
+    let keyOut = true, footIn = false, headOut = false;
+    const sync = () => bar.classList.toggle('is-up', keyOut && headOut && !footIn);
+    const hp = $('.vh__price'), cp = $('.pc__price');
+    if (hp) new IntersectionObserver(es => { headOut = !es[0].isIntersecting; sync(); }).observe(hp); else headOut = true;
+    if (hp && cp) new IntersectionObserver(es => { hp.classList.toggle('is-quiet', es[0].isIntersecting && getComputedStyle(cp).display !== 'none' && cp.offsetParent !== null); }).observe(cp);
     new IntersectionObserver(es => { keyOut = !es[0].isIntersecting; sync(); }).observe($('.pc [data-car-inquire]'));
     new IntersectionObserver(es => { footIn = es[0].isIntersecting; sync(); }, { rootMargin: '0px 0px -10% 0px' }).observe($('#foot'));
   }
