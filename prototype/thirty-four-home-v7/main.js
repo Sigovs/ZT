@@ -36,6 +36,21 @@
   heroEl.dataset.hero = (new URLSearchParams(location.search).get('hero') || 'none');
   const name = btn => { nowMark.className = 'mark mark--' + btn.dataset.key; nowName.textContent = btn.getAttribute('aria-label'); stepN.textContent = (ORDER.indexOf(btn) + 1) + ' / ' + N; };
   const stepFrom = (btn, d) => ORDER[(ORDER.indexOf(btn) + d + N) % N];
+  // a drag or swipe across the film steps to the next or the previous brand (Alex, 10 Dec 2026: "chtobi slaidi mozhno bilo menjatj na drag").
+  // It presses the hidden step keys, so every path (motion, reduced motion) answers the same way. Vertical moves stay the page's scroll
+  // (the hero is touch-action: pan-y); a press that starts on a key or a link is left to that key
+  {
+    let x0 = null, y0 = 0, pid = null;
+    heroEl.addEventListener('pointerdown', e => { if (e.button !== 0 || e.target.closest('a, button, video[controls]')) return; x0 = e.clientX; y0 = e.clientY; pid = e.pointerId; });
+    heroEl.addEventListener('pointerup', e => {
+      if (x0 == null || e.pointerId !== pid) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      const key = document.querySelector(`[data-step="${dx < 0 ? 1 : -1}"]`); if (key) key.click();
+    });
+    heroEl.addEventListener('pointercancel', () => { x0 = null; });
+    heroEl.addEventListener('dragstart', e => e.preventDefault());
+  }
   const announce = key => document.dispatchEvent(new CustomEvent('zt:marque', { detail: { key } }));
   // the large line is about the company on every slide; under it the brand's name alone, with two buttons: Current range and Inventory (Alex, 28 Nov 2026)
   const pager = heroEl.dataset.hero === 'none';

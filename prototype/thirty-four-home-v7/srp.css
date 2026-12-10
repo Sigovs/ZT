@@ -553,5 +553,3 @@
 .search__dds > .dd { display: grid; }
 .search__dds > .dd > .dd__key { height: 100%; align-content: center; }
 
-/* below 800 the header carries the five brand marks on a second row (client, 10 Dec 2026): the pages reserve its 113px */
-@media (max-width: 799px) { .page-srp main, .page-vdp main { --navh: 113px; } }
