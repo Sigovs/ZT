@@ -653,7 +653,7 @@
       const io = new IntersectionObserver(es => {
         if (!es.some(e => e.isIntersecting)) return;
         io.disconnect();
-        import(/[?&]map=(globe|night)\b/.test(location.search) ? './map-globe.js?v=30' : './map.js?v=92').then(m => m.mountAtlas(atlas, { gsap, ScrollTrigger, motion, fine })).then(a => { if (a && motion) ScrollTrigger.refresh(); }).catch(() => atlas.closest('.group').classList.add('no-atlas'));   // no map: the list
+        import(/[?&]map=(globe|night)\b/.test(location.search) ? './map-globe.js?v=32' : './map.js?v=92').then(m => m.mountAtlas(atlas, { gsap, ScrollTrigger, motion, fine })).then(a => { if (a && motion) ScrollTrigger.refresh(); }).catch(() => atlas.closest('.group').classList.add('no-atlas'));   // no map: the list
       }, { rootMargin: '1400px 0px' });
       io.observe(atlas.closest('.group'));
     } else if (atlas) atlas.closest('.group').classList.add('no-atlas');

@@ -5,7 +5,7 @@
    Budget: two pictures, under 0.6 MB, fetched when the block comes near; one draw per frame while turning, none otherwise; pixel ratio capped at 2 (1.5 on phones).
    Every word in the panel is read from the list in the page. No dragging, no scroll camera, no pins, arcs or counts. Reduced motion: cuts. No WebGL: a still of the same globe. */
 
-const BASE = 'assets/map/globe/', V = '?v=30', D = Math.PI / 180;
+const BASE = 'assets/map/globe/', V = '?v=32', D = Math.PI / 180;
 /* ll: Charlotte's centre as projected in tools/map (bake-v7.py), the Minneapolis showroom from OpenStreetMap (geo-v7.py). */
 const PLACES = {
   NC: { ll: [35.227, -80.843], coord: '35.23° N   80.84° W', pic: 'charlotte.webp', pos: '70% 50%', alt: 'A red McLaren under the lit McLaren sign at McLaren Charlotte' },
