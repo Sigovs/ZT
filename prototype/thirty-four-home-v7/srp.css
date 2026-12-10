@@ -95,11 +95,9 @@
 .search__clear:hover .ico, .search__clear:focus-visible .ico { transform: rotate(90deg); }
 .search__clear:focus-visible { outline: 2px solid var(--ivory); outline-offset: -4px; }
 
-/* the second tier: the dropdowns, then the two sliders, as separate tone tiles 4px apart */
-.search__filters { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); gap: var(--s1); }
+/* the second tier: the dropdowns, Year and Price among them as ticked lists (client, 10 Dec 2026: "Don't do sliders"), tone tiles 4px apart */
+.search__filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
 .search__dds { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s1); }
-.search__sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--s1); }
-.search__sliders:empty { display: none; }
 
 /* the condition tabs: the page's primary switch, the map's joined city keys on ink. The chosen one ivory with ink words;
    the others an ivory hairline whose word rolls under the pointer; the count a quiet superscript */
@@ -116,37 +114,6 @@
 .ctab:focus { outline: none; }
 .ctab:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
 
-/* a slider: a tone tile like the dropdown keys; the label and the live values on one line, a hairline track, the chosen range
-   in ivory, two square handles (24px drawn, 44px to touch). Chosen: the tile lifts and an ivory bar stands at its foot */
-.rng { position: relative; display: grid; align-content: center; gap: var(--s3); min-height: 76px; padding: var(--s3) var(--s5) var(--s4); background: rgba(239, 237, 232, .055); transition: background-color .35s var(--ease); }
-.rng::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ivory-3); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
-.rng.is-set { background: rgba(239, 237, 232, .13); }
-.rng.is-set::after { transform: none; }
-.rng__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
-.rng__label { font-size: 14px; line-height: 1.3; color: var(--ivory-3); }
-.rng__val { font-size: max(15px, calc(17 * var(--u))); line-height: 1.3; color: var(--ivory-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.rng.is-set .rng__val { color: var(--ivory); font-weight: 500; }
-/* The handles are custom role="slider" elements, not <input type="range">: no browser thumb or track styling exists
-   to leak, and they draw the same in Chrome, Safari and Firefox. Each handle is a transparent 44px hit area;
-   the visible handle is the 14px dot drawn by its ::after. The track's inset is the dot's radius, so a handle at
-   either end sits flush with the tile's padding */
-.rng { --dot: 14px; --hit: 44px; }
-.rng__track { position: relative; height: var(--dot); margin: 0 calc(var(--dot) / 2); touch-action: none; cursor: pointer; }
-.rng__track::before { content: ""; position: absolute; left: calc(var(--dot) / -2); right: calc(var(--dot) / -2); top: calc(50% - 1px); height: 2px; border-radius: 1px; background: var(--rule); }
-.rng__fill { position: absolute; top: calc(50% - 1px); height: 2px; border-radius: 1px; background: var(--ivory-2); }
-.rng.is-set .rng__fill { background: var(--ivory); }
-.rng__thumb { position: absolute; top: 50%; z-index: 1; width: var(--hit); height: var(--hit); translate: -50% -50%; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
-.rng__thumb.is-top { z-index: 2; }
-.rng__thumb::after { content: ""; position: absolute; left: 50%; top: 50%; width: var(--dot); height: var(--dot); margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2); border-radius: 50%; background: var(--ivory); transition: scale .25s var(--ease), box-shadow .25s var(--ease); }
-.rng__thumb:hover::after, .rng.is-dragging .rng__thumb:focus::after { scale: 1.15; }
-.rng.is-dragging .rng__thumb { cursor: grabbing; }
-.rng__thumb:focus { outline: none; }
-/* focus: an ink gap and an ivory ring round the dot itself, not round the invisible hit area */
-.rng__thumb:focus-visible::after { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--ivory); }
-.rng__note { font-size: 14px; line-height: 1.4; color: var(--ivory-2); }
-.rng__note[hidden] { display: block; visibility: hidden; }   /* the line keeps its room, so the row never changes height */
-/* the Year tile reserves the same line only where it stands beside Price, so both tracks share one baseline; stacked in the phone sheet it needs none */
-.ask--refine .rng__note[aria-hidden="true"] { display: none; }
 
 /* the line of the tags and the sort */
 .srp__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); margin-top: var(--s5); min-height: 48px; }
@@ -177,8 +144,6 @@
 .srp__more-cars[hidden] { display: none; }
 .srp__more-cars p { font-size: 16px; color: var(--ivory-2); font-variant-numeric: tabular-nums; }
 
-/* below 1280 the sliders take a row of their own under the dropdowns */
-@media (max-width: 1279px) { .search__filters { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- the floor: the homepage's strip card on one grid. Equal cards (one base, C23); the rows read as floor lines ---------- */
 .srp__floor.stock, .related__floor.stock { min-height: 0; }   /* the homepage strip holds a screen's height; a floor does not */
@@ -279,7 +244,7 @@
 .srp__refine-n[hidden] { display: none; }
 .ask--refine { gap: var(--s5); }
 .ask--refine .refine__body { display: grid; gap: var(--s5); align-content: start; }
-.ask--refine .search__filters, .ask--refine .search__dds, .ask--refine .search__sliders { display: grid; grid-template-columns: 1fr; grid-auto-flow: row; gap: var(--s1); }
+.ask--refine .search__filters, .ask--refine .search__dds { display: grid; grid-template-columns: 1fr; grid-auto-flow: row; gap: var(--s1); }
 .ask--refine .sortby { display: grid; gap: 6px; }
 .refine__foot { position: sticky; bottom: -40px; display: grid; grid-template-columns: auto 1fr; gap: var(--s3); margin-top: auto; padding: var(--s4) 0 40px; background: var(--paper); }
 .refine__clear { min-height: 52px; padding: 0 18px; font: 500 16px/1.25 var(--text); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
@@ -329,7 +294,7 @@
   .route { --span: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .key, .key::after, .key::before, .btn::after, .rng::after, .rng__thumb::after, .cmpbar, .cmpbar__clear::after, .srp__refine-key, .srp .lots > .lot { transition: none; }
+  .key, .key::after, .key::before, .btn::after, .cmpbar, .cmpbar__clear::after, .srp__refine-key, .srp .lots > .lot { transition: none; }
 }
 
 /* =====================================================================
@@ -587,3 +552,6 @@
 /* the dropdown keys and the slider tiles share one row height */
 .search__dds > .dd { display: grid; }
 .search__dds > .dd > .dd__key { height: 100%; align-content: center; }
+
+/* below 800 the header carries the five brand marks on a second row (client, 10 Dec 2026): the pages reserve its 113px */
+@media (max-width: 799px) { .page-srp main, .page-vdp main { --navh: 113px; } }

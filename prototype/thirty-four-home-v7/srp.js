@@ -52,6 +52,17 @@
   const words = q => norm(q).split(/\s+/).filter(Boolean);
   const qMatch = (c, q) => words(q).every(w => HAY.get(c).includes(w.replace(/[\-–]/g, '')) || HAY.get(c).includes(w));
 
+  /* ---------- the price bands of the Price list; "Price on request" is a band of its own ---------- */
+  const BANDS = [
+    { key: 'under-250k', label: 'Under $250k', lo: 0, hi: 250000 },
+    { key: '250k-500k', label: '$250k – $500k', lo: 250000, hi: 500000 },
+    { key: '500k-1m', label: '$500k – $1M', lo: 500000, hi: 1000000 },
+    { key: '1m-2m', label: '$1M – $2M', lo: 1000000, hi: 2000000 },
+    { key: 'over-2m', label: 'Over $2M', lo: 2000000, hi: null },
+    { key: 'on-request', label: 'Price on request', lo: null, hi: null }
+  ];
+  const inBand = (c, k) => { const b = BANDS.find(x => x.key === k); if (!b) return false; if (b.lo == null) return c.price == null; return c.price != null && c.price >= b.lo && (b.hi == null || c.price < b.hi); };
+
   /* ---------- state, from and to the URL ---------- */
   const q = new URLSearchParams(location.search);
   const list = k => (q.get(k) || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -60,8 +71,8 @@
     q: (q.get('q') || '').slice(0, 80),
     make: [...new Set([...list('make'), ...list('brand')])].filter(k => makeOf[k]),
     model: list('model').filter(k => modelOf[k]),
-    year: range('year', v => v != null && v > 1900 && v < 2100),
-    price: range('price', v => v != null && v > 0),
+    year: (() => { const r = range('year', v => v != null && v > 1900 && v < 2100); if (r[0] != null || r[1] != null) return [...new Set(ALL.map(c => c.year))].filter(y => (r[0] == null || y >= r[0]) && (r[1] == null || y <= r[1])).map(String); return list('year').filter(y => ALL.some(c => String(c.year) === y)); })(),
+    price: (() => { const r = range('price', v => v != null && v > 0); if (r[0] != null || r[1] != null) return BANDS.filter(b => b.lo != null && (r[1] == null || b.lo < r[1]) && (r[0] == null || b.hi == null || b.hi > r[0])).map(b => b.key); return list('price').filter(k => BANDS.some(b => b.key === k)); })(),
     miles: [1000, 5000, 10000, 25000, 50000].includes(+q.get('miles')) ? +q.get('miles') : null,
     body: list('body').filter(k => bodyOf[k]),
     condition: COND[q.get('condition')] ? q.get('condition') : '',
@@ -72,9 +83,7 @@
   state.model.forEach(m => { const k = m.split('~')[0]; if (!state.make.includes(k)) state.make.push(k); });   // a model ticks its make
   if (!state.compare.length) { try { state.compare = (JSON.parse(sessionStorage.getItem('zt-cmp')) || []).filter(id => ALL.some(c => c.id === id)).slice(0, 3); } catch (e) { /* none */ } }
   let comparing = q.has('compare') && state.compare.length >= 2;
-  const anyFilter = (s = state) => !!(s.q || s.make.length || s.model.length || s.year[0] != null || s.year[1] != null || s.price[0] != null || s.price[1] != null || s.miles != null || s.body.length || s.condition);
-  const rangeParam = ([a, b]) => (a == null && b == null ? '' : `${a == null ? '' : a}-${b == null ? '' : b}`);
-  const parseRange = v => { const m = /^(\d*)-(\d*)$/.exec(v || ''); return m ? [m[1] ? +m[1] : null, m[2] ? +m[2] : null] : [null, null]; };
+  const anyFilter = (s = state) => !!(s.q || s.make.length || s.model.length || s.year.length || s.price.length || s.miles != null || s.body.length || s.condition);
   function params() {
     const p = new URLSearchParams();
     if (TEST) p.set('test', 'scale');
@@ -82,8 +91,8 @@
     if (state.condition) p.set('condition', state.condition);
     if (state.make.length) p.set('make', state.make.join(','));
     if (state.model.length) p.set('model', state.model.join(','));
-    if (rangeParam(state.year)) p.set('year', rangeParam(state.year));
-    if (rangeParam(state.price)) p.set('price', rangeParam(state.price));
+    if (state.year.length) p.set('year', [...state.year].sort((a, b) => b - a).join(','));
+    if (state.price.length) p.set('price', state.price.join(','));
     if (state.miles != null) p.set('miles', state.miles);
     if (state.body.length) p.set('body', state.body.join(','));
     if (state.sort !== 'price-desc') p.set('sort', state.sort);
@@ -111,11 +120,8 @@
       if (mine.length && !mine.includes(mid(c))) return false;
     }
     if (skip === 'model' && s.make.length && !s.make.includes(c.brand)) return false;
-    if (skip !== 'year') { if (s.year[0] != null && c.year < s.year[0]) return false; if (s.year[1] != null && c.year > s.year[1]) return false; }
-    if (skip !== 'price' && (s.price[0] != null || s.price[1] != null)) {
-      if (c.price == null) return false;   // "Price on request" cannot be said to be inside a range
-      if (s.price[0] != null && c.price < s.price[0]) return false; if (s.price[1] != null && c.price > s.price[1]) return false;
-    }
+    if (skip !== 'year' && s.year.length && !s.year.includes(String(c.year))) return false;
+    if (skip !== 'price' && s.price.length && !s.price.some(k => inBand(c, k))) return false;
     if (skip !== 'miles' && s.miles != null && (c.miles == null || c.miles >= s.miles)) return false;
     if (skip !== 'body' && s.body.length && !(c.body && s.body.includes(slug(c.body)))) return false;
     return true;
@@ -177,8 +183,28 @@
       },
       clear() { state.model = []; }
     },
-    { key: 'year', label: 'Year', kind: 'slider' },
-    { key: 'price', label: 'Price', kind: 'slider' },
+    {
+      key: 'year', label: 'Year', kind: 'multi',
+      options() {
+        const base = without('year');
+        return [...new Set(ALL.map(c => c.year))].sort((a, b) => b - a).map(y => ({ value: String(y), label: String(y), count: base.filter(c => c.year === y).length }));
+      },
+      value: () => (state.year.length === 1 ? state.year[0] : state.year.length ? `${state.year.length} years` : ''),
+      selected: v => state.year.includes(v),
+      pick(v) { const i = state.year.indexOf(v); if (i >= 0) state.year.splice(i, 1); else state.year.push(v); },
+      clear() { state.year = []; }
+    },
+    {
+      key: 'price', label: 'Price', kind: 'multi',
+      options() {
+        const base = without('price');
+        return BANDS.map(b => ({ value: b.key, label: b.label, count: base.filter(c => inBand(c, b.key)).length }));
+      },
+      value: () => (state.price.length === 1 ? BANDS.find(b => b.key === state.price[0]).label : state.price.length ? `${state.price.length} ranges` : ''),
+      selected: v => state.price.includes(v),
+      pick(v) { const i = state.price.indexOf(v); if (i >= 0) state.price.splice(i, 1); else state.price.push(v); },
+      clear() { state.price = []; }
+    },
     {
       key: 'miles', label: 'Mileage', kind: 'single',
       options() {
@@ -203,8 +229,8 @@
     }
   ];
   // a filter with nothing to choose between (one body style in the whole stock, no prices) is not drawn
-  // the condition is the tabs above the search; the sliders are drawn on their own
-  const live = FILTERS.filter(f => f.kind !== 'slider' && f.key !== 'condition' && (f.key === 'make' || f.options().filter(o => !o.group && !o.divider).length > 1));
+  // the condition is the tabs above the search
+  const live = FILTERS.filter(f => f.key !== 'condition' && (f.key === 'make' || f.options().filter(o => !o.group && !o.divider).length > 1));
 
   /* ---------- drawing the dropdowns ---------- */
   const filtersEl = $('[data-filters]');
@@ -272,100 +298,7 @@
     e.preventDefault(); const nx = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; nx.focus(); nx.click();
   });
 
-  /* ---------- Year and Price: two-handle sliders over what the stock holds. Year by 1; price by $5k below $100k, $25k to $500k,
-     $100k above. Live while dragging (debounced), the count updating; the page never jumps. "Price on request" cars leave the
-     set once the price range is narrowed, and one quiet line under the slider says so only then ---------- */
-  const yrs = ALL.map(c => c.year), prs = ALL.map(c => c.price).filter(p => p != null);
-  const YSTEPS = (() => { const a = Math.min(...yrs), b = Math.max(...yrs), out = []; for (let y = a; y <= b; y++) out.push(y); return out; })();
-  const PSTEPS = (() => {
-    if (!prs.length) return [];
-    const lo = Math.min(...prs), hi = Math.max(...prs), out = [];
-    let v = lo < 100000 ? Math.floor(lo / 5000) * 5000 : lo < 500000 ? Math.floor(lo / 25000) * 25000 : Math.floor(lo / 100000) * 100000;
-    while (v < hi) { out.push(v); v += v < 100000 ? 5000 : v < 500000 ? 25000 : 100000; }
-    out.push(v);
-    return out;
-  })();
-  const SL = {
-    year: { steps: YSTEPS, fmt: y => String(y), word: 'Year', get: () => state.year, set: r => { state.year = r; } },
-    price: { steps: PSTEPS, fmt: p => (p >= 1e6 ? '$' + (p / 1e6).toFixed(p % 1e6 ? 2 : 0).replace(/0$/, '') + 'M' : '$' + nfmt(p)), word: 'Price', get: () => state.price, set: r => { state.price = r; } }
-  };
-  function sliderValue(k) {
-    const sl = SL[k], [a, b] = sl.get(); if (a == null && b == null) return '';
-    const lo = a == null ? sl.steps[0] : a, hi = b == null ? sl.steps[sl.steps.length - 1] : b;
-    return k === 'price' ? `${short$(lo)} – ${short$(hi)}` : `${lo} – ${hi}`;
-  }
-  const slidersEl = $('[data-sliders]');
-  slidersEl.innerHTML = Object.entries(SL).filter(([, sl]) => sl.steps.length > 1).map(([k, sl]) => `
-    <div class="rng" data-rng="${k}">
-      <div class="rng__head"><span class="rng__label" id="rng-${k}-l">${sl.word}</span><span class="rng__val" data-rng-val aria-hidden="true"></span></div>
-      <div class="rng__track" data-track><span class="rng__fill" data-fill></span>
-        <span class="rng__thumb" role="slider" tabindex="0" data-thumb="0" aria-labelledby="rng-${k}-l"></span>
-        <span class="rng__thumb" role="slider" tabindex="0" data-thumb="1" aria-labelledby="rng-${k}-l"></span>
-      </div>
-      
-    </div>`).join('');
-  const idxOf = (steps, v, end) => (v == null ? (end ? steps.length - 1 : 0) : Math.max(0, steps.findIndex(s2 => s2 >= v)) || 0);
-  function drawSlider(k) {
-    const el = $(`[data-rng="${k}"]`, slidersEl); if (!el) return;
-    const sl = SL[k], n = sl.steps.length - 1, [a, b] = sl.get();
-    const i0 = a == null ? 0 : idxOf(sl.steps, a), i1 = b == null ? n : Math.max(i0, sl.steps.findIndex(s2 => s2 >= b) === -1 ? n : sl.steps.findIndex(s2 => s2 >= b));
-    const [t0, t1] = $$('[data-thumb]', el);
-    [[t0, i0, 'from'], [t1, i1, 'to']].forEach(([t, i, w]) => {
-      t.style.left = (i / n) * 100 + '%';
-      t.setAttribute('aria-valuemin', sl.steps[0]); t.setAttribute('aria-valuemax', sl.steps[n]); t.setAttribute('aria-valuenow', sl.steps[i]);
-      t.setAttribute('aria-valuetext', `${sl.word} ${w} ${k === 'price' ? '$' + nfmt(sl.steps[i]) : sl.steps[i]}`);
-      t.dataset.i = i;
-    });
-    // where the two handles meet, the one that can still move stands on top: the low one in the right half, the high one elsewhere
-    t0.classList.toggle('is-top', i0 > n / 2); t1.classList.toggle('is-top', i0 <= n / 2);
-    $('[data-fill]', el).style.left = (i0 / n) * 100 + '%'; $('[data-fill]', el).style.right = (100 - (i1 / n) * 100) + '%';
-    $('[data-rng-val]', el).textContent = `${sl.fmt(sl.steps[i0])} – ${sl.fmt(sl.steps[i1])}`;
-    el.classList.toggle('is-set', i0 > 0 || i1 < n);
-    const note = $('[data-rng-note]', el);
-    if (note) note.hidden = !((i0 > 0 || i1 < n) && without('price').some(c => c.price == null));
-  }
-  let slT;
-  function setSlider(k, i0, i1, live) {
-    const sl = SL[k], n = sl.steps.length - 1;
-    i0 = Math.max(0, Math.min(i0, i1)); i1 = Math.min(n, Math.max(i1, i0));
-    sl.set([i0 === 0 ? null : sl.steps[i0], i1 === n ? null : sl.steps[i1]]);
-    drawSlider(k);
-    clearTimeout(slT);
-    slT = setTimeout(() => { state.page = 1; comparing = false; drawAll(); writeURL(); paint(); }, live ? 160 : 0);
-  }
-  $$('[data-rng]', slidersEl).forEach(el => {
-    const k = el.dataset.rng, sl = SL[k], n = sl.steps.length - 1, track = $('[data-track]', el), thumbs = $$('[data-thumb]', el);
-    const cur = () => thumbs.map(t => +t.dataset.i);
-    thumbs.forEach((t, w) => {
-      t.addEventListener('keydown', e => {
-        const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key];
-        let [i0, i1] = cur();
-        if (step) { if (w === 0) i0 = Math.min(i1, Math.max(0, i0 + step)); else i1 = Math.max(i0, Math.min(n, i1 + step)); }
-        else if (e.key === 'Home') { if (w === 0) i0 = 0; else i1 = i0; }
-        else if (e.key === 'End') { if (w === 0) i0 = i1; else i1 = n; }
-        else return;
-        e.preventDefault(); setSlider(k, i0, i1, true);
-      });
-      t.addEventListener('pointerdown', e => {
-        e.preventDefault(); t.setPointerCapture(e.pointerId); t.focus({ preventScroll: true }); el.classList.add('is-dragging');
-        const move = ev => {
-          const r = track.getBoundingClientRect(), i = Math.round(Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * n);
-          let [i0, i1] = cur(); if (w === 0) i0 = Math.min(i, i1); else i1 = Math.max(i, i0);
-          setSlider(k, i0, i1, true);
-        };
-        const up = () => { t.removeEventListener('pointermove', move); t.removeEventListener('pointerup', up); el.classList.remove('is-dragging'); };
-        t.addEventListener('pointermove', move); t.addEventListener('pointerup', up);
-      });
-    });
-    // a press on the track moves the nearer handle there
-    track.addEventListener('pointerdown', e => {
-      if (e.target.closest('[data-thumb]')) return;
-      const r = track.getBoundingClientRect(), i = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * n);
-      let [i0, i1] = cur(); if (Math.abs(i - i0) <= Math.abs(i - i1)) i0 = Math.min(i, i1); else i1 = Math.max(i, i0);
-      setSlider(k, i0, i1, false);
-    });
-  });
-  const drawAll = () => { live.forEach(drawList); drawTabs(); Object.keys(SL).forEach(drawSlider); };
+  const drawAll = () => { live.forEach(drawList); drawTabs(); };
   drawAll();
 
   /* ---------- the keyword ---------- */
@@ -393,8 +326,8 @@
     if (state.condition) out.push(['condition', '', 'Condition', COND_NAME[state.condition]]);
     state.make.forEach(k => { if (!state.model.some(m => m.startsWith(k + '~'))) out.push(['make', k, 'Make', makeOf[k]]); });
     state.model.forEach(k => out.push(['model', k, 'Model', `${makeOf[k.split('~')[0]]} ${modelOf[k]}`]));
-    const yv = sliderValue('year'); if (yv) out.push(['year', '', 'Year', yv]);
-    const pv = sliderValue('price'); if (pv) out.push(['price', '', 'Price', pv]);
+    [...state.year].sort((a, b) => b - a).forEach(y => out.push(['year', y, 'Year', y]));
+    BANDS.filter(b => state.price.includes(b.key)).forEach(b => out.push(['price', b.key, 'Price', b.label]));
     if (state.miles != null) out.push(['miles', '', 'Miles', `Under ${nfmt(state.miles)} mi`]);
     state.body.forEach(k => out.push(['body', k, 'Body style', bodyOf[k]]));
     return out;
@@ -410,7 +343,7 @@
     root.classList.toggle('has-filters', !!list.length);
     $$('[data-refine-count]').forEach(el => { el.textContent = list.length ? String(list.length) : ''; el.hidden = !list.length; });
   }
-  function clearAll() { Object.assign(state, { q: '', make: [], model: [], year: [null, null], price: [null, null], miles: null, body: [], condition: '' }); qInput.value = ''; syncQ(); }
+  function clearAll() { Object.assign(state, { q: '', make: [], model: [], year: [], price: [], miles: null, body: [], condition: '' }); qInput.value = ''; syncQ(); }
   chipsEl.addEventListener('click', e => {
     const b = e.target.closest('[data-rm]'); if (!b) return;
     const k = b.dataset.rm, v = b.dataset.v;
@@ -420,8 +353,8 @@
     else if (k === 'condition') state.condition = '';
     else if (k === 'make') { state.make = state.make.filter(x => x !== v); state.model = state.model.filter(m => !m.startsWith(v + '~')); }
     else if (k === 'model') { state.model = state.model.filter(x => x !== v); }
-    else if (k === 'year') state.year = [null, null];
-    else if (k === 'price') state.price = [null, null];
+    else if (k === 'year') state.year = state.year.filter(y => y !== v);
+    else if (k === 'price') state.price = state.price.filter(x => x !== v);
     else if (k === 'miles') state.miles = null;
     else if (k === 'body') state.body = state.body.filter(x => x !== v);
     change();
@@ -450,7 +383,7 @@
       if (state.condition === 'certified' && !state.q && !state.make.length && !state.body.length) return { say: 'No cars marked certified', live: 'No cars marked certified' };
       return { say: `No ${cw ? cw + ' ' : ''}${noun(2)} match`, live: `No ${cw ? cw + ' ' : ''}${noun(2)} match${q1}` };
     }
-    const onlyMake = b && !state.model.length && !state.q && !state.condition && state.year.every(v => v == null) && state.price.every(v => v == null) && state.miles == null && !state.body.length;
+    const onlyMake = b && !state.model.length && !state.q && !state.condition && !state.year.length && !state.price.length && state.miles == null && !state.body.length;
     if (onlyMake) { const of = D.stock.brands[b.key]; return { say: `Showing ${num(n)} ${noun(n)} of ${of}`, live: `Showing ${n} ${noun(n)} of ${of}` }; }
     if (anyFilter()) return { say: `Showing ${num(n)} ${cw ? cw + ' ' : ''}${noun(n)}`, live: `Showing ${n} ${cw ? cw + ' ' : ''}${noun(n)}${q1}` };
     return { say: `Showing ${num(n)} of ${D.stock.total}`, live: `Showing ${n} of ${D.stock.total}` };

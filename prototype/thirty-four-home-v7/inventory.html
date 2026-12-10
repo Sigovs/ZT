@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="home.css?v=56">
 <link rel="stylesheet" href="v2.css?v=57">
 <link rel="stylesheet" href="v3.css?v=57">
-<link rel="stylesheet" href="v4.css?v=232">
-<link rel="stylesheet" href="srp.css?v=9">
+<link rel="stylesheet" href="v4.css?v=233">
+<link rel="stylesheet" href="srp.css?v=11">
 <link rel="preload" as="image" href="assets/stock/real/koenigsegg-regera.webp?v=2" imagesrcset="assets/stock/real/koenigsegg-regera-800.webp?v=2 800w, assets/stock/real/koenigsegg-regera.webp?v=2 1600w" imagesizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1100px) 50vw, 34vw" fetchpriority="high">
 <noscript><style>.srp__controls, .srp__refine-key { display: none; }</style></noscript>
 <link rel="stylesheet" href="listbox.css?v=6">
@@ -32,7 +32,8 @@
     <img class="nav__short" src="assets/zt-short-a.svg" alt="" width="489" height="180">
     <span class="sr-only">ZT Automotive Collection</span>
   </a>
-  <!-- v7, 8 Dec 2026 · client: "In the header next to logo, put all their brands". Each opens its own column, like the Brands menu. 10 Dec 2026: in the hero's order (McLaren, Rolls-Royce, Ferrari, Koenigsegg, Czinger). -->
+  <!-- v7, 8 Dec 2026 · client: "In the header next to logo, put all their brands". Each opens its own column, like the Brands menu. 10 Dec 2026: in the hero's order (McLaren, Rolls-Royce, Ferrari, Koenigsegg, Czinger).
+       10 Dec 2026 · client: visible at the top too (not only on the stuck bar), and on tablet and phone; Alex: noisy, to be raised with the client. The hero keeps its own row. -->
   <nav class="nav__marks" aria-label="Our brands">
     <a href="inventory.html?brand=mclaren"><span class="mark mark--mclaren" aria-hidden="true"></span><span class="sr-only">McLaren</span></a>
     <a href="inventory.html?brand=rolls-royce"><span class="mark mark--rr" aria-hidden="true"></span><span class="sr-only">Rolls-Royce</span></a>
@@ -152,7 +153,7 @@
         <input id="q" name="q" type="search" aria-label="Search the inventory" placeholder="Make, model, year, color or stock number" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="80">
         <button class="search__clear" type="button" data-q-clear hidden aria-label="Clear the search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M7 7l10 10"/></svg></button>
       </form>
-      <div class="search__filters" data-filters role="group" aria-label="Filters"><div class="search__dds" data-dds></div><div class="search__sliders" data-sliders></div></div>
+      <div class="search__filters" data-filters role="group" aria-label="Filters"><div class="search__dds" data-dds></div></div>
     </div>
     <!-- phones: the dropdowns and the sort open in the Inquire panel's frame; this key stays under the search field -->
     <button class="srp__refine-inline" type="button" data-refine-open aria-haspopup="dialog" aria-controls="refine"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Filter and sort</span><span class="srp__refine-n" data-refine-count hidden></span></button>
@@ -334,10 +335,10 @@
 <script src="inventory-data.js?v=6"></script>
 <script src="inventory-test.js?v=1"></script><!-- adds its TEST cars only under ?test=scale -->
 <script src="cards.js?v=2"></script>
-<script defer src="chrome.js?v=1"></script>
+<script defer src="chrome.js?v=2"></script>
 <script defer src="listbox.js?v=3"></script>
 <script defer src="panels.js?v=4"></script>
-<script defer src="srp.js?v=10"></script>
+<script defer src="srp.js?v=12"></script>
 <div class="ask-veil" data-ask-close hidden></div>
 <aside class="ask" id="inquire" role="dialog" aria-modal="true" aria-labelledby="ask-title" hidden data-lenis-prevent data-placeholder="form not connected">
   <div class="ask__head">

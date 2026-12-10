@@ -233,7 +233,9 @@
 .nav__links [data-mega] { display: inline-flex; align-items: center; gap: 5px; }
 .nav__links [data-mega] .ico { width: 15px; height: 15px; transition: transform .4s var(--ease); }
 .nav__links [data-mega][aria-expanded="true"] .ico { transform: rotate(180deg); }
-@media (min-width: 1101px) {
+/* the bar keeps its words from 1400 (10 Dec 2026; 1101 before): below that the full wordmark, the five marks, six words and Inquire no longer fit with honest gaps, so the Menu takes the words (Alex: "mobile nav dolzhen pojavljatsja ranjshe, chtobi ne lomatj logo do skrolla") */
+@media (max-width: 1399px) { .nav__links { display: none; } .nav__cta { margin-left: auto; } }
+@media (min-width: 1400px) {
   /* no Close on wide screens (Alex, 9 Dec 2026: "close mozhno ubratj i ne pokazivatj"): the panel closes with a second click on its word, a click outside, or Escape.
      Inquire keeps its place in the bar whether the panel is open or not */
   .nav__toggle, .nav.is-open .nav__toggle { display: none; }
@@ -831,21 +833,44 @@ html:not(.rm) .plate .plate__film { transition: none; }
 
 /* v7, 8 Dec 2026 · the five brands beside the logo (client: "In the header next to logo, put all their brands").
    One optical height, ivory, a hair rule between them and the wordmark; hover lifts the mark like the hero's row. */
-.nav__marks { display: flex; align-items: center; gap: calc(4 * var(--u)); margin-left: calc(-8 * var(--u)); padding-left: calc(22 * var(--u)); border-left: 1px solid rgba(239, 237, 232, .28); }
-.nav__marks a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 calc(9 * var(--u)); color: var(--ivory); opacity: .72; transition: opacity .4s var(--ease); }
+/* 10 Dec 2026 · client (asked 8 and 10 Dec): the row is visible at the top of the page too, not only on the stuck bar, and on tablet and phone.
+   Alex: noisy, to be raised with the client; the hero keeps its own row at the foot of the film, so at the top both rows show.
+   One visual gap between every pair of marks (the padding of the keys; the gaps used to run 14 to 32px); the narrow marks reach 44px through ::before, not by widening the key.
+   The marks never go below their 1280px size (two thirds of the 1920 size): the compact form on tablet and phone. */
+/* --mp, half the gap: 12u on wide screens, but never so little that the two narrow marks side by side (Rolls-Royce 25u, Ferrari 19u) stand closer than 44px centre to centre,
+   so each still gets a 44px target without taking its neighbour's: 22px - 11u. The rule stands as far from the logo as from the first mark: 32u each side */
+.nav__marks { --mp: max(calc(12 * var(--u)), calc(22px - 11 * var(--u))); display: flex; align-items: center; gap: 0; margin-left: calc(-8 * var(--u)); padding-left: calc(32 * var(--u) - var(--mp)); border-left: 1px solid rgba(239, 237, 232, .28); }
+.nav__marks a { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--mp); color: var(--ivory); opacity: .72; transition: opacity .4s var(--ease); }
+.nav__marks a::before { content: ""; position: absolute; z-index: 1; inset: 0 min(0px, calc((100% - 46px) / 2)); }   /* the hit area grows to 44px (46 asked, sub-pixel rounding eats one) over the neighbour's padding, never its mark; the mark and the gaps do not grow */
+.nav__marks a:has(.mark--rr)::before, .nav__marks a:has(.mark--ferrari)::before { z-index: 2; }   /* the two narrow keys win the overlap with their wide neighbours' padding */
 .nav__marks a:hover, .nav__marks a:focus-visible { opacity: 1; }
 .nav__marks .mark { transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
 .nav__marks a:hover .mark, .nav__marks a:focus-visible .mark { transform: translateY(-3px); }
-.nav__marks .mark--czinger { width: calc(62 * var(--u)); }
-.nav__marks .mark--ferrari { width: calc(19 * var(--u)); }
-.nav__marks .mark--koenigsegg { width: calc(100 * var(--u)); }
-.nav__marks .mark--mclaren { width: calc(96 * var(--u)); }
-.nav__marks .mark--rr { width: calc(25 * var(--u)); }
-@media (max-width: 1279px) { .nav__marks { display: none; } }   /* below this the row has no room: the Menu carries the brands */
+.nav__marks .mark--czinger { width: max(41px, calc(62 * var(--u))); }
+.nav__marks .mark--ferrari { width: max(13px, calc(19 * var(--u))); }
+.nav__marks .mark--koenigsegg { width: max(67px, calc(100 * var(--u))); }
+.nav__marks .mark--mclaren { width: max(64px, calc(96 * var(--u))); }
+.nav__marks .mark--rr { width: max(17px, calc(25 * var(--u))); }
 @media (prefers-reduced-motion: reduce) { .nav__marks .mark { transition: none; transform: none !important; } }
-/* the hero already shows the five marks large; the header's row joins once the bar is stuck, after the hero, so one screen never shows them twice */
-.nav__marks { transition: opacity .5s var(--ease), visibility .5s; }
-.nav:not(.is-stuck) .nav__marks { opacity: 0; visibility: hidden; }
+/* the compact bar (below 1400): the marks at their floor size, 32px apart (the narrow pair needs 29 for 44px targets), the rule 16px from the logo and from the first mark */
+@media (max-width: 1399px) { .nav__marks { --mp: var(--s4); margin-left: calc(var(--s4) - 40 * var(--u)); padding-left: 0; } }
+@media (max-width: 900px) { .nav__marks { margin-left: var(--s1); } }   /* the phone bar's gap is 12px */
+/* phone and portrait tablet (below 800): logo, Inquire and Menu leave no honest room for five marks in one row (at 768 the gap to Inquire was 41px), so the marks take
+   a slim second row under the logo, from the logo's left edge to the Menu key's right edge on a 390 phone; on wider screens it stops at 360px so the marks never spread
+   into a strip. The row spaces them itself (37px apart at 390), so the keys keep a small padding and reach 44px through ::before.
+   While the Menu sheet is open the row steps aside: the sheet lists the brands itself.
+   A grid, not a wrapping row: the first row (logo, Inquire, Menu) never breaks, the marks always take the second */
+@media (max-width: 799px) {
+  .nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; column-gap: var(--s3); row-gap: var(--s1); }
+  .nav__brand { grid-area: 1 / 1; }
+  .nav__cta { grid-area: 1 / 3; margin-left: 0; }
+  .nav__toggle { grid-area: 1 / 4; }
+  .nav__marks { --mp: var(--s2); grid-area: 2 / 1 / 3 / -1; width: min(100%, 360px); justify-content: space-between; margin-left: 0; padding-left: 0; border-left: 0; }
+  .nav__marks a:first-child { padding-left: 0; }
+  .nav__marks a:last-child { padding-right: 0; }
+  .nav.is-open .nav__marks { display: none; }
+  [id] { scroll-margin-top: 124px; }
+}
 
 /* v7, 8 Dec 2026 · Inventory first, with its own dropdown (client). It opens on a click, like Brands, and drops a quiet dark panel under the word. */
 .nav__drop { position: relative; display: inline-flex; }
@@ -908,7 +933,7 @@ html:not(.rm) .plate .plate__film { transition: none; }
    ===================================================================== */
 .mega { background: #0d0f11; }   /* plain dark at every width: the photograph does the work, no diagonal sheen */
 .mega__label { display: none; }
-.mega [data-panel][hidden] { display: none !important; }   /* one list at a time (the Menu sheet below 1101 shows both) */
+.mega [data-panel][hidden] { display: none !important; }   /* one list at a time (the Menu sheet below 1400 shows both) */
 /* A row: brand mark (or word), town, and the arrow at the right edge. Everything shares ONE horizontal axis, the row's vertical centre between its two hairlines
    (Alex, 9 Dec 2026: "logos otcentruj v kazhdoj paneljke po vert centru"): mark, town, the hover actions and the arrow. Mark sizes are set by measured ink, not by box */
 .mrow { --t: max(15px, calc(16 * var(--u))); position: relative; display: grid; grid-template-columns: calc(208 * var(--u)) minmax(0, 1fr) auto 22px; align-items: center; padding: 0; border-bottom: 1px solid rgba(239, 237, 232, .14); color: rgba(239, 237, 232, .44); transition: color .3s var(--ease), border-color .3s var(--ease); }
@@ -950,13 +975,13 @@ html:not(.rm) .plate .plate__film { transition: none; }
 .mrow.is-active .mrow__arrow { transform: translateX(4px); }   /* the glyph ends on the hairline's end */
 .mrow:has(.mrow__cta:hover) .mrow__arrow, .mrow:has(.mrow__cta:focus-visible) .mrow__arrow { opacity: .56; }
 /* the reveal, only where there is a pointer that hovers: the two words come in towards the arrow, the secondary 60 ms after the primary */
-@media (hover: hover) and (min-width: 1101px) {
+@media (hover: hover) and (min-width: 1400px) {
   .mrow__ctas > * { opacity: 0; visibility: hidden; transform: translateX(12px); transition: opacity .2s var(--ease), transform .45s cubic-bezier(.16, 1, .3, 1), visibility 0s .45s, color .3s var(--ease); }
   .mrow:hover .mrow__ctas > *, .mrow:focus-within .mrow__ctas > * { opacity: 1; visibility: visible; transform: none; transition: opacity .3s var(--ease), transform .5s cubic-bezier(.16, 1, .3, 1), visibility 0s, color .3s var(--ease); }
   .mrow:hover .mrow__cta, .mrow:focus-within .mrow__cta { transition-delay: 60ms, 60ms, 0s, 0s; }
 }
 /* no hover (touch screens of any width): the secondary stays in sight, quiet; the row itself is the primary, its arrow says so */
-@media (hover: none), (max-width: 1100px) {
+@media (hover: none), (max-width: 1399px) {
   .mrow__go { display: none; }
 }
 .mega__frame { position: relative; margin: 0; overflow: hidden; background: var(--ink-2); }
@@ -968,7 +993,7 @@ html:not(.rm) .plate .plate__film { transition: none; }
 @keyframes row-in { from { opacity: 0; transform: translateY(14px); } }   /* backwards: the entrance never keeps owning transform */
 
 /* the ground unrolls from under the bar (the 8 Dec band's motion); plain dark, no gradient, no picture behind anything */
-@media (min-width: 1101px) {
+@media (min-width: 1400px) {
   .mega { height: auto; max-height: 100vh; max-height: 100svh; background: #0d0f11; box-shadow: 0 1px 0 rgba(239, 237, 232, .12), 0 40px 90px rgba(0, 0, 0, .45); transform: none; visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .4s cubic-bezier(.7, 0, .2, 1), visibility 0s .4s; }
   .mega.is-open { visibility: visible; clip-path: inset(0 0 -120px 0); transition: clip-path .5s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
   .mega__inner { display: grid; grid-template-columns: 46fr 8fr 46fr; align-items: stretch; min-height: 0; overflow: clip; padding: calc(var(--navh, 105px) + 32 * var(--u) + 8px) var(--pad) calc(48 * var(--u) + 8px); }
@@ -978,16 +1003,9 @@ html:not(.rm) .plate .plate__film { transition: none; }
   .mega__list ul { display: grid; grid-auto-rows: minmax(0, 1fr); height: 100%; border-top: 1px solid rgba(239, 237, 232, .14); }
   .mega__site { display: none; }
 }
-/* 1101 to 1279: the words are in the bar but the frame would be too small; the list alone spans the panel */
-@media (min-width: 1101px) and (max-width: 1279px) {
-  .mega__frame { display: none; }
-  .mega__lists { grid-column: 1 / -1; contain: none; width: min(100%, 820px); }   /* without the photograph the hairlines do not run the full width */
-  .mega__list ul { grid-auto-rows: minmax(64px, auto); }
-  .mrow { padding: 12px 0; }
-  .mrow__word { font-size: 36px; }
-}
-/* 1100 and below: the Menu sheet. No photograph, no active state: both lists stacked under a small label, then the sections */
-@media (max-width: 1100px) {
+/* (1101 to 1279, the band without its photograph, is gone since 10 Dec 2026: the band now starts at 1400, where the photograph has room) */
+/* 1399 and below (1100 before 10 Dec 2026): the Menu sheet. No photograph, no active state: both lists stacked under a small label, then the sections */
+@media (max-width: 1399px) {
   .mega__frame { display: none; }
   .mega [data-panel][hidden] { display: block !important; }
   .mega__list + .mega__list { margin-top: var(--s6); }
@@ -1002,7 +1020,7 @@ html:not(.rm) .plate .plate__film { transition: none; }
   .mrow__word { font-size: 30px; }
   .mrow .mark--mclaren { width: 98px; } .mrow .mark--rr { width: 24px; } .mrow .mark--ferrari { width: 23px; } .mrow .mark--koenigsegg { width: 88px; } .mrow .mark--czinger { width: 52px; }   /* same balance; was 108 / 23 / 21 / 94 / 66 */
 }
-@media (min-width: 901px) and (max-width: 1100px) { .mega__inner { padding-top: calc(var(--navh, 88px) + 24px); } .mega__site { display: flex; flex-direction: row; flex-wrap: wrap; margin-top: var(--s6); } }
+@media (min-width: 901px) and (max-width: 1399px) { .mega__inner { padding-top: calc(var(--navh, 88px) + 24px); } .mega__site { display: flex; flex-direction: row; flex-wrap: wrap; margin-top: var(--s6); } }
 @media (prefers-reduced-motion: reduce) {
   .mega, .mega.is-open { transition: opacity .15s linear, visibility 0s; clip-path: none; opacity: 0; }
   .mega.is-open { opacity: 1; }
@@ -1103,7 +1121,6 @@ a[href^="tel:"]:not(.enquire__cta), .tel { white-space: nowrap; letter-spacing: 
 
 /* targets of at least 44px */
 .nav__links a { min-height: 44px; }
-.nav__marks a:has(.mark--ferrari), .nav__marks a:has(.mark--rr) { min-width: 44px; }   /* the hit area grows, not the mark */
 .nav.is-stuck .nav__brand { min-height: 44px; }
 .foot__nav a { min-height: 44px; }
 .lot__tools > *::before { inset: -8px; }   /* 28px discs (36px on touch) answer a 44px reach; the cards themselves are unchanged */

@@ -19,7 +19,7 @@
   const lenis = () => window.ztLenis;
   const VP9 = !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
   const film = url => (VP9 ? url.replace(/\.mp4(\?|$)/, '.webm$1') : url);   // every MP4 in assets/ has a .webm beside it (9 Dec 2026)
-  const goTo = (y, opts) => (lenis() ? lenis().scrollTo(y, opts) : window.scrollTo({ top: typeof y === 'number' ? y : y.getBoundingClientRect().top + window.scrollY, behavior: motion ? 'smooth' : 'auto' }));
+  const goTo = (y, opts) => (lenis() ? lenis().scrollTo(y, opts) : window.scrollTo({ top: (typeof y === 'number' ? y : y.getBoundingClientRect().top + window.scrollY) + ((opts && opts.offset) || 0), behavior: motion ? 'smooth' : 'auto' }));   // the offset holds without Lenis too
   if (motion) gsap.registerPlugin(ScrollTrigger);
 
   /* =========================== mega menu =========================== */
@@ -37,7 +37,7 @@
 
   /* the viewfinder: one row is always active; its photograph is cut in over the last along the slanted keys' angle (CSS does the cut) */
   const frame = $('.mega__frame', mega), shots = frame ? $$('img', frame) : [];
-  const roomy = window.matchMedia('(min-width: 1101px)');
+  const roomy = window.matchMedia('(min-width: 1400px)');   // the band; below it the Menu sheet (1101 before 10 Dec 2026)
   let topShot = null, zTop = 1, hoverT, shotT;
   function showShot(id) {
     if (!frame || getComputedStyle(frame).display === 'none') return;
@@ -293,7 +293,7 @@
     if (!opener || opener.dataset.open === 'inquire') return;   // Inquire is inquire.js's: it is not a brand column (it threw with reduced motion and on phones)
     e.preventDefault();
     const key = opener.dataset.open;
-    setTimeout(() => goTo(mobile || !motion ? colOf(key) : stageEnd(), { duration: 1.2, offset: mobile ? -60 : 0 }), 60);
+    setTimeout(() => goTo(mobile || !motion ? colOf(key) : stageEnd(), { duration: 1.2, offset: mobile || !motion ? -nav.offsetHeight : 0 }), 60);   // the column stands under the bar as it is (-60 on phones before 10 Dec 2026; below 800 the bar has the marks' second row)
     setTimeout(() => travel(key), motion ? 1500 : 100);
   }, true);
   document.addEventListener('keydown', e => {

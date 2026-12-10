@@ -14,7 +14,7 @@
   const megaBtns = $$('[data-mega]'), panels = $$('.mega [data-panel]');
   let open = false, panel = 'inventory', shotT, hoverT, topShot = null, zTop = 1;
   const frame = $('.mega__frame', mega), shots = frame ? $$('img', frame) : [];
-  const roomy = matchMedia('(min-width: 1101px)');
+  const roomy = matchMedia('(min-width: 1400px)');   // the band; below it the Menu sheet (1101 before 10 Dec 2026)
 
   function showShot(id) {
     if (!frame || getComputedStyle(frame).display === 'none') return;
