@@ -69,6 +69,9 @@ window.ZT_INVENTORY = {
   cars: [
     {
       id: '2020-koenigsegg-regera-4608', brand: 'koenigsegg', make: 'Koenigsegg', model: 'Regera', year: 2020, condition: 'Used', certified: null,
+      // About the model (Alex, 10 Dec 2026, approved approach): facts confirmed by the manufacturer or two reputable sources;
+      // no price, no rival, nothing about this particular car. Sources: https://www.koenigsegg.com/model/regera , https://www.motorauthority.com/news/1097066_first-look-at-koenigsegg-regera-1500-hp-from-direct-drive-system
+      description: ["The Regera is a hybrid from Koenigsegg, launched at the 2015 Geneva Motor Show and limited to 80 cars. A twin-turbo 5.0-liter V8 works with three electric motors, fed by an 800-volt battery, for a combined 1,500 hp, and Koenigsegg Direct Drive replaces a conventional gearbox entirely. Its Autoskin system opens and closes all of the body panels automatically."],
       miles: 4188, price: 3399996, body: 'Coupe', exterior: 'Gray', interior: 'Black', stock: 'LA007237', vin: 'YT9NN1U19LA007237',
       listedBy: 'mclaren-charlotte', listingNo: 'c-4608', listingUrl: 'https://www.charlottemclaren.com/2020-koenigsegg-regera-c-4608.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/koenigsegg-regera', photoFrame: 3,
@@ -119,6 +122,9 @@ window.ZT_INVENTORY = {
     },
     {
       id: '2021-mclaren-elva-2193', brand: 'mclaren', make: 'McLaren', model: 'Elva', year: 2021, condition: 'Used', certified: null,
+      // About the model (Alex, 10 Dec 2026, approved approach): facts confirmed by the manufacturer or two reputable sources;
+      // no price, no rival, nothing about this particular car. Sources: https://www.evo.co.uk/mclaren/201626/mclaren-elva-now-available-with-windscreen-total-production-run-reduced-to-just-149 , https://www.topgear.com/car-news/british/ps14m-elva-mclarens-lightest-ever-road-car , https://www.pistonheads.com/news/ph-britishcars/extreme-mclaren-elva-revealed-with-815hp/41290 , https://es.motor1.com/news/445139/mclaren-limita-produccion-elva-149-unidades/
+      description: ["The Elva is an open-cockpit roadster in McLaren's Ultimate Series, revealed in November 2019 without a roof or side windows. Its 4.0-liter twin-turbo V8 makes 804 hp, and where no windscreen is fitted, McLaren's Active Air Management System sends air up and over the cockpit to shelter the occupants. Production, first planned at 399 cars, was later cut to 149, and a windscreen was added as an option."],
       miles: 292, price: 1499996, body: 'Spider', drivetrain: 'RWD', engine: '4.0L twin-turbo V8 · 804 hp · 590 lb-ft', exterior: 'Dove Grey', interior: 'Blue', stock: 'MW815123', vin: 'SBM26ACA8MW815123',
       listedBy: 'mclaren-charlotte', listingNo: 'c-2193', listingUrl: 'https://www.charlottemclaren.com/2021-mclaren-elva-c-2193.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/mclaren-elva', photoFrame: 3,
@@ -128,6 +134,9 @@ window.ZT_INVENTORY = {
     },
     {
       id: '2020-ferrari-488-pista-spider-4775', brand: 'ferrari', make: 'Ferrari', model: '488 Pista Spider', year: 2020, condition: 'Used', certified: null,
+      // About the model (Alex, 10 Dec 2026, approved approach): facts confirmed by the manufacturer or two reputable sources;
+      // no price, no rival, nothing about this particular car. Sources: https://cdn.ferrari.com/cms/network/media/pdf/cs_ferrari_488_pista_spider_gbr.pdf , https://www.motor1.com/news/268253/ferrari-488-pista-spider-specs/
+      description: ["The 488 Pista Spider is the open version of the 488 Pista, a special series whose engine, dynamics and aerodynamics derive from the 488 Challenge and 488 GTE race cars. Ferrari revealed it at the Pebble Beach Concours d'Elegance in August 2018 as its 50th drop-top model. Its 3.9-liter twin-turbo V8 makes 711 hp and works through a seven-speed dual-clutch gearbox, and the roof is a retractable hard top."],
       miles: 4750, price: 1387996, body: 'Convertible', drivetrain: 'RWD', engine: '3.9L twin-turbo V8 · 711 hp · 567 lb-ft', exterior: 'Rosso Mugello', interior: 'Nero', stock: 'L0249595', vin: 'ZFF91HMA1L0249595',
       listedBy: 'mclaren-charlotte', listingNo: 'c-4775', listingUrl: 'https://www.charlottemclaren.com/2020-ferrari-488-pista-spider-c-4775.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/ferrari-488-pista-spider', photoFrame: 3,
@@ -137,6 +146,9 @@ window.ZT_INVENTORY = {
     },
     {
       id: '2023-ferrari-812-gts-5049', brand: 'ferrari', make: 'Ferrari', model: '812 GTS', year: 2023, condition: 'Used', certified: null,
+      // About the model (Alex, 10 Dec 2026, approved approach): facts confirmed by the manufacturer or two reputable sources;
+      // no price, no rival, nothing about this particular car. Sources: https://cdn.ferrari.com/cms/network/media/pdf/pr_ferrari_812_gts_gbr.pdf , https://www.evo.co.uk/ferrari/812/201709/new-ferrari-812-gts-revealed-v12-convertible-ready-to-roar
+      description: ["The 812 GTS is the spider version of the 812 Superfast, presented by Ferrari in September 2019 as its first series-production front-engined V12 spider since the 365 GTS4 of 1969. Its naturally aspirated 6.5-liter V12 makes 789 hp and revs to 8,900 rpm, paired with a seven-speed dual-clutch gearbox. The retractable hard top opens in 14 seconds at speeds up to 28 mph, and the car is built in Maranello."],
       miles: 2049, price: 799996, body: 'Convertible', drivetrain: 'RWD', engine: '6.5L V12 · 789 hp · 530 lb-ft', exterior: 'Giallo Modena', interior: 'Nero', stock: 'P0287347', vin: 'ZFF97CMA8P0287347',
       listedBy: 'mclaren-charlotte', listingNo: 'c-5049', listingUrl: 'https://www.charlottemclaren.com/2023-ferrari-812-gts-c-5049.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/ferrari-812-gts', photoFrame: 3,
@@ -146,6 +158,9 @@ window.ZT_INVENTORY = {
     },
     {
       id: '2024-ferrari-sf90-spider-5283', brand: 'ferrari', make: 'Ferrari', model: 'SF90 Spider', year: 2024, condition: 'Used', certified: null,
+      // About the model (Alex, 10 Dec 2026, approved approach): facts confirmed by the manufacturer or two reputable sources;
+      // no price, no rival, nothing about this particular car. Sources: https://www.evo.co.uk/ferrari/203265/ferrari-sf90-spider-revealed-986bhp-drop-top-to-join-stradale , https://www.motorauthority.com/news/1127960_ferrari-sf90-spider-price-specs-review-photos-info , https://www.carscoops.com/2020/11/new-ferrari-sf90-spider-drops-its-top-and-brings-1000-hp-to-the-party/
+      description: ["The SF90 Spider is the open version of Ferrari's SF90 Stradale plug-in hybrid, revealed in November 2020. A 4.0-liter twin-turbo V8 and three electric motors, two of them on the front axle, give a combined 986 hp, all-wheel drive and about 15 miles of electric-only range, with an eight-speed dual-clutch gearbox at the rear. Its aluminum retractable hard top opens or closes in 14 seconds."],
       miles: 2141, price: 699996, body: 'Convertible', drivetrain: 'AWD', engine: '4.0L plug-in hybrid twin-turbo V8 · 986 hp · 590 lb-ft', exterior: 'Green', interior: 'Black', stock: 'R0306972', vin: 'ZFF96NMA5R0306972',
       listedBy: 'mclaren-charlotte', listingNo: 'c-5283', listingUrl: 'https://www.charlottemclaren.com/2024-ferrari-sf90-spider-c-5283.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/ferrari-sf90-spider', photoFrame: 3,
@@ -155,6 +170,9 @@ window.ZT_INVENTORY = {
     },
     {
       id: '2027-rolls-royce-phantom-5252', brand: 'rolls-royce', make: 'Rolls-Royce', model: 'Phantom', year: 2027, condition: 'New', certified: null,
+      // About the model (Alex, 10 Dec 2026, approved approach): facts confirmed by the manufacturer or two reputable sources;
+      // no price, no rival, nothing about this particular car. Sources: https://newsroom.rolls-roycemotorcars.com/rolls-royce-phantom-a-new-expression , https://www.goodwood.com/grr/road/news/new-Rolls-Royce-Phantom/ , https://newsroom.rolls-roycemotorcars.com/the-pursuit-of-perfection--craftsmanship-at-the-home-of-rolls-royce , https://www.hrowen.co.uk/?p=22330
+      description: ["Phantom is the pinnacle of the Rolls-Royce range; its eighth generation was presented in 2017 on a new aluminum spaceframe, and Series II followed in 2022. A 6.75-liter twin-turbo V12 produces 563 hp and 664 lb-ft, and across the dashboard the Gallery is designed to display a work of art. Like every Rolls-Royce, it is designed and built by hand at Goodwood in West Sussex."],
       miles: 55, price: 619150, engine: '6.8L twin-turbo V12 · 563 hp · 664 lb-ft', stock: 'VU237608', vin: 'SCA23HE08VU237608',
       listedBy: 'rolls-royce-charlotte', listingNo: 'c-5252', listingUrl: 'https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-phantom-c-5252/', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/rollsroyce-phantom', photoFrame: 6,
@@ -171,6 +189,9 @@ window.ZT_INVENTORY = {
     },
     {
       id: '2027-rolls-royce-black-badge-cullinan-5245', brand: 'rolls-royce', make: 'Rolls-Royce', model: 'Black Badge Cullinan', year: 2027, condition: 'New', certified: null,
+      // About the model (Alex, 10 Dec 2026, approved approach): facts confirmed by the manufacturer or two reputable sources;
+      // no price, no rival, nothing about this particular car. Sources: https://newsroom.rolls-roycemotorcars.com/rolls-royce-black-badge-cullinan-series-ii-the-alter-ego-evolved , https://www.motor1.com/news/241642/rolls-royce-cullinan-official-debut/ , https://www.goodwood.com/grr/road/news/the-rolls-royce-cullinan-is-here-to-redefine-super-luxury-travel/ , https://newsroom.rolls-roycemotorcars.com/the-pursuit-of-perfection--craftsmanship-at-the-home-of-rolls-royce
+      description: ["Cullinan, revealed in May 2018, was the first Rolls-Royce with all-wheel drive and is built on an all-aluminum spaceframe. Black Badge Cullinan, from the marque's alter ego, was presented in Series II form in May 2024, with a 6.75-liter twin-turbo V12 making 591 hp and 664 lb-ft, a ZF eight-speed gearbox and steering on both axles. Like every Rolls-Royce, it is designed and built by hand at Goodwood in West Sussex."],
       miles: 28, price: 548250, engine: '6.8L twin-turbo V12 · 591 hp · 664 lb-ft', exterior: 'Tempest Grey', interior: 'Commissioned Collection Radiant Blue', stock: 'VU237959', vin: 'SLA33HA01VU237959',
       listedBy: 'rolls-royce-charlotte', listingNo: 'c-5245', listingUrl: 'https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-black-badge-cullinan-c-5245/', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/rollsroyce-bb-cullinan', photoFrame: 6,
@@ -187,6 +208,9 @@ window.ZT_INVENTORY = {
     },
     {
       id: '2027-mclaren-750s-spider-5312', brand: 'mclaren', make: 'McLaren', model: '750S Spider', year: 2027, condition: 'New', certified: null,
+      // About the model (Alex, 10 Dec 2026, approved approach): facts confirmed by the manufacturer or two reputable sources;
+      // no price, no rival, nothing about this particular car. Sources: https://www.motor1.com/news/664007/2024-mclaren-750s-revealed-740-hp/ , https://www.evo.co.uk/mclaren/205851/2023-mclaren-750s-revealed-as-new-flagship-supercar , https://www.evo.co.uk/mclaren/750s/206992/mclaren-750s-spider-2024-review-an-intoxicating-open-top-supercar , https://www.autoexpress.co.uk/mclaren/750s/365181/new-mclaren-750s-spider-2024-review-ticks-all-drop-top-supercar-boxes
+      description: ["The 750S Spider is the convertible version of the 750S, which McLaren revealed in April 2023 as the successor to the 720S. Its 4.0-liter twin-turbo V8 makes 740 hp and 590 lb-ft and drives the rear wheels through a seven-speed transmission. The car is built around a carbon fiber tub, and its retractable hard top opens or closes in 11 seconds."],
       miles: 30, price: 448996, body: 'Convertible', drivetrain: 'RWD', engine: '4.0L twin-turbo V8 · 740 hp · 590 lb-ft', exterior: 'Volcano', interior: 'Carbon Black / McLaren Orange', stock: 'VW010874', vin: 'SBM14BCA4VW010874',
       listedBy: 'mclaren-charlotte', listingNo: 'c-5312', listingUrl: 'https://www.charlottemclaren.com/2027-mclaren-750s-spider-c-5312.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/mclaren-750s-spider', photoFrame: 3,
@@ -196,6 +220,9 @@ window.ZT_INVENTORY = {
     },
     {
       id: '2025-rolls-royce-black-badge-ghost-4623', brand: 'rolls-royce', make: 'Rolls-Royce', model: 'Black Badge Ghost', year: 2025, condition: 'Used', certified: null,
+      // About the model (Alex, 10 Dec 2026, approved approach): facts confirmed by the manufacturer or two reputable sources;
+      // no price, no rival, nothing about this particular car. Sources: https://newsroom.rolls-roycemotorcars.com/rolls-royce-announces-black-badge-ghost-the-purest-black-badge-yet , https://newsroom.rolls-roycemotorcars.com/rolls-royce-presents-black-badge-ghost-series-ii-a-daring-expression-of-luxury-and-power , https://newsroom.rolls-roycemotorcars.com/the-pursuit-of-perfection--craftsmanship-at-the-home-of-rolls-royce
+      description: ["Black Badge is the alter ego Rolls-Royce introduced in 2016 on Wraith and Ghost. Black Badge Ghost was announced in October 2021 with its 6.75-liter twin-turbo V12 raised to 591 hp and 664 lb-ft, a ZF eight-speed gearbox, all-wheel drive, four-wheel steering and the Planar suspension system; a Series II followed in October 2024. It is designed and built by hand at Goodwood in West Sussex."],
       miles: 10654, price: 419996, engine: '6.8L twin-turbo V12 · 591 hp · 664 lb-ft', exterior: 'Special Order Galileo Blue', interior: 'Special Order Galileo Blue', stock: 'SU229487', vin: 'SCA33GZ09SU229487',
       listedBy: 'rolls-royce-charlotte', listingNo: 'c-4623', listingUrl: 'https://www.rollsroycemotorcarscharlotte.com/used-vehicle-2025-rolls-royce-black-badge-ghost-c-4623/', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/rollsroyce-bb-ghost', photoFrame: 6,
@@ -212,6 +239,9 @@ window.ZT_INVENTORY = {
     },
     {
       id: '2026-czinger-21c-4609', brand: 'czinger', make: 'Czinger', model: '21C', year: 2026, condition: 'New', certified: null,
+      // About the model (Alex, 10 Dec 2026, approved approach): facts confirmed by the manufacturer or two reputable sources;
+      // no price, no rival, nothing about this particular car. Sources: https://www.czinger.com/model-21c-v-max , https://www.czinger.com/model-21c-hdf , https://www.czinger.com/dna
+      description: ["Czinger, founded in 2019, designs, engineers and hand-assembles the 21C hybrid in Los Angeles. Its own 2.88-liter twin-turbo V8 makes 750 hp and revs to 11,000 rpm, while two electric motors on the front axle and a crankshaft-mounted motor generator add 500 hp, for 1,250 hp combined. Driver and passenger sit in line, one behind the other, and printed metal parts, from suspension to crash structures, are joined to a carbon fiber monocoque."],
       miles: 15, price: null, exterior: 'McLaren Napier Green', interior: 'Black', stock: '00CZ0001',
       listedBy: 'mclaren-charlotte', listingNo: 'c-4609', listingUrl: 'https://www.charlottemclaren.com/2026-czinger-21c-c-4609.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/czinger-21c', photoFrame: 3,
