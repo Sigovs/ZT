@@ -1367,3 +1367,23 @@ input:autofill { background-color: transparent; }
 
 /* the hero takes horizontal drags (it steps the films, main.js); vertical moves stay the page scroll */
 .hero { touch-action: pan-y; }
+
+/* phones (Alex, 10 Dec 2026: "na mobile logos chutj boljshe i v dve stroki"): McLaren and Koenigsegg on the first line, Rolls-Royce, Ferrari and
+   Czinger on the second; every mark 1.4 times its phone size, so the proportions between them stay as they were. Both lines stand on the
+   keys' measure: the first and last mark of each line on the keys' edges */
+@media (max-width: 520px) {
+  .hero[data-hero="none"] .index { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; row-gap: 6px; bottom: calc(40px + 2 * 52px + 10px + 16px + env(safe-area-inset-bottom)); }
+  .hero[data-hero="none"] .index li { order: 3; }
+  .hero[data-hero="none"] .index li:has([data-key="mclaren"]) { order: 1; flex: 0 0 50%; display: flex; justify-content: flex-start; }
+  .hero[data-hero="none"] .index li:has([data-key="koenigsegg"]) { order: 2; flex: 0 0 50%; display: flex; justify-content: flex-end; }
+  .hero[data-hero="none"] .index li .index__item, .hero[data-hero="none"] .index li .index__item.is-active { height: 52px; min-width: 44px; padding: 0; }
+  .hero[data-hero="none"] .index li:has([data-key="rolls-royce"]), .hero[data-hero="none"] .index li:has([data-key="czinger"]) { flex: 1 1 0; display: flex; }   /* equal sides, so Ferrari stands on the centre */
+  .hero[data-hero="none"] .index li:has([data-key="czinger"]) { justify-content: flex-end; }
+  .hero[data-hero="none"] .index li:has([data-key="rolls-royce"]) .index__item { justify-content: flex-start; }
+  .hero[data-hero="none"] .index li:has([data-key="czinger"]) .index__item { justify-content: flex-end; }
+  .hero[data-hero="none"] .index__item .mark.mark--mclaren { width: 115px; }
+  .hero[data-hero="none"] .index__item .mark.mark--koenigsegg { width: 112px; }
+  .hero[data-hero="none"] .index__item .mark.mark--rr { width: 34px; }
+  .hero[data-hero="none"] .index__item .mark.mark--ferrari { width: 28px; }
+  .hero[data-hero="none"] .index__item .mark.mark--czinger { width: 73px; }
+}

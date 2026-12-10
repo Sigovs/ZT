@@ -230,10 +230,9 @@
       .to(creditEl, { autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, 0.5);
     // v6, 1 Dec 2026: no photograph between films (Alex: "kartinki photo pri perekljuchenije ne dolzhni pokazivatsja").
     // A slide with a film comes in only once that film is playing; the one before holds until then (at most 4 s).
-    // On phones the opening film (McLaren's) is never played, it stands as its still, so there is nothing to wait for.
+    // 10 Dec 2026: McLaren's opening film plays on phones too, so it is waited for like the others.
     const film = $('.plate__film, video.film', next);
-    const stillOnly = mobile && film && film.matches('[data-film="hero"]');
-    if (film && !stillOnly && !document.documentElement.classList.contains('rm') && !film.classList.contains('is-playing') && (film.paused || film.readyState < 3)) {
+    if (film && !document.documentElement.classList.contains('rm') && !film.classList.contains('is-playing') && (film.paused || film.readyState < 3)) {
       let go = () => { go = () => {}; film.removeEventListener('playing', go); tl.play(); };
       film.addEventListener('playing', () => go(), { once: true });
       setTimeout(() => go(), 4000);
@@ -249,6 +248,7 @@
     const idle = () => !document.hidden && window.scrollY < 40 && !document.querySelector('#nav.is-open') && $('[data-film-toggle="hero"]').getAttribute('aria-pressed') !== 'true' && !indexEl.matches(':hover, :focus-within');
     const turn = () => { clearTimeout(turnT); turnT = setTimeout(() => { if (idle()) setMarque(reel[(reel.findIndex(b => b.dataset.key === current) + 1) % reel.length]); turn(); }, HOLD); };
     reel.forEach(btn => btn.addEventListener('click', () => { setMarque(btn); turn(); }));
+    $$('[data-step]').forEach(b => b.addEventListener('click', turn));   // a drag or a step restarts the wait, like a press on a mark
     intro.eventCallback('onComplete', () => { band.t = G.T; drawBar(); turn(); });
   } else {
     items.forEach(btn => {
@@ -263,7 +263,8 @@
   }
   // the explored variants return to the first film when the selector is left; the chosen pager keeps the brand that was picked
   if (!pager) indexEl.addEventListener('focusout', e => { if (!indexEl.contains(e.relatedTarget) && heroEl.dataset.hero !== 'type') setMarque(null); });
-  $$('[data-step]').forEach(b => b.addEventListener('click', () => setMarque(stepFrom(items.find(x => x.dataset.key === current) || FIRST, +b.dataset.step))));
+  // steps taken while a film is still arriving count from the one already asked for, so quick drags never fold into one
+  $$('[data-step]').forEach(b => b.addEventListener('click', () => setMarque(stepFrom(queued || items.find(x => x.dataset.key === current) || FIRST, +b.dataset.step))));
 
   /* ---------- 3 · scroll: the bar leaves along its axis, the monolith rises ---------- */
   if (mobile) {
