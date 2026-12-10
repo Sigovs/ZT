@@ -54,7 +54,7 @@
   const announce = key => document.dispatchEvent(new CustomEvent('zt:marque', { detail: { key } }));
   // the large line is about the company on every slide; under it the brand's name alone, with two buttons: Current range and Inventory (Alex, 28 Nov 2026)
   const pager = heroEl.dataset.hero === 'none';
-  const whatEl = $('.hero__what'), whatP = $('p', whatEl), whatA = $('a', whatEl), moreA = $('.hero__more', whatEl);
+  const whatEl = $('.hero__what'), whatP = $('p', whatEl), whatA = $('[data-range]', whatEl), moreA = $('[data-inv]', whatEl);   // the brand's Current range is the second key since 10 Dec 2026
   const WORDS = {
     // the large line changes with every slide (Alex, 28 Nov 2026) and stays about the company. Czinger's, Ferrari's and Koenigsegg's are the slogans written earlier; McLaren's and Rolls-Royce's are new copy, to be approved.
     czinger: { lines: ['Five brands.', 'One house.'], sub: 'Czinger', cta: 'Current range', filter: 'czinger' },

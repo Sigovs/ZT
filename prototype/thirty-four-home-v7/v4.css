@@ -1384,3 +1384,12 @@ input:autofill { background-color: transparent; }
   .hero[data-hero="none"] .index__item .mark.mark--ferrari { width: 31px; }
   .hero[data-hero="none"] .index__item .mark.mark--czinger { width: 81px; }
 }
+
+/* phones and portrait tablets (Alex, 10 Dec 2026: "dobavj gradient snizu ... belije logos propadajut na fone video. KONTRAST"): a long dark
+   gradient rises from the foot of the hero over the film and under the marks and keys, so the white marks read on any frame */
+@media (max-width: 799px) {
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: linear-gradient(to top, rgba(11, 12, 13, .95) 0%, rgba(11, 12, 13, .9) 26%, rgba(11, 12, 13, .7) 38%, rgba(11, 12, 13, .3) 50%, rgba(11, 12, 13, 0) 62%); }
+  /* the marks not playing stand at 55% here, not 35: on a phone the dim ones read as gone */
+  .hero[data-hero="none"] .index__item:not(.is-active) { opacity: .55; }
+}
