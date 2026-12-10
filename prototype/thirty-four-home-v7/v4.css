@@ -1319,3 +1319,16 @@ a[href^="tel:"]:not(.enquire__cta), .tel { white-space: nowrap; letter-spacing: 
 .lot .lot__facts > span:not(.lot__price) { white-space: nowrap; }
 .lot .lot__price { flex: 0 0 100%; width: 100%; margin-left: 0; white-space: nowrap; }
 .lot .lot__id .mark, .lot .lot__id .lot__make { flex: none; }
+
+/* ---------- 10 Dec 2026 · browser autofill never repaints a field (Alex, on the VDP contact form: "prilipanije teksta"). Chrome's
+   :autofill paints a light-blue slab behind the text, so underline fields suddenly read as boxes with the text glued to their
+   edge. The slab is held off indefinitely and the text keeps the field's own colour, on every ground and in every form
+   (Inquire panel, inline contact, Share, Text to phone, search) ---------- */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus,
+textarea:-webkit-autofill, select:-webkit-autofill {
+  -webkit-text-fill-color: currentColor;
+  caret-color: currentColor;
+  transition: background-color 600000s 0s, color 600000s 0s;
+  box-shadow: none;
+}
+input:autofill { background-color: transparent; }
