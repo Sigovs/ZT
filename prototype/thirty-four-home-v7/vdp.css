@@ -599,3 +599,74 @@ html { scroll-padding-top: calc(var(--navh, 72px) + 24px); }
 .pc .pc__tools > * { white-space: nowrap; padding: 0 var(--s1); gap: var(--s1); font-size: 15px; }
 .pc .pc__tools > :first-child { margin-left: calc(var(--s1) * -1); }
 .pc .pc__tools > :last-child { margin-right: calc(var(--s1) * -1); }
+
+/* =====================================================================
+   10 Dec 2026 · FINAL POLISH (Alex): surgical. Three spacing levels from the scale — inside a group s2–s4, between groups
+   s5–s7, between zones --zone (s8 + s6 = 96px) — in place of the --chapter gaps that left 170–250px voids at the foot of the page
+   ===================================================================== */
+.vdp--classic { --zone: calc(var(--s8) + var(--s6)); padding-bottom: var(--s8); }
+.vdp--classic .vch { margin-top: var(--zone); padding-top: var(--s7); }
+.vsec--photos .acc__body, .acc:has(> .acc__h .acc__btn[aria-expanded="true"]).vsec--photos .acc__body { padding-bottom: var(--s5); }
+@media (max-width: 600px) { .vdp--classic { --zone: var(--s8); } .vdp--classic .vch { padding-top: var(--s6); } }
+
+/* About: the description at reading size, a clear step to the highlights, both on the record's left edge */
+.about p { line-height: 1.65; }
+.about + .sec__sub { margin-top: var(--s7); }
+.sec__sub--first { margin: 0 0 var(--s4); }
+
+/* the desk: price, then ONE strong key, then the two secondary keys quieter and lower, then CARFAX, then the quiet rows */
+.pc__keys { gap: var(--s2); }
+.page-vdp-classic .vdp__car .pc .pc__inquire { min-height: 60px; font-size: 18px; }
+.pc__pair { gap: var(--s2); margin-top: var(--s1); }
+.page-vdp-classic .vdp__car .pc .pc__pair .btn { min-height: 48px; font-size: 16px; border-color: rgba(239, 237, 232, .28); }
+.page-vdp-classic .vdp__car .pc .pc__pair .btn:hover, .page-vdp-classic .vdp__car .pc .pc__pair .btn:focus-visible { border-color: var(--ivory); }
+.pc .cfx { min-height: 48px; margin-top: var(--s4); }
+.pc .cfx img { height: 30px; }
+.pc__links { margin-top: var(--s5); padding-top: var(--s1); }
+.pc__links button, .pc__links a { min-height: 44px; font-size: 16px; }
+
+/* Related: whole cards on the page grid — three at desktop, four from 1920 — the arrows page them; phones keep a swipe row
+   whose next card shows at the edge, the usual sign that it scrolls */
+.vdp .rel__row.stock.is-strip { scroll-padding-inline: 0; }
+.vdp .rel__row.stock.is-strip .lot { width: calc((100cqi - 2 * var(--s4)) / 3); }
+@media (min-width: 1920px) { .vdp .rel__row.stock.is-strip .lot { width: calc((100cqi - 3 * var(--s4)) / 4); } }
+@media (max-width: 1100px) { .vdp .rel__row.stock.is-strip .lot { width: calc((100cqi - var(--s4)) / 2); } }
+@media (max-width: 600px) { .vdp .rel__row.stock.is-strip .lot { width: 84cqi; } }
+.vdp--classic .vdp__grid { margin-top: var(--zone); }   /* the gallery to the record: one zone gap, the same as every other */
+
+/* ---------- 10 Dec 2026 · headings under their rules (Alex: the cap height sat right under the hairline). ONE measure everywhere:
+   rule → cap height = --s6 (32px), at every width, for the chapters (Contact, Related) and every accordion heading. The display face
+   at line-height 1 puts its cap .137em under the line box's top, so the padding is --s6 less that offset at each heading's size.
+   Heading → content = --s6 as well ---------- */
+.vdp--classic { --hs: var(--h2); }
+.vsec--finance, .vsec--photos { --hs: clamp(28px, calc(44 * var(--u)), 44px); }
+@media (max-width: 600px) { .vsec--finance, .vsec--photos { --hs: 28px; } }
+.vdp--classic .vch { padding-top: calc(var(--s6) - .137 * var(--hs)); }
+.vch__title, .acc__title { line-height: 1; }
+.vch__head { margin-bottom: var(--s6); }
+.acc__btn, .acc__btn:hover { align-items: flex-start; min-height: 0; padding: calc(var(--s6) - .137 * var(--hs)) 0 var(--s5); }
+.acc__title, .vsec--finance .acc__title, .vsec--photos .acc__title { font-size: var(--hs); }
+.acc__key { margin-top: calc((var(--hs) * .73 - 44px) / 2 + .137 * var(--hs)); }   /* the chevron centred on the first line's cap height */
+.acc:has(> .acc__h .acc__btn[aria-expanded="true"]) .acc__body { padding-top: var(--s2); }
+
+/* sub-headings in About separated by space and type, no rule (a rule stopped at the first of two columns); group titles step
+   down to the label level so "Options and equipment" leads them */
+.equip3__group { border-top: 0; padding-top: 0; }
+.equip3__group h3 { padding-bottom: var(--s2); font: 500 18px/1.3 var(--display); letter-spacing: 0; color: var(--ivory); }
+.sec__sub--first { margin: 0 0 var(--s5); }
+
+/* the record's hairlines run unbroken across each row: no column gap, the air is inside each cell */
+.facts__grid { column-gap: 0; }
+.facts__tile { padding-right: var(--s5); }
+/* the rule → cap padding must outrank the reset ".vdp__car > section.vch { padding-block: 0 }" (it lost to it: the heading sat
+   6px under the rule) */
+.vdp--classic .vdp__car > section.vch { padding-top: calc(var(--s6) - .137 * var(--hs)); }
+/* zone gaps one step tighter (Alex: still too large after the desk span) */
+.vdp--classic { --zone: var(--s8); }
+
+/* the two tone boxes on ONE column (Alex: "pochemu raznye shiriny ... na odinakovyh boxah?"): Contact uses the desk span's own
+   tracks — the lane and --cw with the same gap — so the dealer box and the price card share left edge, right edge and width at
+   every desktop width; under 1280, where the card goes full width, the dealer box does too */
+.ch--contact .contact, .vch--contact .contact { --cw: clamp(360px, 28vw, 480px); grid-template-columns: minmax(0, 1fr) var(--cw); column-gap: var(--s7); }
+@media (min-width: 2400px) { .vch--contact .contact { --cw: min(960px, 30vw); } }
+@media (max-width: 1279px) { .vch--contact .contact { grid-template-columns: minmax(0, 1fr); row-gap: var(--s7); } }

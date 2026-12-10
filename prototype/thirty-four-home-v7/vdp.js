@@ -194,7 +194,10 @@
   const lines = groups.reduce((n, [, l]) => n + l.length, 0), FOLD = lines > 16 ? 12 : Infinity;
   if (lines) {
     let k = 0;
-    S.push(['equipment', 'Options and equipment', `<div class="equip3${lines > FOLD ? ' is-folded' : ''}" id="equip-cols" data-equip>${groups.map(([g, l]) => {
+    // a car whose listing has no description and no highlights: its options ARE the story, so About carries them (Alex, final
+    // polish §2: About is never empty); otherwise they stand in their own section
+    const solo = !about && !hl;
+    S.push([solo ? 'overview' : 'equipment', solo ? 'About this vehicle' : 'Options and equipment', `${solo ? '<h3 class="sec__sub sec__sub--first">Options and equipment</h3>' : ''}<div class="equip3${lines > FOLD ? ' is-folded' : ''}" id="equip-cols" data-equip>${groups.map(([g, l]) => {
         const items = l.map(x => `<li${k++ >= FOLD ? ' data-more' : ''}>${esc(x)}</li>`).join('');
         return `<div class="equip3__group"${k - l.length >= FOLD ? ' data-more' : ''}>${groups.length > 1 ? `<h3>${esc(g)}</h3>` : ''}<ul role="list">${items}</ul></div>`;
       }).join('')}</div>
@@ -263,7 +266,8 @@
   const CHEV = '<svg class="acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg>';
   const sections = S.map(([k, label, html], i) => {
     // the finance calculator is a tool: closed until asked for (refinement §07)
-    const open = k !== 'finance' && (!firstOnly || i === 0);
+    // About is open at every width; Finance is closed at every width; the rest open on desktop, closed on phones (final polish §2–3)
+    const open = k === 'overview' || (k !== 'finance' && !firstOnly);
     return `<section class="acc vsec vsec--${k}" id="s-${k}">
       <h2 class="acc__h"><button class="acc__btn" type="button" id="s-${k}-t" aria-expanded="${open}" aria-controls="s-${k}-body"><svg class="acc__glyph" viewBox="0 0 24 24" aria-hidden="true">${G[k]}</svg><span class="acc__title">${label}</span><span class="acc__key">${CHEV}</span></button></h2>
       <div class="acc__body" id="s-${k}-body" role="region" aria-labelledby="s-${k}-t"${open ? '' : ' hidden'}>${html}</div>
