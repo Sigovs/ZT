@@ -302,7 +302,7 @@
         <span class="rng__thumb" role="slider" tabindex="0" data-thumb="0" aria-labelledby="rng-${k}-l"></span>
         <span class="rng__thumb" role="slider" tabindex="0" data-thumb="1" aria-labelledby="rng-${k}-l"></span>
       </div>
-      ${k === 'price' ? '<p class="rng__note" data-rng-note hidden>Price-on-request cars are left out.</p>' : ''}
+      
     </div>`).join('');
   const idxOf = (steps, v, end) => (v == null ? (end ? steps.length - 1 : 0) : Math.max(0, steps.findIndex(s2 => s2 >= v)) || 0);
   function drawSlider(k) {
@@ -316,6 +316,8 @@
       t.setAttribute('aria-valuetext', `${sl.word} ${w} ${k === 'price' ? '$' + nfmt(sl.steps[i]) : sl.steps[i]}`);
       t.dataset.i = i;
     });
+    // where the two handles meet, the one that can still move stands on top: the low one in the right half, the high one elsewhere
+    t0.classList.toggle('is-top', i0 > n / 2); t1.classList.toggle('is-top', i0 <= n / 2);
     $('[data-fill]', el).style.left = (i0 / n) * 100 + '%'; $('[data-fill]', el).style.right = (100 - (i1 / n) * 100) + '%';
     $('[data-rng-val]', el).textContent = `${sl.fmt(sl.steps[i0])} – ${sl.fmt(sl.steps[i1])}`;
     el.classList.toggle('is-set', i0 > 0 || i1 < n);

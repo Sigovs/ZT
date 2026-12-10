@@ -168,7 +168,7 @@
   const SPEC = [['Miles', car.miles == null ? null : car.miles.toLocaleString('en-US')], ['Exterior', car.exterior], ['Interior', car.interior], ['Engine', car.engine], ['Transmission', car.transmission], ['Drivetrain', car.drivetrain], ['Body style', car.body], ['Cylinders', car.cylinders], ['Stock', car.stock], ['VIN', car.vin]].filter(r => r[1]);
   const fcols = SPEC.length <= 4 ? Math.max(SPEC.length, 2) : SPEC.length % 4 === 0 ? 4 : SPEC.length % 3 === 0 ? 3 : 4;
   const fspan = SPEC.length % fcols ? fcols - (SPEC.length % fcols) + 1 : 1;
-  const facts = SPEC.length ? `<dl class="facts__grid" style="--cols:${fcols}">${SPEC.map(([k, v], i) => `<div class="facts__tile"${i === SPEC.length - 1 && fspan > 1 ? ` style="grid-column: span ${fspan}"` : ''}><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '';
+  const facts = SPEC.length ? `<dl class="facts__grid" style="--cols:${fcols}">${SPEC.map(([k, v], i) => `<div class="facts__tile"${i === SPEC.length - 1 && fspan > 1 ? ` style="grid-column: span ${fspan}"` : ''}><dt>${k}</dt><dd${k === 'VIN' ? ' class="is-code"' : ''}>${esc(v)}</dd></div>`).join('')}</dl>` : '';
 
   /* ---------- the sections, as the platform's accordion (Prestige): a tone band with a glyph, the title and a straight chevron
      key; real <button aria-expanded>; all open on desktop, only the first on phones ---------- */
@@ -405,13 +405,44 @@
     defaults(); calc();
   }
 
-  /* ---------- the accordion: each heading opens and closes its own panel ---------- */
-  $$('.acc__btn').forEach(b => b.addEventListener('click', () => {
-    const open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(open)); $('#' + b.getAttribute('aria-controls')).hidden = !open;
+  /* ---------- the accordion: each panel opens and closes by its height, eased (Alex, 10 Dec: "akkordeon dolzhen otkryvatsja
+     mjagche"); reduced motion: instant. The section tabs scroll there smoothly ("linki anchor spuskatj mjagche, ne rublenije
+     toprom") and mark the section in view ---------- */
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = 'cubic-bezier(.16, 1, .3, 1)';
+  function setAcc(b, open, now) {
+    const body = $('#' + b.getAttribute('aria-controls'));
+    b.setAttribute('aria-expanded', String(open));
+    if (RM || now) { body.hidden = !open; body.style.height = ''; return; }
+    body.getAnimations().forEach(a => a.cancel());
+    if (open) body.hidden = false;
+    const h = body.scrollHeight;
+    const anim = body.animate(open ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }] : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+      { duration: Math.min(900, 380 + h * 0.25), easing: ease });
+    body.style.overflow = 'hidden';
+    anim.onfinish = () => { body.style.overflow = ''; if (!open) body.hidden = true; };
+  }
+  $$('.acc__btn').forEach(b => b.addEventListener('click', () => setAcc(b, b.getAttribute('aria-expanded') !== 'true')));
+  // the section tabs: open the section, then glide to it; the tab of the section in view is marked
+  const navH = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')) || 72) + 24;
+  $$('[data-snav-to]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const k = a.dataset.snavTo, b = $(`#s-${k}-t`), sec = $(`#s-${k}`);
+    if (b && b.getAttribute('aria-expanded') !== 'true') setAcc(b, true, true);
+    const y = sec.getBoundingClientRect().top + scrollY - navH();
+    scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
+    history.replaceState(null, '', '#s-' + k);
+    b && b.focus({ preventScroll: true });
   }));
-  // a jump from the section nav opens its section
-  $$('[data-snav-to]').forEach(a => a.addEventListener('click', () => { const b = $(`#s-${a.dataset.snavTo}-t`); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); }));
+  {
+    const tabs = $$('[data-snav-to]'), secs = tabs.map(t => $(`#s-${t.dataset.snavTo}`)).filter(Boolean);
+    const mark = () => {
+      const line = navH() + 80; let cur = null;
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= line) cur = s.id.slice(2); });
+      tabs.forEach(t => t.classList.toggle('is-current', t.dataset.snavTo === (cur || tabs[0].dataset.snavTo)));
+    };
+    addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); mark();
+  }
 
   /* ---------- the inline contact form: NOT connected, like the Inquire panel; it says so plainly on send ---------- */
   {

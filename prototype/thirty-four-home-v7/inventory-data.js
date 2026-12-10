@@ -70,6 +70,8 @@ window.ZT_INVENTORY = {
       miles: 4188, price: 3399996, body: 'Coupe', exterior: 'Gray', interior: 'Black', stock: 'LA007237', vin: 'YT9NN1U19LA007237',
       listedBy: 'mclaren-charlotte', listingNo: 'c-4608', listingUrl: 'https://www.charlottemclaren.com/2020-koenigsegg-regera-c-4608.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/koenigsegg-regera', photoFrame: 3,
+      // the listing's own gallery, frames read 10 Dec 2026, watermark cleaned (tools/listing/unwatermark.py); originals in koenigsegg-regera/orig/ (local)
+      gallery: { path: 'assets/stock/real/koenigsegg-regera/g-', chapters: [{ name: 'Exterior', frames: [3, 4, 5, 6, 7, 8, 9, 10] }, { name: 'Interior', frames: [11, 12] }] },
       options: { Equipment: ['Tresex Aircore carbon wheels', 'Ghost package', 'Carbon side air intake', 'Carbon narrow bonnet / roof', 'Carbon speedster sides', 'Polished carbon inner rocker', 'Interior trim black aluminum', 'Environmental power upgrade'] }
     },
     {
@@ -88,6 +90,8 @@ window.ZT_INVENTORY = {
       ],
       // D · the dealer's own walk-around order is kept. Frames 1 (empty on the server), "main" and 2 (logo and text overlays)
       // are not used; 12 and 16 were dropped at the 1:1 check (CREATIVE_MEDIA_PLAN.md, SRP/VDP section).
+      // the listing's own description, verbatim (charlottemclaren.com c-5340, read 10 Dec 2026)
+      description: ['Competitive lease and finance options.', 'Extended warranty available.'],
       gallery: {
         path: 'assets/stock/real/senna/senna-',
         chapters: [
@@ -113,6 +117,8 @@ window.ZT_INVENTORY = {
       miles: 292, price: 1499996, body: 'Spider', drivetrain: 'RWD', engine: '4.0L twin-turbo V8 · 804 hp · 590 lb-ft', exterior: 'Dove Grey', interior: 'Blue', stock: 'MW815123', vin: 'SBM26ACA8MW815123',
       listedBy: 'mclaren-charlotte', listingNo: 'c-2193', listingUrl: 'https://www.charlottemclaren.com/2021-mclaren-elva-c-2193.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/mclaren-elva', photoFrame: 3,
+      // the listing's own gallery, frames read 10 Dec 2026, watermark cleaned (tools/listing/unwatermark.py); originals in mclaren-elva/orig/ (local)
+      gallery: { path: 'assets/stock/real/mclaren-elva/g-', chapters: [{ name: 'Exterior', frames: [3, 4, 5, 6, 7, 8, 9, 10] }, { name: 'Interior', frames: [11, 12] }] },
       options: { Equipment: ['Calipers: Azura Blue with silver logo', 'Ignition key: carbon fiber', 'Rear brightwork finish: brushed', 'Rear brightwork: Galvanic Grey', 'Forward brightwork finish: brushed', 'Forward brightwork: Galvanic Grey', 'Steering wheel paddles: carbon fiber', 'Carbon fiber interior: 2×2 twill gloss', 'Contrast lower: 2×2 gloss visual carbon fiber', 'Contrast upper: 2×2 gloss visual carbon fiber', 'Tires: Pirelli P Zero Corsa', 'Wheel finish: Dark Stealth', '5-spoke super-lightweight forged wheels', 'Vehicle lift', 'Parking sensors and rear parking camera', 'Warning triangle and first aid kit', 'Branded floor mat set', 'Air conditioning', 'Interior: Jet Black', 'Stealth pack', 'McLaren audio system', 'MSO Dove Grey', 'MSO piping', 'MSO stitch', 'MSO AAMS', 'MSO paddles', 'MSO headrests', 'MSO mirror caps', 'MSO footmats', 'MSO interior materials', 'MSO binnacle', 'MSO mid finisher'] }
     },
     {
@@ -120,6 +126,8 @@ window.ZT_INVENTORY = {
       miles: 4750, price: 1387996, body: 'Convertible', drivetrain: 'RWD', engine: '3.9L twin-turbo V8 · 711 hp · 567 lb-ft', exterior: 'Rosso Mugello', interior: 'Nero', stock: 'L0249595', vin: 'ZFF91HMA1L0249595',
       listedBy: 'mclaren-charlotte', listingNo: 'c-4775', listingUrl: 'https://www.charlottemclaren.com/2020-ferrari-488-pista-spider-c-4775.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/ferrari-488-pista-spider', photoFrame: 3,
+      // the listing's own gallery, frames read 10 Dec 2026, watermark cleaned (tools/listing/unwatermark.py); originals in ferrari-488-pista-spider/orig/ (local)
+      gallery: { path: 'assets/stock/real/ferrari-488-pista-spider/g-', chapters: [{ name: 'Exterior', frames: [3, 4, 5, 6, 7, 8, 9, 10] }, { name: 'Interior', frames: [11, 12] }] },
       options: { Equipment: ['AFS system', 'Yellow brake calipers', 'Carbon fiber front flaps', 'Carbon fiber side air splitter', 'Outer carbon fiber B-post trim', 'Rear diffuser in carbon fiber', 'Front air vents in carbon fiber', 'Carbon fiber underdoor cover', 'Carbon fiber upper tunnel trim', 'Suspension lifter', 'Horse stitched on headrest', 'Carbon fiber rear molding', 'Inner and outer electric mirrors with HomeLink', 'Racing livery, extended'] }
     },
     {
@@ -127,6 +135,8 @@ window.ZT_INVENTORY = {
       miles: 2049, price: 799996, body: 'Convertible', drivetrain: 'RWD', engine: '6.5L V12 · 789 hp · 530 lb-ft', exterior: 'Giallo Modena', interior: 'Nero', stock: 'P0287347', vin: 'ZFF97CMA8P0287347',
       listedBy: 'mclaren-charlotte', listingNo: 'c-5049', listingUrl: 'https://www.charlottemclaren.com/2023-ferrari-812-gts-c-5049.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/ferrari-812-gts', photoFrame: 3,
+      // the listing's own gallery, frames read 10 Dec 2026, watermark cleaned (tools/listing/unwatermark.py); originals in ferrari-812-gts/orig/ (local)
+      gallery: { path: 'assets/stock/real/ferrari-812-gts/g-', chapters: [{ name: 'Exterior', frames: [3, 4, 5, 6, 7, 8, 9, 10] }, { name: 'Interior', frames: [11, 12] }] },
       options: { Equipment: ['Adaptive front lights and SBL', 'Back radar', 'Black brake calipers', 'Front bumper insert in carbon fiber', 'Rear bumper sides in carbon fiber', 'Rear diffuser in carbon fiber', 'Carbon fiber underdoor cover', 'Carbon fiber inner door handle', 'Carbon fiber driver zone and LEDs', 'Carbon fiber central bridge', 'Carbon fiber door panels', 'Carbon fiber upper tunnel trim', 'Carbon fiber dashboard inserts', 'Suspension lifter'] }
     },
     {
@@ -134,6 +144,8 @@ window.ZT_INVENTORY = {
       miles: 2141, price: 699996, body: 'Convertible', drivetrain: 'AWD', engine: '4.0L plug-in hybrid twin-turbo V8 · 986 hp · 590 lb-ft', exterior: 'Green', interior: 'Black', stock: 'R0306972', vin: 'ZFF96NMA5R0306972',
       listedBy: 'mclaren-charlotte', listingNo: 'c-5283', listingUrl: 'https://www.charlottemclaren.com/2024-ferrari-sf90-spider-c-5283.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/ferrari-sf90-spider', photoFrame: 3,
+      // the listing's own gallery, frames read 10 Dec 2026, watermark cleaned (tools/listing/unwatermark.py); originals in ferrari-sf90-spider/orig/ (local)
+      gallery: { path: 'assets/stock/real/ferrari-sf90-spider/g-', chapters: [{ name: 'Exterior', frames: [3, 4, 5, 6, 7, 8, 9, 10] }, { name: 'Interior', frames: [11, 12] }] },
       options: { Equipment: ['Interior variation', 'Spec livery 2', 'Painted carbon sill kick', 'Stitching variation', 'AFS system (America)', 'Back radar', 'Aluminum brake calipers', 'Carbon fiber side air splitter', 'Rear diffuser in carbon fiber', 'Carbon fiber underdoor cover', 'Carbon fiber wheel cups', 'Carbon fiber driver zone and LEDs', 'Exterior sill kick in carbon'] }
     },
     {
@@ -141,6 +153,8 @@ window.ZT_INVENTORY = {
       miles: 55, price: 619150, engine: '6.8L twin-turbo V12 · 563 hp · 664 lb-ft', stock: 'VU237608', vin: 'SCA23HE08VU237608',
       listedBy: 'rolls-royce-charlotte', listingNo: 'c-5252', listingUrl: 'https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-phantom-c-5252/', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/rollsroyce-phantom', photoFrame: 6,
+      // the listing's own gallery, frames read 10 Dec 2026, watermark cleaned (tools/listing/unwatermark.py); originals in rollsroyce-phantom/orig/ (local)
+      gallery: { path: 'assets/stock/real/rollsroyce-phantom/g-', chapters: [{ name: 'Exterior', frames: [6, 7, 8, 9, 10] }, { name: 'Interior', frames: [11, 12, 13, 14, 15] }] },
       options: {
         Exterior: ['Main exterior color Black Diamond', 'No coachline'],
         'Exterior options': ['Spirit of Ecstasy', 'Front license plate delete'],
@@ -155,6 +169,8 @@ window.ZT_INVENTORY = {
       miles: 28, price: 548250, engine: '6.8L twin-turbo V12 · 591 hp · 664 lb-ft', exterior: 'Tempest Grey', interior: 'Commissioned Collection Radiant Blue', stock: 'VU237959', vin: 'SLA33HA01VU237959',
       listedBy: 'rolls-royce-charlotte', listingNo: 'c-5245', listingUrl: 'https://www.rollsroycemotorcarscharlotte.com/new-vehicle-2027-rolls-royce-black-badge-cullinan-c-5245/', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/rollsroyce-bb-cullinan', photoFrame: 6,
+      // the listing's own gallery, frames read 10 Dec 2026, watermark cleaned (tools/listing/unwatermark.py); originals in rollsroyce-bb-cullinan/orig/ (local)
+      gallery: { path: 'assets/stock/real/rollsroyce-bb-cullinan/g-', chapters: [{ name: 'Exterior', frames: [6, 7, 8, 9, 10] }, { name: 'Interior', frames: [11, 12, 13, 14, 15] }] },
       options: {
         Exterior: ['Main exterior color Tempest Grey', 'No coachline', '23-inch Black Badge wheel', 'Black brake calipers'],
         'Exterior options': ['Dark chrome Spirit of Ecstasy'],
@@ -169,6 +185,8 @@ window.ZT_INVENTORY = {
       miles: 30, price: 448996, body: 'Convertible', drivetrain: 'RWD', engine: '4.0L twin-turbo V8 · 740 hp · 590 lb-ft', exterior: 'Volcano', interior: 'Carbon Black / McLaren Orange', stock: 'VW010874', vin: 'SBM14BCA4VW010874',
       listedBy: 'mclaren-charlotte', listingNo: 'c-5312', listingUrl: 'https://www.charlottemclaren.com/2027-mclaren-750s-spider-c-5312.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/mclaren-750s-spider', photoFrame: 3,
+      // the listing's own gallery, frames read 10 Dec 2026, watermark cleaned (tools/listing/unwatermark.py); originals in mclaren-750s-spider/orig/ (local)
+      gallery: { path: 'assets/stock/real/mclaren-750s-spider/g-', chapters: [{ name: 'Exterior', frames: [3, 4, 5, 6, 7, 8, 9, 10] }, { name: 'Interior', frames: [11, 12] }] },
       options: { Equipment: ['Tires: Pirelli P Zero', 'Calipers: anodized black with white logo', 'Wheel finish: Stealth', 'Turbine forged alloy wheels, 10-spoke', 'Vehicle lift', 'Battery charger, lithium-ion', 'Car cover', 'McLaren branded floor mats', 'Printed owner’s manual', 'Americas accessories pack', 'Interior theme: Performance', 'Seat belts: McLaren Orange', 'Steering wheel clasp and paddles: brushed titanium', 'Steering wheel finish: Jet Black leather', 'Seat back: Carbon Black', 'Manually adjustable seat', 'Seat type: Comfort', 'Sill finishers: Carbon Black Alcantara', 'Performance Carbon Black and McLaren Orange', 'Active rear spoiler, body color', 'Body-color front fender', 'Headlight surround, gloss black', 'Rear bumper: body-color upper, gloss black lower', 'Hood, body color', 'Exhaust finisher: natural steel', 'Audio system, 4 speakers', 'MSO Bespoke paint: Volcano Orange'] }
     },
     {
@@ -176,6 +194,8 @@ window.ZT_INVENTORY = {
       miles: 10654, price: 419996, engine: '6.8L twin-turbo V12 · 591 hp · 664 lb-ft', exterior: 'Special Order Galileo Blue', interior: 'Special Order Galileo Blue', stock: 'SU229487', vin: 'SCA33GZ09SU229487',
       listedBy: 'rolls-royce-charlotte', listingNo: 'c-4623', listingUrl: 'https://www.rollsroycemotorcarscharlotte.com/used-vehicle-2025-rolls-royce-black-badge-ghost-c-4623/', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/rollsroyce-bb-ghost', photoFrame: 6,
+      // the listing's own gallery, frames read 10 Dec 2026, watermark cleaned (tools/listing/unwatermark.py); originals in rollsroyce-bb-ghost/orig/ (local)
+      gallery: { path: 'assets/stock/real/rollsroyce-bb-ghost/g-', chapters: [{ name: 'Exterior', frames: [6, 7, 8, 9, 10] }, { name: 'Interior', frames: [11, 12, 13, 14, 15] }] },
       options: {
         Exterior: ['Main exterior color Galileo Blue', 'Special order paint', 'Coachline color Black', 'Single coachline', 'Black brake calipers'],
         'Exterior options': ['Dark chrome Spirit of Ecstasy', 'Chrome-plated visible exhausts'],
@@ -190,6 +210,8 @@ window.ZT_INVENTORY = {
       miles: 15, price: null, exterior: 'McLaren Napier Green', interior: 'Black', stock: '00CZ0001',
       listedBy: 'mclaren-charlotte', listingNo: 'c-4609', listingUrl: 'https://www.charlottemclaren.com/2026-czinger-21c-c-4609.htm', read: '10 Dec 2026',
       cardPhoto: 'assets/stock/real/czinger-21c', photoFrame: 3,
+      // the listing's own gallery, frames read 10 Dec 2026, watermark cleaned (tools/listing/unwatermark.py); originals in czinger-21c/orig/ (local)
+      gallery: { path: 'assets/stock/real/czinger-21c/g-', chapters: [{ name: 'Exterior', frames: [3, 4, 5, 6, 7, 8, 9, 10] }, { name: 'Interior', frames: [11, 12] }] },
       options: { Equipment: ['Semi-exposed carbon fiber body', 'Exposed carbon fiber side sills', 'Premiere full leather interior', 'Premiere two-piece wheels', 'Premiere color interior trim', 'Custom headrest embroidery', 'Custom paint color', 'Lasso stripe', 'Contrast stitch to interior'] }
     },
     /* TEST · one ordinary car from a real ZT Auto Group dealer listing, read live on 10 Dec 2026. It proves the templates on

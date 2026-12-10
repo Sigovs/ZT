@@ -1311,3 +1311,11 @@ a[href^="tel:"]:not(.enquire__cta), .tel { white-space: nowrap; letter-spacing: 
 .foot__nav a::after { content: ""; position: absolute; inset: -6px; border: 2px solid var(--ivory); opacity: 0; pointer-events: none; transition: transform .5s var(--ease); }
 .foot__nav a:focus-visible::after { opacity: 1; transform: translateX(calc(-1 * var(--fc))); }
 @media (prefers-reduced-motion: reduce) { .foot__nav a, .foot__nav a::before, .foot__nav a::after { transition: none; } }
+
+/* ---------- v7 · 10 Dec 2026 · one card layout at every width (Alex: "texty vse dolzhny bytj odinakovo sdelany, ne skachet, ne perenositsja, universaljnyj vid")
+   condition + year and miles on one line that never wraps; the price always on its own line under them, at every width and in
+   every grid; the brand mark sits in a fixed-height slot so every model name stands on the same line ---------- */
+.lot .lot__facts { flex-wrap: wrap; column-gap: var(--s4); row-gap: 6px; }
+.lot .lot__facts > span:not(.lot__price) { white-space: nowrap; }
+.lot .lot__price { flex: 0 0 100%; width: 100%; margin-left: 0; white-space: nowrap; }
+.lot .lot__id .mark, .lot .lot__id .lot__make { flex: none; }

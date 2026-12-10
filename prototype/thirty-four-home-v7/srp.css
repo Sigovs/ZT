@@ -119,24 +119,34 @@
 /* a slider: a tone tile like the dropdown keys; the label and the live values on one line, a hairline track, the chosen range
    in ivory, two square handles (24px drawn, 44px to touch). Chosen: the tile lifts and an ivory bar stands at its foot */
 .rng { position: relative; display: grid; align-content: center; gap: var(--s3); min-height: 76px; padding: var(--s3) var(--s5) var(--s4); background: rgba(239, 237, 232, .055); transition: background-color .35s var(--ease); }
-.rng::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ivory); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+.rng::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ivory-3); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
 .rng.is-set { background: rgba(239, 237, 232, .13); }
 .rng.is-set::after { transform: none; }
 .rng__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
 .rng__label { font-size: 14px; line-height: 1.3; color: var(--ivory-3); }
 .rng__val { font-size: max(15px, calc(17 * var(--u))); line-height: 1.3; color: var(--ivory-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rng.is-set .rng__val { color: var(--ivory); font-weight: 500; }
-.rng__track { position: relative; height: 24px; margin: 0 12px; touch-action: none; cursor: pointer; }
-.rng__track::before { content: ""; position: absolute; left: -12px; right: -12px; top: 50%; height: 1px; background: rgba(239, 237, 232, .35); }
-.rng__fill { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--ivory); }
-.rng__thumb { position: absolute; top: 50%; width: 24px; height: 24px; translate: -50% -50%; background: var(--ivory); box-shadow: 0 0 0 1px var(--ink); cursor: grab; touch-action: none; transition: scale .25s var(--ease); }
-.rng__thumb::before { content: ""; position: absolute; inset: -10px; }
-.rng__thumb:hover { scale: 1.08; }
+/* The handles are custom role="slider" elements, not <input type="range">: no browser thumb or track styling exists
+   to leak, and they draw the same in Chrome, Safari and Firefox. Each handle is a transparent 44px hit area;
+   the visible handle is the 14px dot drawn by its ::after. The track's inset is the dot's radius, so a handle at
+   either end sits flush with the tile's padding */
+.rng { --dot: 14px; --hit: 44px; }
+.rng__track { position: relative; height: var(--dot); margin: 0 calc(var(--dot) / 2); touch-action: none; cursor: pointer; }
+.rng__track::before { content: ""; position: absolute; left: calc(var(--dot) / -2); right: calc(var(--dot) / -2); top: calc(50% - 1px); height: 2px; border-radius: 1px; background: var(--rule); }
+.rng__fill { position: absolute; top: calc(50% - 1px); height: 2px; border-radius: 1px; background: var(--ivory-2); }
+.rng.is-set .rng__fill { background: var(--ivory); }
+.rng__thumb { position: absolute; top: 50%; z-index: 1; width: var(--hit); height: var(--hit); translate: -50% -50%; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.rng__thumb.is-top { z-index: 2; }
+.rng__thumb::after { content: ""; position: absolute; left: 50%; top: 50%; width: var(--dot); height: var(--dot); margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2); border-radius: 50%; background: var(--ivory); transition: scale .25s var(--ease), box-shadow .25s var(--ease); }
+.rng__thumb:hover::after, .rng.is-dragging .rng__thumb:focus::after { scale: 1.15; }
 .rng.is-dragging .rng__thumb { cursor: grabbing; }
 .rng__thumb:focus { outline: none; }
-.rng__thumb:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+/* focus: an ink gap and an ivory ring round the dot itself, not round the invisible hit area */
+.rng__thumb:focus-visible::after { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--ivory); }
 .rng__note { font-size: 14px; line-height: 1.4; color: var(--ivory-2); }
 .rng__note[hidden] { display: block; visibility: hidden; }   /* the line keeps its room, so the row never changes height */
+/* the Year tile reserves the same line only where it stands beside Price, so both tracks share one baseline; stacked in the phone sheet it needs none */
+.ask--refine .rng__note[aria-hidden="true"] { display: none; }
 
 /* the line of the tags and the sort */
 .srp__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); margin-top: var(--s5); min-height: 48px; }
@@ -319,7 +329,7 @@
   .route { --span: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .key, .key::after, .key::before, .btn::after, .cmpbar, .cmpbar__clear::after, .srp__refine-key, .srp .lots > .lot { transition: none; }
+  .key, .key::after, .key::before, .btn::after, .rng::after, .rng__thumb::after, .cmpbar, .cmpbar__clear::after, .srp__refine-key, .srp .lots > .lot { transition: none; }
 }
 
 /* =====================================================================

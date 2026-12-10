@@ -343,3 +343,35 @@
 .pc__call .pc__k { white-space: nowrap; }   /* a phone number never breaks across lines */
 /* with 1–4 photos the card stands beside the photo on the first screen, so the header's price would repeat it (§4) */
 @media (min-width: 1024px) { .vh.is-band .vh__price { display: none; } }
+
+/* 10 Dec 2026 · a value never breaks inside itself: VIN, stock, miles and phone numbers stay on one line (the tile grows or the
+   type steps down); only prose values such as the engine line may wrap between words */
+.facts__tile dd { overflow-wrap: normal; word-break: normal; }
+.facts__tile:has(dt:is(:first-child)) dd { hyphens: none; }
+.facts__tile dd.is-code { white-space: nowrap; font-size: min(1em, 8.6cqi); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.facts__tile { container-type: inline-size; }
+
+/* ---------- 10 Dec 2026 · the section nav as real tabs (Alex: "tabs nado sdelatj bolee visible i kak tabs, a ne kak linki
+   prosto"): one joined row of straight keys on a hairline, the section in view filled ivory, the others readable at rest ---------- */
+.anchors { position: relative; margin-top: var(--s5); }
+.anchors ul { gap: 0; margin: 0; border-bottom: 1px solid rgba(239, 237, 232, .22); }
+.anchors li { flex: none; }
+.anchors a { min-height: 52px; padding: 0 var(--s5); font-size: 16px; font-weight: 500; color: var(--ivory-2); border: 1px solid rgba(239, 237, 232, .22); border-bottom: 0; margin-right: -1px; background: transparent; text-decoration: none; transition: color .3s var(--ease), background-color .35s var(--ease); }
+.anchors a:hover { color: var(--ivory); background: rgba(239, 237, 232, .07); text-decoration: none; }
+.anchors a:focus-visible { outline: 2px solid var(--ivory); outline-offset: -3px; text-decoration: none; }
+.anchors a.is-current { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
+.anchors + .acc { margin-top: var(--s5); }
+.acc__chev { transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+html { scroll-padding-top: calc(var(--navh, 72px) + 24px); }
+@media (max-width: 600px) {
+  .anchors ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .anchors ul::-webkit-scrollbar { display: none; }
+  .anchors a { padding: 0 var(--s4); font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .anchors a, .acc__chev { transition: none; } }
+
+/* 10 Dec 2026 · an open section reads as open (Alex: "v otkrytom pole info mozhno sdelatj drugoj cvet na background, pokazatj chto
+   eto otkryto"): heading and body share one lifted tone, the body padded inside it; closed sections stay a quiet bar */
+.acc__btn[aria-expanded="true"] { background: rgba(239, 237, 232, .1); }
+.acc:has(> .acc__h .acc__btn[aria-expanded="true"]) .acc__body { background: rgba(239, 237, 232, .045); padding: var(--s6) var(--s5); }
+@media (max-width: 600px) { .acc:has(> .acc__h .acc__btn[aria-expanded="true"]) .acc__body { padding: var(--s5) var(--s4); } }
