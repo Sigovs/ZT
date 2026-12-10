@@ -1126,8 +1126,12 @@ a[href^="tel:"]:not(.enquire__cta), .tel { white-space: nowrap; letter-spacing: 
 /* every door reserves the tallest body (set by home.js): the spare room falls under the foot, not inside the list */
 @media (min-width: 901px) { .doorway__body ul { min-height: 0; } }
 
-/* phones: a door opens at once (its height no longer animates while the page scrolls); its content arrives by its own fade */
-@media (max-width: 900px) { .doorway { transition: none; } }
+/* phones: a door opens and closes smoothly (Alex, 10 Dec 2026: "otkrivanije etih blokov sdelaj smooth transition"); the one growing and the one
+   folding move together, so the page under them keeps its place. Its list arrives by its own fade once the door has room */
+@media (max-width: 900px) {
+  .doorway { transition: height .8s cubic-bezier(.65, 0, .2, 1); }
+  .doorway.is-open .doorway__body ul, .doorway.is-open .doorway__foot { transition: opacity .5s var(--ease) .35s, transform .7s var(--ease) .35s, visibility 0s; }
+}
 
 /* the Inquire frame stands on the grid, like the rule under it */
 .enquire__cta { margin-left: calc(-.085em + var(--bw)); }
