@@ -383,3 +383,13 @@ html { scroll-padding-top: calc(var(--navh, 72px) + 24px); }
 .pc .cfx img { height: 34px; }
 .pc__pair { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .pc__pair .btn { white-space: nowrap; }
+
+/* 10 Dec 2026 · a small hover on the spec tiles (Alex: "eto mozhno sdelatj s hover nebolshim"): the tile's tone lifts a step and
+   its label comes up to full ivory; no movement, no shadow; reduced motion: instant */
+.facts__tile { transition: background-color .35s var(--ease); }
+.facts__tile dt { transition: color .35s var(--ease); }
+@media (hover: hover) {
+  .facts__tile:hover { background-color: rgba(239, 237, 232, .1); }
+  .facts__tile:hover dt { color: var(--ivory); }
+}
+@media (prefers-reduced-motion: reduce) { .facts__tile, .facts__tile dt { transition: none; } }
