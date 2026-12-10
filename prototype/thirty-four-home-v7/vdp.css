@@ -375,3 +375,11 @@ html { scroll-padding-top: calc(var(--navh, 72px) + 24px); }
 .acc__btn[aria-expanded="true"] { background: rgba(239, 237, 232, .1); }
 .acc:has(> .acc__h .acc__btn[aria-expanded="true"]) .acc__body { background: rgba(239, 237, 232, .045); padding: var(--s6) var(--s5); }
 @media (max-width: 600px) { .acc:has(> .acc__h .acc__btn[aria-expanded="true"]) .acc__body { padding: var(--s5) var(--s4); } }
+
+/* 10 Dec 2026 · CARFAX as a full-width key, the same width and height as Inquire (Alex: "CARFAX sdelaj takoj zhe shiriny knopku
+   kak i drugije, s verhu Inquire"); the official artwork stays untouched, centred on its own white plate. Call and Test drive
+   never wrap: one line each, or the pair stacks */
+.pc .cfx { justify-self: stretch; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-top: var(--s2); padding: 0 var(--s4); box-sizing: border-box; }
+.pc .cfx img { height: 34px; }
+.pc__pair { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.pc__pair .btn { white-space: nowrap; }
